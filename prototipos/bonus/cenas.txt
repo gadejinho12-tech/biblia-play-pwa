@@ -1,0 +1,11 @@
+# história  cena:tempo:cx:cy:altura   (usado por capturar-todas.sh)
+criacao jardim:5:.5:.55:460 descanso:5:.47:.55:460 animais6:5:.42:.62:560
+noe animais:6:.45:.55:420 arcoiris:4:.45:.5:620 pomba:5:.5:.55:600
+davi golias:5:.55:.55:620 riacho:5:.4:.6:420 pasto:5:.5:.7:460
+jonas peixe:5:.45:.5:620 tempestade_j:5:.65:.6:560 ninive:5:.5:.65:460
+rute familia:5:.5:.6:560 conversa:5:.5:.62:460 casa:5:.5:.65:420
+natal estabulo:5:.5:.55:620 magos:5:.45:.6:520 anjos_ceu:5:.5:.4:560
+tempestade acorda:5:.55:.55:620 calma_n:5:.55:.55:560 tempestade_dorme:5:.45:.55:460
+ovelha ombros:5:.45:.6:420 achou:5:.55:.6:420 falta:5:.5:.6:520
+paes menino:5:.5:.6:420 agradece:5:.5:.45:520 sobras:5:.5:.65:520
+zaqueu sobe:5:.5:.5:720 chama:5:.35:.5:720 casa:5:.55:.62:460
