@@ -26,6 +26,15 @@ function patchOutline(LW){
   { const f = P.ellipse; P.ellipse = function(x, y, rx, ry, ...a){ pt(this, x, y, Math.max(rx, ry)); return f.call(this, x, y, rx, ry, ...a); }; }
   for(const k of ['rect','roundRect']){ const f = P[k]; if(f) P[k] = function(x, y, w, h, ...a){ pt(this, x, y); pt(this, x+w, y+h); return f.call(this, x, y, w, h, ...a); }; }
   const tamanho = ctx => { const b = ctx.__bb; return b ? Math.max(b[2]-b[0], b[3]-b[1]) : 1e9; };
+  // caixa de tinta dos personagens: enquanto window.__RECB existe, junta a caixa de cada forma desenhada
+  function rec(ctx, args, isRect, extra){
+    const RS = window.__RECS; if(!RS || !RS.length) return; let b;
+    if(isRect){ const t = ctx.getTransform(), [x, y, w, h] = args; const xs = [], ys = [];
+      for(const [px, py] of [[x,y],[x+w,y],[x,y+h],[x+w,y+h]]){ xs.push(t.a*px + t.c*py + t.e); ys.push(t.b*px + t.d*py + t.f); }
+      b = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; }
+    else { if(args && args[0] instanceof Path2D) return; b = ctx.__bb; if(!b) return; }
+    const e = extra || 0; for(const R of RS){ R[0] = Math.min(R[0], b[0]-e); R[1] = Math.min(R[1], b[1]-e); R[2] = Math.max(R[2], b[2]+e); R[3] = Math.max(R[3], b[3]+e); }
+  }
   o.clip = P.clip;
   P.clip = function(...a){ // contorno da área recortada (ex.: casco da arca)
     if(!window.__CLIPLINE) return o.clip.apply(this, a);
@@ -49,6 +58,7 @@ function patchOutline(LW){
     if(!window.__NOSMALL && c && lum(c) > 0.85 && tam < LW*3) return; // brilhinho
     const dark = c && (lum(c) < window.__DARK || (lum(c) < 0.3 && tam < LW*5.5));
     ctx.save(); ctx.globalAlpha = 1; ctx.shadowColor = 'transparent'; ctx.globalCompositeOperation = 'source-over';
+    rec(ctx, args, fillFn === o.fillRect);
     if(!window.__NOSMALL && dark && tam < LW*5.5){ ctx.fillStyle = '#000'; fillFn.apply(ctx, args); ctx.restore(); return; } // olhinho: bolinha preta
     ctx.fillStyle = dark ? '#000' : '#fff'; fillFn.apply(ctx, args);
     ctx.restore();
@@ -63,6 +73,7 @@ function patchOutline(LW){
     const c = rgba(this.strokeStyle), al = (c ? c[3] : 1) * this.globalAlpha;
     if(!(al >= window.__MINA || (al >= window.__MINS && c && lum(c) < 0.75))) return;
     const s = scale(this), px = this.lineWidth * s;
+    rec(this, a, false, px/2);
     this.save(); this.globalAlpha = 1; this.shadowColor = 'transparent'; this.globalCompositeOperation = 'source-over';
     if(px > LW * window.__THICK){ // traço grosso (arco-íris, corda): vira faixa com contorno
       this.strokeStyle = '#000'; this.lineWidth = (px + 2*LW) / s; o.stroke.apply(this, a);
@@ -77,13 +88,68 @@ function patchOutline(LW){
   Object.defineProperty(P, 'filter', { set(){}, get(){ return 'none'; } });
 }
 
+// Funções dos filmes que desenham personagens (precisam caber inteiros) e objetos (inteiros ou fora do quadro).
+const ATORES = ['person','animal','angel','donkey','ox','camel','goliath','davi','sleepingJesus','bigFish','ovelhaNosOmbros','comOvelha','crab','smallFish','bebe'];
+const OBJETOS = ['crowd','flag','boat','ship','ark','manger','cesto','cesta','mesa','bau','harp','tent','jarro','feixe'];
+const CROP = {};
+
+// Escolhe o recorte em pé (proporção r) para a folha de colorir:
+// - um grupo de personagens vizinhos fica inteiro, com margem de 7%, ocupando bem o quadro;
+// - nenhum outro personagem ou objeto pequeno pode ficar cortado pela borda (ou está todo dentro, ou todo fora);
+// - objetos maiores que o quadro (barco grande, arca) contam como cenário e podem ser cortados.
+function enquadrar(caixas, W, H, r, principais, fillAlvo){
+  const M = .07, CHAO = .1, TOL = 2, FILL = fillAlvo || +(process.env.FILL || .55);
+  caixas = caixas.map(c => principais.includes(c.nm) ? { ...c, tipo:'ator' } : c); // objeto pedido (ex.: manjedoura) vira personagem
+  const vis = caixas.filter(c => { const [x0, y0, x1, y1] = c.b; const cx = (x0+x1)/2, cy = (y0+y1)/2; return c.tipo === 'ator' && cx > 0 && cx < W && cy > 0 && cy < H && (y1-y0) > 14; });
+  if(!vis.length) return null;
+  vis.sort((a, b) => (a.b[0]+a.b[2]) - (b.b[0]+b.b[2]));
+  const alt = c => c.b[3]-c.b[1];
+  const maior = Math.max(...vis.map(alt));
+  const ehPrincipal = c => principais.length ? principais.includes(c.nm) : alt(c) >= maior*.8;
+  let melhor = null;
+  for(let i = 0; i < vis.length; i++) for(let j = i; j < vis.length; j++){
+    const g = vis.slice(i, j+1);
+    const U = [Math.min(...g.map(c => c.b[0])), Math.min(...g.map(c => c.b[1])), Math.max(...g.map(c => c.b[2])), Math.max(...g.map(c => c.b[3]))];
+    const uw = U[2]-U[0], uh = U[3]-U[1];
+    let h = Math.max(uh/(1-M-CHAO), uw/(r*(1-2*M)), uh/FILL);
+    if(h > 720*1.3) continue;
+    const w = h*r;
+    // posições possíveis do recorte que mantêm o grupo dentro com margem
+    const xs = [], ys = [];
+    const xa = U[2] + M*w - w, xb = U[0] - M*w; for(let k = 0; k <= 24; k++) xs.push(xa + (xb-xa)*k/24);
+    const ya = U[3] + CHAO*h - h, yb = U[1] - M*h; for(let k = 0; k <= 12; k++) ys.push(ya + (yb-ya)*k/12);
+    const xc = (U[0]+U[2])/2 - w/2, yc = U[3] + CHAO*h - h*.98 + (h - uh - CHAO*h - M*h)*.0;
+    let achou = null, dist = 1e9;
+    for(const x of xs) for(const y of ys){
+      if(y + h > H + 80) continue;
+      let ok = true;
+      for(const c of caixas){
+        const [x0, y0, x1, y1] = c.b;
+        if(c.tipo === 'obj' && (x1-x0) > .9*w) continue;            // objeto grande = cenário
+        const fora = x1 <= x+TOL || x0 >= x+w-TOL || y1 <= y+TOL || y0 >= y+h-TOL;
+        const dentro = x0 >= x + M*w*.6 && x1 <= x+w - M*w*.6 && y0 >= y + M*h*.6 && y1 <= y+h - M*h*.6;
+        if(!fora && !dentro){ ok = false; break; }
+      }
+      if(!ok) continue;
+      const d = Math.abs(x - xc) + Math.abs(y - (U[3] + CHAO*h - h));
+      if(d < dist){ dist = d; achou = [x, y]; }
+    }
+    if(!achou) continue;
+    const fill = uh/h, temP = g.some(ehPrincipal);
+    const nota = fill + .12*Math.min(g.length, 3) + (temP ? .35 : 0);
+    if(fill < .3) continue;
+    if(!melhor || nota > melhor.nota) melhor = { nota, fill, h, cx:(achou[0]+w/2)/W, cy:(achou[1]+h/2)/H, grupo:g.map(c => c.nm) };
+  }
+  return melhor;
+}
+
 (async () => {
   const [hist, ...cenas] = process.argv.slice(2);
   const LW = +(process.env.LW || 9), MINA = +(process.env.MINA || 0.55), DARK = +(process.env.DARK || 0.06), THICK = +(process.env.THICK || 2.6);
   const VW = +(process.env.VW || 1400), VH = +(process.env.VH || 900);
   const OW = +(process.env.OW || 1800), OH = +(process.env.OH || 2200), MINS = +(process.env.MINS || 0.3);
   const browser = await chromium.launch();
-  for(const modo of (process.env.MODOS || 'cor,linha').split(',')){
+  for(const modo of (process.env.MODOS || 'linha,cor').split(',')){
     const page = await browser.newPage({ viewport:{ width:VW, height:VH }, deviceScaleFactor:2 });
     page.on('pageerror', e => console.error('pageerror', e.message)); page.on('console', m => { if(m.text().startsWith('ERRO')) console.error(m.text()); });
     await page.route('**/conta-config.js', r => r.fulfill({ contentType:'text/javascript', body:'window.BP_CONTA={};' }));
@@ -98,31 +164,37 @@ function patchOutline(LW){
       // cena:tempo:cx:cy:altura  -> centro (cx,cy) em fração da tela do filme e altura do recorte em unidades (720 = tela toda)
       const [nome, t = '4', cx = '.5', cy = '.5', hh = '720', saida = ''] = spec.split(':');
       let [acx, acy, ahh] = [+cx, +cy, +hh];
-      if(cx === 'auto'){ // enquadra sozinho: junta as caixas de todos os personagens e animais visíveis
-        const u = await page.evaluate(({ nome, t, R, ALT }) => {
-          const caixas = []; const P = CanvasRenderingContext2D.prototype;
-          const marca = (x, y, w, h) => { const m = ctx.getTransform(); const X = m.a*x + m.c*y + m.e, Y = m.b*x + m.d*y + m.f, k = Math.sqrt(Math.abs(m.a*m.d - m.b*m.c));
-            caixas.push([X - w*k/2, Y - h*k, X + w*k/2, Y]); };
-          const op = window.person, oa = window.animal;
-          window.person = function(id, x, y, o){ const C = CAST[id] || { s:1 }; const s = ((o && o.s) || 1) * C.s; marca(x, y, 64*s, 128*s); return op.apply(this, arguments); };
-          window.animal = function(type, x, y, s){ s = s || 1; const h = type === 'girafa' ? 104 : (type === 'elefante' ? 66 : 50); marca(x, y, 70*s, h*s); return oa.apply(this, arguments); };
-          G = +t; cv.width = 1200; cv.height = 800; ctx.setTransform(1,0,0,1,0,0);
-          try{ SC[nome](+t); }catch(e){}
-          window.person = op; window.animal = oa;
-          const vis = caixas.filter(b => b[2] > 0 && b[0] < W && b[3] > 0 && b[1] < H && (b[3]-b[1]) > 12);
-          if(!vis.length) return null;
-          // grupo principal: o personagem maior e os vizinhos que cabem numa folha em pé
-          vis.sort((a, b) => (b[3]-b[1]) - (a[3]-a[1]));
-          const main = vis[0], mh = main[3]-main[1], maxH = mh*ALT, maxW = maxH*R*.92;
-          let u = main.slice(); const cxm = (main[0]+main[2])/2;
-          for(const b of vis.slice(1).sort((a, c) => Math.abs((a[0]+a[2])/2-cxm) - Math.abs((c[0]+c[2])/2-cxm))){
-            const n = [Math.min(u[0],b[0]), Math.min(u[1],b[1]), Math.max(u[2],b[2]), Math.max(u[3],b[3])];
-            if(n[2]-n[0] <= maxW && n[3]-n[1] <= maxH*.8) u = n; }
-          return [...u, W, H, mh];
-        }, { nome, t, R: OW/OH, ALT: +(process.env.ALT || 2.7) });
-        if(u){ const [x0, y0, x1, y1, W, H, mh] = u, r = OW/OH, pad = +(process.env.PAD || 1.25);
-          ahh = Math.max((y1-y0)*pad, (x1-x0)*1.1/r, mh*1.8, +(process.env.MINH || 240)); if(+hh < 720) ahh = Math.max(ahh, +hh);
-          acx = ((x0+x1)/2)/W; acy = ((y0+y1)/2 - ahh*.03)/H; console.log('auto', nome, acx.toFixed(3), acy.toFixed(3), Math.round(ahh)); }
+      // auto-ox-donkey: tira esses personagens do desenho (para enquadrar só o grupo principal)
+      const tirar = cx.split('-').slice(1);
+      await page.evaluate(tirar => { window.__TIRADOS = window.__TIRADOS || {};
+        for(const [n, f] of Object.entries(window.__TIRADOS)) window[n] = f; window.__TIRADOS = {};
+        for(const n of tirar){ if(typeof window[n] === 'function'){ window.__TIRADOS[n] = window[n]; window[n] = function(){}; } } }, tirar);
+      if(cx.startsWith('auto')){ // enquadra sozinho pelas caixas de tinta dos personagens (ver enquadrar())
+        const k = hist + ' ' + spec;
+        if(!CROP[k]){
+          if(modo !== 'linha') throw new Error('auto precisa do modo linha primeiro');
+          const caixas = await page.evaluate(({ nome, t, ATORES, OBJETOS }) => {
+            const out = [], pilha = []; window.__RECS = [];
+            // um ator dentro de um objeto (gente dentro do barco) também conta; ator dentro de ator, não
+            const embrulha = (nm, tipo) => { const f = window[nm]; if(typeof f !== 'function') return null;
+              window[nm] = function(){ if(pilha.includes('ator') || (tipo === 'obj' && pilha.length)) return f.apply(this, arguments);
+                const b = [1e9, 1e9, -1e9, -1e9]; pilha.push(tipo); window.__RECS.push(b);
+                try{ return f.apply(this, arguments); } finally { pilha.pop(); window.__RECS.splice(window.__RECS.indexOf(b), 1);
+                  if(b[2] > b[0]) out.push({ nm, tipo, b: b.map(v => Math.round(v)) }); } };
+              return () => { window[nm] = f; }; };
+            const desfaz = [...ATORES.map(n => embrulha(n, 'ator')), ...OBJETOS.map(n => embrulha(n, 'obj'))].filter(Boolean);
+            G = +t; cv.width = 1200; cv.height = 800; ctx.setTransform(1,0,0,1,0,0);
+            try{ SC[nome](+t); }catch(e){}
+            desfaz.forEach(f => f()); window.__RECS = null;
+            return { caixas: out, W, H };
+          }, { nome, t, ATORES, OBJETOS });
+          const extra = cx.split('-')[0].split('+').slice(1); // auto+nome: só esses contam como "principais"
+          if(process.env.DEBUG) console.log(JSON.stringify(caixas));
+          CROP[k] = enquadrar(caixas.caixas, caixas.W, caixas.H, OW/OH, extra, +hh < 1 ? +hh : 0); // com auto, 'altura' < 1 = quanto os personagens ocupam do quadro
+          const c = CROP[k];
+          console.log('auto', hist, nome, c ? `cx=${c.cx.toFixed(3)} cy=${c.cy.toFixed(3)} h=${Math.round(c.h)} grupo=${c.grupo.join(',')} preenche=${c.fill.toFixed(2)}` : 'SEM ENQUADRAMENTO BOM');
+        }
+        const c = CROP[k]; if(c){ acx = c.cx; acy = c.cy; ahh = c.h; } else { acx = .5; acy = .5; ahh = 720; }
       }
       await page.evaluate(({ nome, t, cx, cy, hh, OW, OH }) => {
         G = +t; try{ MOUTH = 0; }catch(e){}

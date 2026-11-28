@@ -15,6 +15,12 @@ A página `filmes/bonus.html` lista os kits (só para assinantes) e usa as minia
 | Labirinto | Gerado sozinho (sempre o mesmo para cada história) |
 | Títulos, legendas e versículos | `historias.js` |
 
+Enquadramento automático (`cx=auto` em `cenas.txt`): o script mede a caixa de tinta de cada personagem
+(`person`, `animal`, `angel`, `goliath`…) e de objetos pequenos (cestos, manjedoura, soldados), e escolhe um recorte
+em pé onde o grupo principal fica inteiro com 7% de margem e ocupa bem o quadro, e nenhum outro personagem ou
+objeto pequeno fica cortado pela borda (ou está todo dentro, ou todo fora). Veja as variações no topo de `cenas.txt`.
+Se a linha do terminal disser `SEM ENQUADRAMENTO BOM`, escolha outra cena/tempo ou tire personagens com `auto-nome`.
+
 O "modo contorno" troca o desenho do canvas do filme: cada forma vira branca com contorno preto grosso,
 brilhos/sombras/papel/vinheta somem e os olhinhos ficam pretos. Não é detecção de bordas, então as linhas saem limpas.
 

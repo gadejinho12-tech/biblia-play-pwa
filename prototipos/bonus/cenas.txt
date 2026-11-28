@@ -1,14 +1,18 @@
 # Cenas dos filmes usadas nas páginas de colorir (2 por história; a 3ª página é um desenho próprio em desenhos.js).
 # história  cena:tempo:cx:cy:altura
-#   cx,cy  = centro do recorte (fração da tela do filme) ou cx=auto (enquadra os personagens sozinho)
-#   altura = altura do recorte em unidades do filme (720 = tela toda; com auto, é o mínimo)
+#   cx,cy  = centro do recorte (fração da tela do filme), ou cx=auto: enquadra sozinho pelos personagens
+#            (todos inteiros com margem, ninguém cortado na borda). Variações:
+#            auto+manger      -> esse desenho (aqui, a manjedoura) também conta como personagem principal
+#            auto-ox-donkey   -> tira esses personagens da cena (para enquadrar só o grupo principal)
+#   altura = altura do recorte em unidades do filme (720 = tela toda).
+#            Com auto: número < 1 = quanto os personagens ocupam da altura do quadro (padrão .55).
 criacao jardim:5:auto:0:720 descanso:5:auto:0:720
-noe arcoiris:4:.5:.5:720 pomba:5:.5:.55:600
-davi golias:5:.58:.55:620 pasto:5:auto:0:720
+noe arcoiris:4:auto:0:.35 pomba:5:auto:0:.4
+davi golias:5:auto:0:.7 riacho:5:auto:0:720
 jonas porto:5:auto:0:720 tempestade_j:5:auto:0:720
-rute conversa:5:auto:0:720 casa:5:auto:0:720
-natal estabulo:5:.5:.45:700 anjos_ceu:5:auto:0:720
-tempestade acorda:5:auto:0:720 tempestade_dorme:5:.45:.62:500
+rute conversa:5:auto:0:720 familia:5:auto:0:720
+natal estabulo:5:auto+manger+person-ox-donkey-animal:0:.55 anjo_maria:5:auto:0:720
+tempestade acorda:5:auto:0:720 tempestade_dorme:5:auto:0:720
 ovelha ombros:5:auto:0:720 falta:5:auto:0:720
-paes agradece:5:auto:0:720 sobras:5:auto:0:720
-zaqueu sobe:5:.5:.5:720 chama:5:auto:0:720
+paes agradece:5:auto:0:720 final:5:auto:0:720
+zaqueu chama:5:auto:0:720 desce:5:auto:0:720
