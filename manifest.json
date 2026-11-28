@@ -1,8 +1,8 @@
 {
-  "name": "Bíblia Play",
-  "short_name": "Bíblia Play",
+  "name": "Clubinho do Reino — Histórias da Bíblia",
+  "short_name": "Clubinho",
   "description": "Aventuras da Bíblia para crianças — mini-jogos cartoon 100% em português.",
-  "start_url": "./index.html",
+  "start_url": "filmes/",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
