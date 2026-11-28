@@ -105,6 +105,7 @@ body{background:radial-gradient(120% 90% at 70% 0%,var(--noite2),var(--noite) 60
     <a class="btn play" id="go" href="index.html">Ir para a estante</a>
     <button class="small" type="button" id="out">Sair desta conta</button>
   </div>
+<p style="text-align:center;margin:18px 0 30px"><a class="bf-selo" href="termos.html" title="Um projeto Bennet Four · CNPJ 69.749.290/0001-77"><img src="marca/um-projeto-para-fundo-claro.svg" alt="Um projeto Bennet Four" style="height:18px;max-width:80%;vertical-align:middle"></a></p>
 </main>
 <script>
 const $=id=>document.getElementById(id), de=new URLSearchParams(location.search).get('de'), B=window.BPConta;
@@ -114,16 +115,21 @@ if(!B||!B.ON){ $('off').hidden=false; $('send').disabled=true; }
 const embutido=/FBAN|FBAV|Instagram|Line\/|TikTok|musical_ly|Bytedance|WhatsApp|; wv\)/i.test(navigator.userAgent);
 if(B&&B.ON&&B.config.GOOGLE){ $('gBox').hidden=false; $('pCod').textContent='Digite o e-mail que você usou para assinar. Vamos mandar um código de 6 números.';
   $('gBtn').onclick=async()=>{ if(embutido){ $('mg').className='msg err'; $('mg').textContent='O Google não deixa entrar por dentro do Instagram, TikTok ou WhatsApp. Toque nos três pontinhos e escolha "Abrir no navegador", ou use o código no e-mail aqui embaixo.'; return; }
-    $('gBtn').disabled=true; $('mg').className='msg'; $('mg').textContent='Abrindo o Google…';
+    marca(); $('gBtn').disabled=true; $('mg').className='msg'; $('mg').textContent='Abrindo o Google…';
     try{ await B.google(location.href.split('#')[0]); }catch(err){ $('gBtn').disabled=false; $('mg').className='msg err'; $('mg').textContent='Não deu para abrir o Google agora. Tente de novo ou use o código no e-mail.'; } }; }
-function done(o){ show(3); if(o&&o.ativo){ $('t3').textContent='Tudo liberado!'; $('p3').textContent='Assinatura ativa para '+o.email+'.'; $('go').href=(de||'index')+'.html'; $('go').textContent=de?'Continuar de onde parei':'Ir para a estante'; }
+const marca=()=>{ try{ sessionStorage.setItem('bp_entrando','1'); }catch(e){} };
+function done(o){
+  // acabou de entrar e tem assinatura: vai direto para a plataforma (sem a tela "Tudo liberado")
+  let agora=false; try{ agora=sessionStorage.getItem('bp_entrando')==='1'; sessionStorage.removeItem('bp_entrando'); }catch(e){}
+  if(o&&o.ativo&&agora){ location.replace((de||'index')+'.html'); return; }
+  show(3); if(o&&o.ativo){ $('t3').textContent='Tudo liberado!'; $('p3').textContent='Assinatura ativa para '+o.email+'.'; $('go').href=(de||'index')+'.html'; $('go').textContent=de?'Continuar de onde parei':'Ir para a estante'; }
   else { $('t3').textContent='Você entrou, mas…'; $('p3').textContent='Não achamos assinatura ativa para '+(o?o.email:'esse e-mail')+'. Se você acabou de pagar, espere 1 minutinho e entre de novo. Se usou outro e-mail na compra, saia e entre com ele.'; $('go').href='assinar.html'; $('go').textContent='Ver os planos'; } }
 $('s1').onsubmit=async e=>{ e.preventDefault(); if(!B||!B.ON) return; const em=$('email').value.trim(); if(!/^\S+@\S+\.\S+$/.test(em)){ $('m1').className='msg err'; $('m1').textContent='Confira o e-mail: parece que falta alguma coisa.'; return; }
   $('send').disabled=true; $('m1').className='msg'; $('m1').textContent='Enviando…';
   try{ await B.sendCode(em); $('em').textContent=em; show(2); $('code').focus(); }catch(err){ $('m1').className='msg err'; $('m1').textContent=/rate|seconds/i.test(err.message)?'Espere 1 minuto antes de pedir outro código.':'Não conseguimos enviar. Confira a internet e tente de novo.'; }
   $('send').disabled=false; };
 $('s2').onsubmit=async e=>{ e.preventDefault(); $('ver').disabled=true; $('m2').className='msg'; $('m2').textContent='Conferindo…';
-  try{ const o=await B.verify($('email').value,$('code').value); done(o); }catch(err){ $('m2').className='msg err'; $('m2').textContent='Código errado ou vencido. Confira os 6 números ou peça outro.'; }
+  try{ marca(); const o=await B.verify($('email').value,$('code').value); done(o); }catch(err){ $('m2').className='msg err'; $('m2').textContent='Código errado ou vencido. Confira os 6 números ou peça outro.'; }
   $('ver').disabled=false; };
 $('back').onclick=()=>show(1);
 $('out').onclick=async()=>{ await B.logout(); show(1); };
