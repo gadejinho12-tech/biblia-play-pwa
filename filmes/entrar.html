@@ -50,6 +50,16 @@ body{background:radial-gradient(120% 90% at 70% 0%,var(--noite2),var(--noite) 60
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#fff!important;color:#2B3A55!important;box-shadow:inset 0 0 0 2px #D8E2EC,0 4px 0 #D8E2EC!important;margin:6px 0 4px}
 .gbtn svg{width:24px;height:24px;flex:none}
 .ou{display:flex;align-items:center;gap:10px;margin:14px 0 6px;color:#5B6A86;font-weight:800;font-size:14px}.ou:before,.ou:after{content:"";flex:1;height:2px;background:#E3EEF5}
+.lili-oi{width:96px;height:auto;justify-self:center;margin:-6px 0 -4px;animation:liliOi 1.6s ease-in-out infinite alternate}
+@keyframes liliOi{to{transform:translateY(-5px) rotate(-4deg)}}
+.tc{text-align:center}.sub{margin:0;color:var(--tinta2);text-align:center}
+#s1 h1{margin:0}
+.gbtn{min-height:58px;font-size:19px!important}
+.codbtn{width:100%;background:transparent!important;color:var(--tinta)!important;box-shadow:none!important;border:0;font-size:16px!important;text-decoration:underline;min-height:48px}
+.codbox{display:grid;gap:12px}.codbox[hidden]{display:none}
+.assine{display:block;text-align:center;background:#FFF6D6;border-radius:16px;padding:12px 14px;color:var(--tinta);text-decoration:none;font-weight:800}.assine b{color:#D96A22}
+.legal{font-size:13px;color:var(--tinta2);text-align:center;margin:0}.legal a{color:var(--tinta2)}
+@media (prefers-reduced-motion:reduce){.lili-oi{animation:none}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap"><link rel="stylesheet" href="tema-biblinha.css"><script src="biblinha.js" defer></script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -75,20 +85,23 @@ body{background:radial-gradient(120% 90% at 70% 0%,var(--noite2),var(--noite) 60
 <header class="bar gut"><div class="in"><a class="brand" href="index.html"><svg aria-hidden="true"><use href="#logo"/></svg><span class="word"><span>Clubinho <b>do Reino</b></span></span></a><a class="pill" href="index.html">← Estante</a></div></header>
 <main class="gut wrapc">
   <form class="card" id="s1">
-    <h1>Entrar</h1>
+    <img class="lili-oi" src="lili.svg" alt="">
+    <h1 class="tc">Que bom ver você!</h1>
+    <p class="tc sub">Entre com o <b>mesmo e-mail</b> que você usou na assinatura.</p>
     <div id="gBox" hidden>
-      <p>Entre com a mesma conta do Google (o mesmo e-mail) que você usou para assinar.</p>
       <button class="btn gbtn" id="gBtn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Entrar com Google</button>
       <div class="msg" id="mg" aria-live="polite"></div>
-      <div class="ou"><span>ou receba um código no e-mail</span></div>
+      <button class="btn codbtn" id="codAbre" type="button">✉️ Entrar com código no e-mail</button>
     </div>
-    <p id="pCod">Digite o e-mail que você usou para assinar. Vamos mandar um código de 6 números. Não precisa de senha.</p>
+    <div id="codBox" class="codbox">
+    <p id="pCod" class="sub">Vamos mandar um código de 6 números para o seu e-mail. Não precisa de senha.</p>
     <label for="email" style="font-weight:900">Seu e-mail</label>
     <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@email.com" required>
     <button class="btn play" id="send" type="submit">Receber o código</button>
     <div class="msg" id="m1" aria-live="polite"></div>
-    <a class="small" href="assinar.html" id="toSub">Ainda não assinou? Ver os planos</a>
-    <p class="small" style="margin-top:10px">Ao entrar, você concorda com os <a href="termos.html">Termos de Uso</a> e a <a href="privacidade.html">Política de Privacidade</a>.</p>
+    </div>
+    <a class="assine" href="assinar.html" id="toSub">Ainda não assinou? <b>Conheça os planos →</b></a>
+    <p class="legal">Ao entrar, você concorda com os <a href="termos.html">Termos de Uso</a> e a <a href="privacidade.html">Política de Privacidade</a>.</p>
     <div class="off" id="off" hidden>O login ainda não está ligado. Por enquanto, tudo está liberado para experimentar! 🎉</div>
   </form>
   <form class="card" id="s2" hidden>
@@ -105,6 +118,7 @@ body{background:radial-gradient(120% 90% at 70% 0%,var(--noite2),var(--noite) 60
     <a class="btn play" id="go" href="index.html">Ir para a estante</a>
     <button class="small" type="button" id="out">Sair desta conta</button>
   </div>
+<p style="text-align:center;margin:18px 0 30px"><a class="bf-selo" href="termos.html" title="Um projeto Bennet Four · CNPJ 69.749.290/0001-77"><img src="marca/um-projeto-para-fundo-claro.svg" alt="Um projeto Bennet Four" style="height:18px;max-width:80%;vertical-align:middle"></a></p>
 </main>
 <script>
 const $=id=>document.getElementById(id), de=new URLSearchParams(location.search).get('de'), B=window.BPConta;
@@ -112,18 +126,23 @@ const show=n=>['s1','s2','s3'].forEach((id,i)=>$(id).hidden=i!==n-1);
 if(!B||!B.ON){ $('off').hidden=false; $('send').disabled=true; }
 // Entrar com Google (fica escondido até o Google estar ligado no Supabase)
 const embutido=/FBAN|FBAV|Instagram|Line\/|TikTok|musical_ly|Bytedance|WhatsApp|; wv\)/i.test(navigator.userAgent);
-if(B&&B.ON&&B.config.GOOGLE){ $('gBox').hidden=false; $('pCod').textContent='Digite o e-mail que você usou para assinar. Vamos mandar um código de 6 números.';
-  $('gBtn').onclick=async()=>{ if(embutido){ $('mg').className='msg err'; $('mg').textContent='O Google não deixa entrar por dentro do Instagram, TikTok ou WhatsApp. Toque nos três pontinhos e escolha "Abrir no navegador", ou use o código no e-mail aqui embaixo.'; return; }
-    $('gBtn').disabled=true; $('mg').className='msg'; $('mg').textContent='Abrindo o Google…';
+if(B&&B.ON&&B.config.GOOGLE){ $('gBox').hidden=false; $('codBox').hidden=true; $('codAbre').onclick=()=>{ $('codBox').hidden=false; $('codAbre').hidden=true; $('email').focus(); };
+  $('gBtn').onclick=async()=>{ if(embutido){ $('mg').className='msg err'; $('mg').textContent='O Google não deixa entrar por dentro do Instagram, TikTok ou WhatsApp. Toque nos três pontinhos e escolha "Abrir no navegador", ou use o código no e-mail aqui embaixo.'; $('codBox').hidden=false; $('codAbre').hidden=true; return; }
+    marca(); $('gBtn').disabled=true; $('mg').className='msg'; $('mg').textContent='Abrindo o Google…';
     try{ await B.google(location.href.split('#')[0]); }catch(err){ $('gBtn').disabled=false; $('mg').className='msg err'; $('mg').textContent='Não deu para abrir o Google agora. Tente de novo ou use o código no e-mail.'; } }; }
-function done(o){ show(3); if(o&&o.ativo){ $('t3').textContent='Tudo liberado!'; $('p3').textContent='Assinatura ativa para '+o.email+'.'; $('go').href=(de||'index')+'.html'; $('go').textContent=de?'Continuar de onde parei':'Ir para a estante'; }
+const marca=()=>{ try{ sessionStorage.setItem('bp_entrando','1'); }catch(e){} };
+function done(o){
+  // acabou de entrar e tem assinatura: vai direto para a plataforma (sem a tela "Tudo liberado")
+  let agora=false; try{ agora=sessionStorage.getItem('bp_entrando')==='1'; sessionStorage.removeItem('bp_entrando'); }catch(e){}
+  if(o&&o.ativo&&agora){ location.replace((de||'index')+'.html'); return; }
+  show(3); if(o&&o.ativo){ $('t3').textContent='Tudo liberado!'; $('p3').textContent='Assinatura ativa para '+o.email+'.'; $('go').href=(de||'index')+'.html'; $('go').textContent=de?'Continuar de onde parei':'Ir para a estante'; }
   else { $('t3').textContent='Você entrou, mas…'; $('p3').textContent='Não achamos assinatura ativa para '+(o?o.email:'esse e-mail')+'. Se você acabou de pagar, espere 1 minutinho e entre de novo. Se usou outro e-mail na compra, saia e entre com ele.'; $('go').href='assinar.html'; $('go').textContent='Ver os planos'; } }
 $('s1').onsubmit=async e=>{ e.preventDefault(); if(!B||!B.ON) return; const em=$('email').value.trim(); if(!/^\S+@\S+\.\S+$/.test(em)){ $('m1').className='msg err'; $('m1').textContent='Confira o e-mail: parece que falta alguma coisa.'; return; }
   $('send').disabled=true; $('m1').className='msg'; $('m1').textContent='Enviando…';
   try{ await B.sendCode(em); $('em').textContent=em; show(2); $('code').focus(); }catch(err){ $('m1').className='msg err'; $('m1').textContent=/rate|seconds/i.test(err.message)?'Espere 1 minuto antes de pedir outro código.':'Não conseguimos enviar. Confira a internet e tente de novo.'; }
   $('send').disabled=false; };
 $('s2').onsubmit=async e=>{ e.preventDefault(); $('ver').disabled=true; $('m2').className='msg'; $('m2').textContent='Conferindo…';
-  try{ const o=await B.verify($('email').value,$('code').value); done(o); }catch(err){ $('m2').className='msg err'; $('m2').textContent='Código errado ou vencido. Confira os 6 números ou peça outro.'; }
+  try{ marca(); const o=await B.verify($('email').value,$('code').value); done(o); }catch(err){ $('m2').className='msg err'; $('m2').textContent='Código errado ou vencido. Confira os 6 números ou peça outro.'; }
   $('ver').disabled=false; };
 $('back').onclick=()=>show(1);
 $('out').onclick=async()=>{ await B.logout(); show(1); };

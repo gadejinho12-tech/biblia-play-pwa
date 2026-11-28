@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bônus para imprimir · Clubinho do Reino</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script src="conta-config.js"></script><script src="conta.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap">
+<style>
+/* Bônus para imprimir: um kit em PDF (A4) por história — desenhos para colorir, caça-palavras, quiz e labirinto. */
+:root{ --tinta:#2B3A55; --tinta2:#5B6A86; --papel:#FFFDF6; --ceu:#4FB8EE; --sol:#FFC93C; --grama:#62BD45; --laranja:#FF8A3D;
+  --display:'Baloo 2', Nunito, system-ui, sans-serif; --body:'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif; color-scheme:light; }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:600 16px/1.5 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ceu);outline-offset:3px;border-radius:8px}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.in{max-width:1080px;margin:0 auto}
+.bar{position:sticky;top:0;z-index:10;padding-top:env(safe-area-inset-top,0px)}
+.bar .in{display:flex;align-items:center;gap:12px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;margin-right:auto;min-width:0}
+.brand svg{width:40px;height:40px;flex:none}
+.word{white-space:nowrap}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:0;border-radius:999px;padding:8px 14px;font:800 14px var(--body);text-decoration:none;white-space:nowrap}
+.hero .in{padding-block:22px 34px;display:grid;gap:10px;text-align:center;justify-items:center}
+.hero h1{font:800 clamp(32px,7vw,52px)/1.02 var(--display);margin:0;text-wrap:balance}
+.hero p{margin:0;max-width:44ch;font-size:18px}
+.crayons{font-size:40px;line-height:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin:6px 0 0;padding:0;list-style:none}
+@media (max-width:520px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px} }
+.card{background:#fff;border-radius:24px;padding:12px 12px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 0 #E8E1CF,0 0 0 1.5px #EFE7D2}
+.thumb{position:relative;aspect-ratio:360/439;border-radius:16px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 2px #D8E2EC}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .pg{position:absolute;right:8px;bottom:8px;background:var(--sol);color:var(--tinta);font:800 12px var(--body);border-radius:999px;padding:3px 9px;box-shadow:0 2px 0 #E0A21B}
+.card h2{margin:2px 2px 0;font:800 20px/1.1 var(--display);text-wrap:balance}
+.card .ref{margin:0 2px 4px;color:var(--tinta2);font-size:14px}
+.card .btn{margin-top:auto;min-height:48px;width:100%;font-size:17px;padding:10px 12px}
+@media (max-width:520px){ .card{padding:8px 8px 10px;border-radius:20px} .card h2{font-size:17px} .card .ref{font-size:12.5px} .card .btn{font-size:15px;padding:10px 8px} }
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;font:800 16px var(--display);text-decoration:none;cursor:pointer}
+.dicas{margin:30px 0 0;background:#fff;border-radius:24px;padding:18px 20px;box-shadow:0 0 0 1.5px #E3EEF5;display:grid;gap:8px}
+.dicas h2{margin:0;font:800 22px var(--display)}
+.dicas ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.rodape{text-align:center;color:var(--tinta2);font-size:14px;margin:26px 0 40px}
+.rodape a{color:inherit}
+</style>
+<link rel="stylesheet" href="tema-biblinha.css"><script src="biblinha.js" defer></script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="logo" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="18" fill="#4FB8EE"/>
+    <g transform="translate(-14 -8) scale(.5)">
+      <g stroke="#2B3A55" stroke-width="12" fill="#2B3A55"><circle cx="78" cy="112" r="34"/><circle cx="112" cy="96" r="36"/><circle cx="142" cy="116" r="30"/><circle cx="96" cy="138" r="30"/><circle cx="130" cy="140" r="28"/></g>
+      <g fill="#fff"><circle cx="78" cy="112" r="34"/><circle cx="112" cy="96" r="36"/><circle cx="142" cy="116" r="30"/><circle cx="96" cy="138" r="30"/><circle cx="130" cy="140" r="28"/></g>
+      <ellipse cx="62" cy="92" rx="14" ry="8" transform="rotate(-30 62 92)" fill="#8A5A44" stroke="#2B3A55" stroke-width="5"/>
+      <ellipse cx="124" cy="92" rx="14" ry="8" transform="rotate(30 124 92)" fill="#8A5A44" stroke="#2B3A55" stroke-width="5"/>
+      <ellipse cx="93" cy="104" rx="30" ry="33" fill="#8A5A44" stroke="#2B3A55" stroke-width="6"/>
+      <g fill="#fff" stroke="#2B3A55" stroke-width="5"><circle cx="80" cy="74" r="12"/><circle cx="106" cy="72" r="13"/><circle cx="93" cy="64" r="13"/></g>
+      <g fill="#fff"><circle cx="80" cy="74" r="9.5"/><circle cx="106" cy="72" r="10.5"/><circle cx="93" cy="65" r="10"/></g>
+      <circle cx="82" cy="100" r="6" fill="#2B3A55"/><circle cx="104" cy="100" r="6" fill="#2B3A55"/>
+      <circle cx="84" cy="98" r="2" fill="#fff"/><circle cx="106" cy="98" r="2" fill="#fff"/>
+      <ellipse cx="74" cy="118" rx="7" ry="4.5" fill="#FF9DB0"/><ellipse cx="112" cy="118" rx="7" ry="4.5" fill="#FF9DB0"/>
+      <path d="M84 116 q9 9 18 0" fill="none" stroke="#2B3A55" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <circle cx="51" cy="13" r="9" fill="#FFC93C"/><path d="M48 8.5 L56 13 L48 17.5Z" fill="#2B3A55"/>
+  </symbol>
+  <symbol id="tri" viewBox="0 0 20 20"><path d="M5 3 L17 10 L5 17 Z" fill="#3a2408"/></symbol>
+</defs></svg>
+<header class="bar gut"><div class="in"><a class="brand" href="index.html"><svg aria-hidden="true"><use href="#logo"/></svg><span class="word"><span>Clubinho <b>do Reino</b></span></span></a><a class="pill" href="index.html">← Estante</a></div></header>
+<section class="hero gut"><div class="in">
+  <div class="crayons" aria-hidden="true">🖍️</div>
+  <h1>Bônus para imprimir</h1>
+  <p>Imprima, pinte e brinque com as histórias. Folhas A4.</p>
+  <div class="idade">🧒 Para crianças de 3 a 7 anos</div>
+</div></section>
+<main class="gut"><div class="in">
+  <ul class="grid" id="kits"></ul>
+  <section class="dicas">
+    <h2>O que vem em cada kit</h2>
+    <ul>
+      <li>3 desenhos para colorir, com traço grosso e uma frase da história</li>
+      <li>Caça-palavras com letras grandes e um quiz de 5 perguntas</li>
+      <li>Um labirinto da Lili e uma página de respostas para os adultos</li>
+    </ul>
+    <p style="margin:4px 0 0;color:var(--tinta2)">Dica: imprima em “tamanho real” (100%), em preto e branco, para economizar tinta.</p>
+  </section>
+  <p class="rodape"><a href="pais.html">Área dos Pais</a> · <a href="termos.html">Termos de Uso</a></p>
+</div></main>
+<script>
+const KITS=[['criacao','A Criação','Gênesis 1–2'],['noe','Noé e a Arca','Gênesis 6–9'],['davi','Davi e Golias','1 Samuel 17'],['jonas','Jonas e o Grande Peixe','Jonas 1–4'],['rute','Rute e Boaz','Rute 1–4'],
+  ['natal','O Nascimento de Jesus','Lucas 2 · Mateus 2'],['tempestade','Jesus Acalma a Tempestade','Marcos 4'],['ovelha','A Ovelha Perdida','Lucas 15'],['paes','Pães e Peixes','João 6'],['zaqueu','Zaqueu','Lucas 19']];
+const KB={"rute": 593, "ovelha": 528, "davi": 538, "criacao": 571, "zaqueu": 549, "natal": 533, "jonas": 541, "noe": 537, "paes": 520, "tempestade": 533};
+const ul=document.getElementById('kits');
+for(const [id,nome,ref] of KITS){
+  const li=document.createElement('li'); li.className='card';
+  li.innerHTML=`<div class="thumb"><img src="bonus/${id}.png" alt="Desenho para colorir: ${nome}" loading="lazy" width="360" height="439"><span class="pg">8 páginas</span></div>
+    <h2>${nome}</h2><p class="ref">${ref} · PDF ${KB[id]? Math.round(KB[id]/10)*10+' KB':''}</p>
+    <a class="btn play" href="bonus/${id}.pdf" download="Clubinho-do-Reino-${id}.pdf">⬇️ Baixar PDF</a>`;
+  ul.appendChild(li);
+}
+</script>

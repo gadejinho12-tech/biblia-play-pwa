@@ -1,0 +1,14 @@
+# Cenas dos filmes usadas nas páginas de colorir (2 por história; a 3ª página é um desenho próprio em desenhos.js).
+# história  cena:tempo:cx:cy:altura
+#   cx,cy  = centro do recorte (fração da tela do filme) ou cx=auto (enquadra os personagens sozinho)
+#   altura = altura do recorte em unidades do filme (720 = tela toda; com auto, é o mínimo)
+criacao jardim:5:auto:0:720 descanso:5:auto:0:720
+noe arcoiris:4:.5:.5:720 pomba:5:.5:.55:600
+davi golias:5:.58:.55:620 pasto:5:auto:0:720
+jonas porto:5:auto:0:720 tempestade_j:5:auto:0:720
+rute conversa:5:auto:0:720 casa:5:auto:0:720
+natal estabulo:5:.5:.45:700 anjos_ceu:5:auto:0:720
+tempestade acorda:5:auto:0:720 tempestade_dorme:5:.45:.62:500
+ovelha ombros:5:auto:0:720 falta:5:auto:0:720
+paes agradece:5:auto:0:720 sobras:5:auto:0:720
+zaqueu sobe:5:.5:.5:720 chama:5:auto:0:720

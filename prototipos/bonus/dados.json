@@ -1,0 +1,920 @@
+{
+ "WORDS": {
+  "criacao": [
+   "LUZ",
+   "CEU",
+   "MAR",
+   "SOL",
+   "LUA",
+   "TERRA",
+   "FLOR",
+   "PEIXE",
+   "ADAO",
+   "EVA",
+   "ESTRELA",
+   "JARDIM"
+  ],
+  "noe": [
+   "NOE",
+   "ARCA",
+   "CHUVA",
+   "POMBA",
+   "ANIMAIS",
+   "ARCOIRIS",
+   "PROMESSA",
+   "FAMILIA",
+   "AGUA",
+   "NUVEM"
+  ],
+  "davi": [
+   "DAVI",
+   "GOLIAS",
+   "FUNDA",
+   "PEDRA",
+   "OVELHA",
+   "HARPA",
+   "PASTOR",
+   "CORAGEM",
+   "REI",
+   "SAUL"
+  ],
+  "jonas": [
+   "JONAS",
+   "PEIXE",
+   "NAVIO",
+   "MAR",
+   "NINIVE",
+   "PERDAO",
+   "ORACAO",
+   "PRAIA",
+   "VENTO",
+   "CHANCE"
+  ],
+  "natal": [
+   "JESUS",
+   "MARIA",
+   "JOSE",
+   "BELEM",
+   "ESTRELA",
+   "ANJO",
+   "PASTOR",
+   "MAGOS",
+   "OURO",
+   "PRESENTE",
+   "MANJEDOURA",
+   "PAZ"
+  ],
+  "tempestade": [
+   "JESUS",
+   "BARCO",
+   "VENTO",
+   "ONDAS",
+   "CALMA",
+   "PEDRO",
+   "FE",
+   "MEDO",
+   "MAR",
+   "CHUVA"
+  ],
+  "ovelha": [
+   "OVELHA",
+   "PASTOR",
+   "CEM",
+   "PERDIDA",
+   "ACHOU",
+   "FESTA",
+   "CEU",
+   "ALEGRIA",
+   "JESUS",
+   "OMBROS"
+  ],
+  "paes": [
+   "PAES",
+   "PEIXES",
+   "MENINO",
+   "LANCHE",
+   "CESTOS",
+   "DOZE",
+   "JESUS",
+   "GRAMA",
+   "REPARTIR",
+   "POVO"
+  ],
+  "zaqueu": [
+   "ZAQUEU",
+   "ARVORE",
+   "JERICO",
+   "JESUS",
+   "CASA",
+   "MOEDAS",
+   "DEVOLVER",
+   "ALEGRIA",
+   "CORACAO",
+   "POBRES"
+  ]
+ },
+ "ACENTO": {
+  "ADAO": "ADÃO",
+  "CEU": "CÉU",
+  "NOE": "NOÉ",
+  "AGUA": "ÁGUA",
+  "FAMILIA": "FAMÍLIA",
+  "ARCOIRIS": "ARCO-ÍRIS",
+  "NINIVE": "NÍNIVE",
+  "PERDAO": "PERDÃO",
+  "ORACAO": "ORAÇÃO",
+  "JOSE": "JOSÉ",
+  "BELEM": "BELÉM",
+  "FE": "FÉ",
+  "PAES": "PÃES",
+  "ARVORE": "ÁRVORE",
+  "JERICO": "JERICÓ",
+  "CORACAO": "CORAÇÃO"
+ },
+ "QS": [
+  {
+   "s": "criacao",
+   "q": "O que Deus criou no primeiro dia?",
+   "a": [
+    "A luz",
+    "Os animais",
+    "Os peixes"
+   ],
+   "ref": ""
+  },
+  {
+   "s": "criacao",
+   "q": "Em qual dia Deus fez o sol, a lua e as estrelas?",
+   "a": [
+    "No quarto dia",
+    "No primeiro dia",
+    "No sétimo dia"
+   ],
+   "ref": ""
+  },
+  {
+   "s": "criacao",
+   "q": "O que Deus fez no sétimo dia?",
+   "a": [
+    "Descansou",
+    "Fez o mar",
+    "Fez os peixes"
+   ],
+   "ref": ""
+  },
+  {
+   "s": "criacao",
+   "q": "Como se chamavam o primeiro homem e a primeira mulher?",
+   "a": [
+    "Adão e Eva",
+    "Noé e Sara",
+    "Davi e Ester"
+   ],
+   "ref": ""
+  },
+  {
+   "s": "criacao",
+   "q": "Deus olhou tudo o que tinha feito. O que Ele achou?",
+   "a": [
+    "Que era muito bom",
+    "Que estava mais ou menos",
+    "Que estava feio"
+   ],
+   "ref": ""
+  },
+  {
+   "s": "noe",
+   "q": "O que Deus pediu para Noé construir?",
+   "a": [
+    "Uma arca",
+    "Uma casa",
+    "Uma torre"
+   ],
+   "ref": ""
+  },
+  {
+   "s": "noe",
+   "q": "Como os animais entraram na arca?",
+   "a": [
+    "De dois em dois",
+    "Um de cada vez",
+    "Todos voando"
+   ],
+   "ref": ""
+  },
+  {
+   "s": "noe",
+   "q": "Quantos dias e noites choveu?",
+   "a": [
+    "Quarenta",
+    "Sete",
+    "Três"
+   ],
+   "ref": ""
+  },
+  {
+   "s": "noe",
+   "q": "O que a pomba trouxe no bico?",
+   "a": [
+    "Uma folha de oliveira",
+    "Um peixinho",
+    "Uma flor"
+   ],
+   "ref": ""
+  },
+  {
+   "s": "noe",
+   "q": "Qual foi o sinal da promessa de Deus para Noé?",
+   "a": [
+    "O arco-íris",
+    "Uma estrela",
+    "Uma nuvem"
+   ],
+   "ref": ""
+  },
+  {
+   "s": "davi",
+   "q": "O que Davi fazia antes de enfrentar o gigante?",
+   "a": [
+    "Cuidava das ovelhas",
+    "Já era rei",
+    "Era pescador"
+   ],
+   "ref": ""
+  },
+  {
+   "s": "davi",
+   "q": "Qual era o nome do gigante?",
+   "a": [
+    "Golias",
+    "Sansão",
+    "Faraó"
+   ],
+   "ref": ""
+  },
+  {
+   "s": "davi",
+   "q": "Quantas pedras Davi escolheu no riacho?",
+   "a": [
+    "Cinco",
+    "Duas",
+    "Dez"
+   ],
+   "ref": ""
+  },
+  {
+   "s": "davi",
+   "q": "Por que Davi não usou a armadura do rei?",
+   "a": [
+    "Era grande e pesada demais",
+    "Era feia",
+    "Estava quebrada"
+   ],
+   "ref": ""
+  },
+  {
+   "s": "davi",
+   "q": "Davi disse: a batalha é do...",
+   "a": [
+    "Senhor",
+    "Rei",
+    "Exército"
+   ],
+   "ref": ""
+  },
+  {
+   "s": "jonas",
+   "q": "Para qual cidade Deus mandou Jonas?",
+   "a": [
+    "Nínive",
+    "Belém",
+    "Jerusalém"
+   ],
+   "ref": ""
+  },
+  {
+   "s": "jonas",
+   "q": "O que Jonas fez quando Deus o chamou?",
+   "a": [
+    "Fugiu num navio",
+    "Obedeceu na hora",
+    "Ficou dormindo"
+   ],
+   "ref": ""
+  },
+  {
+   "s": "jonas",
+   "q": "O que engoliu Jonas?",
+   "a": [
+    "Um grande peixe",
+    "Um tubarão",
+    "Um polvo"
+   ],
+   "ref": ""
+  },
+  {
+   "s": "jonas",
+   "q": "O que Jonas fez dentro do peixe?",
+   "a": [
+    "Orou e pediu perdão",
+    "Dormiu",
+    "Cantou uma música"
+   ],
+   "ref": ""
+  },
+  {
+   "s": "jonas",
+   "q": "O que Deus fez com o povo de Nínive?",
+   "a": [
+    "Perdoou",
+    "Castigou",
+    "Esqueceu"
+   ],
+   "ref": ""
+  },
+  {
+   "s": "tempestade",
+   "q": "Onde Jesus estava durante a tempestade?",
+   "a": [
+    "No barco, dormindo num travesseiro",
+    "Na praia",
+    "Numa casa"
+   ],
+   "ref": ""
+  },
+  {
+   "s": "tempestade",
+   "q": "Quem acordou Jesus?",
+   "a": [
+    "Os discípulos",
+    "Os peixes",
+    "Um anjo"
+   ],
+   "ref": ""
+  },
+  {
+   "s": "tempestade",
+   "q": "O que Jesus disse ao mar?",
+   "a": [
+    "Silêncio! Aquiete-se!",
+    "Corra!",
+    "Fique bravo!"
+   ],
+   "ref": ""
+  },
+  {
+   "s": "tempestade",
+   "q": "O que aconteceu depois que Jesus falou?",
+   "a": [
+    "O mar ficou calmo",
+    "Choveu mais forte",
+    "O barco afundou"
+   ],
+   "ref": ""
+  },
+  {
+   "s": "tempestade",
+   "q": "Quando sentimos medo, o que podemos fazer?",
+   "a": [
+    "Chamar por Jesus",
+    "Fugir",
+    "Ficar bravo"
+   ],
+   "ref": ""
+  },
+  {
+   "s": "criacao",
+   "q": "O que Deus criou no princípio?",
+   "a": [
+    "Os céus e a terra",
+    "Só os animais",
+    "Só o mar",
+    "Só as pessoas"
+   ],
+   "ref": "Gênesis 1:1"
+  },
+  {
+   "s": "criacao",
+   "q": "Deus mandou que as águas ficassem cheias de quê?",
+   "a": [
+    "Peixes",
+    "Pedras",
+    "Areia",
+    "Flores"
+   ],
+   "ref": "Gênesis 1:20"
+  },
+  {
+   "s": "noe",
+   "q": "De que material Noé construiu a arca?",
+   "a": [
+    "Madeira",
+    "Pedra",
+    "Metal",
+    "Barro"
+   ],
+   "ref": "Gênesis 6:14"
+  },
+  {
+   "s": "noe",
+   "q": "Quantos de cada animal Noé levou para a arca?",
+   "a": [
+    "Um casal: macho e fêmea",
+    "Só os filhotes",
+    "Somente os grandes",
+    "Nenhum, só pessoas"
+   ],
+   "ref": "Gênesis 6:19-20"
+  },
+  {
+   "s": "noe",
+   "q": "Como Noé agiu diante do que Deus pediu?",
+   "a": [
+    "Obedeceu, fazendo tudo como Deus mandou",
+    "Reclamou e não quis fazer",
+    "Pediu para outra pessoa fazer",
+    "Fez só uma parte"
+   ],
+   "ref": "Gênesis 6:22"
+  },
+  {
+   "s": "noe",
+   "q": "O que Deus prometeu a Noé depois do dilúvio?",
+   "a": [
+    "Nunca mais destruir a terra com um dilúvio",
+    "Que Noé seria rei",
+    "Que nunca mais choveria",
+    "Um barco novo para Noé"
+   ],
+   "ref": "Gênesis 9:11"
+  },
+  {
+   "s": "noe",
+   "q": "O que a construção da arca ensina sobre Noé?",
+   "a": [
+    "Que ele confiava e obedecia a Deus, mesmo sem entender tudo",
+    "Que ele tinha muito dinheiro",
+    "Que ele era o mais forte da cidade",
+    "Que ele sabia nadar muito bem"
+   ],
+   "ref": "Hebreus 11:7"
+  },
+  {
+   "s": "jonas",
+   "q": "O que aconteceu no mar enquanto Jonas fugia?",
+   "a": [
+    "Veio uma tempestade muito forte",
+    "O mar ficou calmo demais",
+    "Apareceu um arco-íris",
+    "O navio ficou mais rápido"
+   ],
+   "ref": "Jonas 1:4"
+  },
+  {
+   "s": "jonas",
+   "q": "O que os marinheiros fizeram com Jonas durante a tempestade?",
+   "a": [
+    "Jogaram Jonas no mar, a pedido dele",
+    "Esconderam ele no porão",
+    "Deram comida para ele",
+    "Fizeram uma festa"
+   ],
+   "ref": "Jonas 1:15"
+  },
+  {
+   "s": "jonas",
+   "q": "Quanto tempo Jonas ficou dentro do peixe?",
+   "a": [
+    "Três dias e três noites",
+    "Uma hora",
+    "Uma semana",
+    "Um ano"
+   ],
+   "ref": "Jonas 1:17"
+  },
+  {
+   "s": "jonas",
+   "q": "O que Jonas fez depois que o peixe o deixou na praia?",
+   "a": [
+    "Foi a Nínive avisar o povo, como Deus pediu",
+    "Voltou para casa e nunca mais saiu",
+    "Foi pescar de novo",
+    "Construiu um barco novo"
+   ],
+   "ref": "Jonas 3:3"
+  },
+  {
+   "s": "jonas",
+   "q": "Qual é a lição da história de Jonas?",
+   "a": [
+    "Não dá para fugir de Deus, mas Ele nos dá novas chances",
+    "Que peixes são perigosos",
+    "Que navios afundam fácil",
+    "Que Nínive era pequena"
+   ],
+   "ref": "Jonas 4:2"
+  },
+  {
+   "s": "davi",
+   "q": "Quem era Golias?",
+   "a": [
+    "Um gigante guerreiro do exército filisteu",
+    "Um rei muito bondoso",
+    "Um pastor de ovelhas",
+    "Um profeta idoso"
+   ],
+   "ref": "1 Samuel 17:4"
+  },
+  {
+   "s": "davi",
+   "q": "O que Davi usou para enfrentar Golias?",
+   "a": [
+    "Uma funda e uma pedra",
+    "Uma espada gigante",
+    "Uma armadura pesada",
+    "Um arco e flecha"
+   ],
+   "ref": "1 Samuel 17:40"
+  },
+  {
+   "s": "davi",
+   "q": "Por que Davi não teve medo de Golias?",
+   "a": [
+    "Porque confiava que o Senhor estava com ele",
+    "Porque era muito forte",
+    "Porque tinha uma armadura mágica",
+    "Porque Golias era pequeno"
+   ],
+   "ref": "1 Samuel 17:37"
+  },
+  {
+   "s": "davi",
+   "q": "Onde a pedra da funda de Davi acertou Golias?",
+   "a": [
+    "Na testa",
+    "No pé",
+    "No braço",
+    "Nas costas"
+   ],
+   "ref": "1 Samuel 17:49"
+  },
+  {
+   "s": "davi",
+   "q": "O que a história de Davi e Golias ensina sobre coragem?",
+   "a": [
+    "Que a coragem de verdade vem de confiar em Deus",
+    "Que só quem é grande vence",
+    "Que é preciso ter uma armadura cara",
+    "Que devemos fugir de tudo"
+   ],
+   "ref": "1 Samuel 17:45"
+  },
+  {
+   "s": "daniel",
+   "q": "Por que Daniel foi jogado na cova dos leões?",
+   "a": [
+    "Porque continuou orando a Deus, mesmo sendo proibido",
+    "Porque roubou comida",
+    "Porque brigou com o rei",
+    "Porque perdeu uma batalha"
+   ],
+   "ref": "Daniel 6:10"
+  },
+  {
+   "s": "daniel",
+   "q": "Quantas vezes por dia Daniel orava a Deus?",
+   "a": [
+    "Três vezes",
+    "Uma vez",
+    "Duas vezes",
+    "Cinco vezes"
+   ],
+   "ref": "Daniel 6:10"
+  },
+  {
+   "s": "daniel",
+   "q": "Quem era o rei na história de Daniel e os leões?",
+   "a": [
+    "Dario",
+    "Faraó",
+    "Salomão",
+    "Herodes"
+   ],
+   "ref": "Daniel 6:1"
+  },
+  {
+   "s": "daniel",
+   "q": "O que Deus enviou para proteger Daniel na cova?",
+   "a": [
+    "Um anjo",
+    "Um exército",
+    "Uma tempestade",
+    "Um profeta"
+   ],
+   "ref": "Daniel 6:22"
+  },
+  {
+   "s": "daniel",
+   "q": "O que aconteceu com os leões enquanto Daniel estava na cova?",
+   "a": [
+    "Deus fechou a boca deles",
+    "Eles dormiram por acaso",
+    "Eles foram embora da cova",
+    "Eles ficaram bravos"
+   ],
+   "ref": "Daniel 6:22"
+  },
+  {
+   "s": "daniel",
+   "q": "O que aconteceu com Daniel depois de uma noite na cova?",
+   "a": [
+    "Nenhum mal aconteceu a ele",
+    "Ele se machucou um pouco",
+    "Ele ficou doente",
+    "Ele teve que lutar com os leões"
+   ],
+   "ref": "Daniel 6:23"
+  },
+  {
+   "s": "daniel",
+   "q": "O que a história de Daniel ensina?",
+   "a": [
+    "Que ser fiel a Deus vale a pena, mesmo com medo",
+    "Que orar é perigoso",
+    "Que leões nunca fazem mal",
+    "Que é melhor esconder a fé"
+   ],
+   "ref": "Daniel 6:26"
+  },
+  {
+   "s": "natal",
+   "q": "Em qual cidade Jesus nasceu?",
+   "a": [
+    "Belém",
+    "Nínive",
+    "Jerusalém"
+   ],
+   "ref": "Lucas 2:4"
+  },
+  {
+   "s": "natal",
+   "q": "Onde Maria deitou o bebê Jesus?",
+   "a": [
+    "Numa manjedoura",
+    "Numa cama de ouro",
+    "Num barco"
+   ],
+   "ref": "Lucas 2:7"
+  },
+  {
+   "s": "natal",
+   "q": "Quem avisou os pastores que Jesus tinha nascido?",
+   "a": [
+    "Um anjo",
+    "Um rei",
+    "Um peixe"
+   ],
+   "ref": "Lucas 2:10"
+  },
+  {
+   "s": "natal",
+   "q": "O que guiou os sábios do Oriente até Jesus?",
+   "a": [
+    "Uma estrela",
+    "Um mapa",
+    "Uma nuvem"
+   ],
+   "ref": "Mateus 2:9"
+  },
+  {
+   "s": "natal",
+   "q": "Quais presentes os sábios deram a Jesus?",
+   "a": [
+    "Ouro, incenso e mirra",
+    "Brinquedos",
+    "Frutas e pães"
+   ],
+   "ref": "Mateus 2:11"
+  },
+  {
+   "s": "ovelha",
+   "q": "Quantas ovelhas o pastor tinha?",
+   "a": [
+    "Cem",
+    "Dez",
+    "Duas",
+    "Mil"
+   ],
+   "ref": "Lucas 15:4"
+  },
+  {
+   "s": "ovelha",
+   "q": "Quantas ovelhas se perderam?",
+   "a": [
+    "Uma",
+    "Todas",
+    "Cinco",
+    "Nenhuma"
+   ],
+   "ref": "Lucas 15:4"
+  },
+  {
+   "s": "ovelha",
+   "q": "O que o pastor fez quando viu que faltava uma?",
+   "a": [
+    "Foi procurar até achar",
+    "Foi dormir",
+    "Ficou bravo",
+    "Desistiu"
+   ],
+   "ref": "Lucas 15:4"
+  },
+  {
+   "s": "ovelha",
+   "q": "Como o pastor levou a ovelhinha para casa?",
+   "a": [
+    "Nos ombros",
+    "Numa carroça",
+    "Num barco",
+    "Puxando pela corda"
+   ],
+   "ref": "Lucas 15:5"
+  },
+  {
+   "s": "ovelha",
+   "q": "Quem é o Bom Pastor?",
+   "a": [
+    "Jesus",
+    "Davi",
+    "Noé",
+    "Jonas"
+   ],
+   "ref": "João 10:11"
+  },
+  {
+   "s": "paes",
+   "q": "O que o menino tinha no lanche?",
+   "a": [
+    "Cinco pães e dois peixes",
+    "Uma maçã",
+    "Bolo e suco",
+    "Nada"
+   ],
+   "ref": "João 6:9"
+  },
+  {
+   "s": "paes",
+   "q": "O que Jesus fez antes de repartir os pães?",
+   "a": [
+    "Agradeceu a Deus",
+    "Dormiu",
+    "Foi embora",
+    "Pescou mais peixes"
+   ],
+   "ref": "João 6:11"
+  },
+  {
+   "s": "paes",
+   "q": "Onde o povo se sentou para comer?",
+   "a": [
+    "Na grama",
+    "No barco",
+    "No telhado",
+    "Na areia do mar"
+   ],
+   "ref": "João 6:10"
+  },
+  {
+   "s": "paes",
+   "q": "Quantos cestos sobraram?",
+   "a": [
+    "Doze",
+    "Dois",
+    "Cem",
+    "Nenhum"
+   ],
+   "ref": "João 6:13"
+  },
+  {
+   "s": "paes",
+   "q": "Jesus disse: Eu sou o pão da...",
+   "a": [
+    "Vida",
+    "Manhã",
+    "Casa",
+    "Festa"
+   ],
+   "ref": "João 6:35"
+  },
+  {
+   "s": "zaqueu",
+   "q": "Por que Zaqueu subiu na árvore?",
+   "a": [
+    "Para ver Jesus",
+    "Para pegar frutas",
+    "Para se esconder da chuva",
+    "Para brincar"
+   ],
+   "ref": "Lucas 19:3-4"
+  },
+  {
+   "s": "zaqueu",
+   "q": "Como era Zaqueu?",
+   "a": [
+    "Baixinho",
+    "Um gigante",
+    "Um menino",
+    "Um rei"
+   ],
+   "ref": "Lucas 19:3"
+  },
+  {
+   "s": "zaqueu",
+   "q": "O que Jesus disse a Zaqueu?",
+   "a": [
+    "Desça, hoje vou ficar na sua casa",
+    "Fique aí em cima",
+    "Vá embora",
+    "Pule da árvore"
+   ],
+   "ref": "Lucas 19:5"
+  },
+  {
+   "s": "zaqueu",
+   "q": "O que Zaqueu fez depois que Jesus foi à casa dele?",
+   "a": [
+    "Devolveu o que cobrou a mais",
+    "Ficou mais rico",
+    "Fugiu da cidade",
+    "Subiu de novo na árvore"
+   ],
+   "ref": "Lucas 19:8"
+  },
+  {
+   "s": "zaqueu",
+   "q": "Jesus veio buscar e salvar quem estava...",
+   "a": [
+    "Perdido",
+    "Dormindo",
+    "Cansado",
+    "Com fome"
+   ],
+   "ref": "Lucas 19:10"
+  },
+  {
+   "s": "rute",
+   "q": "O que Rute disse para Noemi?",
+   "a": [
+    "Aonde você for, eu irei",
+    "Vou ficar aqui sozinha",
+    "Vá embora",
+    "Não quero ir"
+   ],
+   "ref": "Rute 1:16"
+  },
+  {
+   "s": "rute",
+   "q": "O que Rute pegava no campo de Boaz?",
+   "a": [
+    "As espigas que ficavam no chão",
+    "Flores",
+    "Pedrinhas",
+    "Peixes"
+   ],
+   "ref": "Rute 2:2-3"
+  },
+  {
+   "s": "rute",
+   "q": "Como Boaz tratou Rute?",
+   "a": [
+    "Com bondade",
+    "Com raiva",
+    "Mandou ela embora",
+    "Nem olhou para ela"
+   ],
+   "ref": "Rute 2:8-9"
+  },
+  {
+   "s": "rute",
+   "q": "O que Boaz pediu aos trabalhadores?",
+   "a": [
+    "Deixar cair espigas de propósito para Rute",
+    "Esconder as espigas",
+    "Ir embora mais cedo",
+    "Cantar uma música"
+   ],
+   "ref": "Rute 2:16"
+  },
+  {
+   "s": "rute",
+   "q": "Quem veio da família de Rute e Boaz?",
+   "a": [
+    "O rei Davi, e depois Jesus",
+    "O gigante Golias",
+    "O rei faraó",
+    "O profeta Jonas"
+   ],
+   "ref": "Rute 4:17"
+  }
+ ]
+}
