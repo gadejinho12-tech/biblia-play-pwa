@@ -47,6 +47,35 @@
   // Entrar com Google: volta para a mesma página já conectado
   async function google(volta){ const s = await sb(); const { error } = await s.auth.signInWithOAuth({ provider:'google', options:{ redirectTo: volta || location.href.split('#')[0], queryParams:{ prompt:'select_account' } } }); if(error) throw error; }
   async function logout(){ try{ const s = await sb(); if(s) await s.auth.signOut(); }catch(e){} setCache(null); }
+  // Erro de login que volta do Google/Supabase no endereço (ex.: ?error=...&error_description=OAuth+state+has+expired):
+  // mostra um aviso simples, com botão para tentar de novo, e limpa o endereço.
+  (function avisoErroLogin(){
+    let q, h;
+    try{ q = new URLSearchParams(location.search); h = new URLSearchParams(location.hash.replace(/^#/, '')); }catch(e){ return; }
+    const erro = q.get('error') || h.get('error') || q.get('error_code') || h.get('error_code');
+    if(!erro) return;
+    const desc = (q.get('error_description') || h.get('error_description') || '') + ' ' + (q.get('error_code') || h.get('error_code') || '');
+    const msg = /expired|state|timeout|vencid/i.test(desc) ? 'O login demorou demais e não foi concluído. É só tentar de novo.'
+              : /access_denied|cancel/i.test(desc + erro) ? 'O login foi cancelado. Quando quiser, é só tentar de novo.'
+              : 'Não conseguimos concluir o login. Tente de novo.';
+    try{
+      ['error','error_code','error_description','state','code'].forEach(k => q.delete(k));
+      const qs = q.toString(); history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
+    }catch(e){}
+    const mostrar = () => {
+      if(document.getElementById('bpErroLogin')) return;
+      const d = document.createElement('div'); d.id = 'bpErroLogin'; d.setAttribute('role', 'alert');
+      d.style.cssText = 'position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:100000;width:min(440px,calc(100% - 32px));background:#fff;color:#2B3A55;border-radius:20px;padding:16px 18px;box-shadow:0 10px 30px rgba(43,58,85,.25),0 0 0 3px #FFC93C;font:700 16px/1.4 Nunito,system-ui,sans-serif;display:grid;gap:12px';
+      const naEntrar = pageId() === 'entrar';
+      d.innerHTML = '<div>⚠️ ' + msg + '</div><div style="display:flex;gap:8px;flex-wrap:wrap">'
+        + (naEntrar ? '' : '<a href="entrar.html" style="flex:1;min-height:44px;display:grid;place-items:center;border-radius:999px;background:#E8631A;color:#fff;text-decoration:none;font-weight:800">Tentar de novo</a>')
+        + '<button type="button" style="flex:1;min-height:44px;border:0;border-radius:999px;background:#EEF3F8;color:#2B3A55;font:800 15px Nunito,sans-serif;cursor:pointer">' + (naEntrar ? 'Ok, vou tentar de novo' : 'Fechar') + '</button></div>';
+      d.querySelector('button').onclick = () => d.remove();
+      document.body.appendChild(d);
+    };
+    if(document.body) mostrar(); else document.addEventListener('DOMContentLoaded', mostrar);
+  })();
+
   window.BPConta = { ON, isFree, isSub, refresh, sendCode, verify, google, logout, cache, pageId, config: C };
   // portão: página paga sem assinatura → página "Assinar" (e volta depois)
   if(ON && !isFree(pageId()) && !isSub()) location.replace('assinar.html?de=' + encodeURIComponent(pageId()));

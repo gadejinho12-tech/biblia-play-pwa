@@ -1,6 +1,6 @@
 // Clubinho do Reino Filmes — funciona sem internet depois do primeiro acesso.
 // IMPORTANTE: ao publicar uma versão nova, aumente a VERSAO para os aparelhos baixarem tudo de novo.
-const VERSAO='filmes-v29';
+const VERSAO='filmes-v31';
 const ARQUIVOS=[
   './',
   './ajudante.html',
