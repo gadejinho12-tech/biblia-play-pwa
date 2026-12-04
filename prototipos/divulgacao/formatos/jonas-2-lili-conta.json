@@ -1,0 +1,126 @@
+{
+ "nome": "jonas-2-lili-conta",
+ "selo": "📖 A Lili conta",
+ "musica": "caixinha",
+ "falas": [
+  {
+   "t": "Jonas tentou fugir de Deus... e olha no que deu!",
+   "topo": "Jonas tentou <em>fugir de Deus</em>… e olha no que deu! 🌊",
+   "semLegenda": true,
+   "cena": [
+    7,
+    6.0
+   ],
+   "humor": "susto",
+   "pausa": 0.3,
+   "zoom": 1.6,
+   "foco": "50% 62%"
+  },
+  {
+   "t": "Deus pediu para Jonas levar um recado à cidade de Nínive.",
+   "leg": [
+    "Deus pediu para Jonas levar",
+    "um recado à cidade de <em>Nínive</em>."
+   ],
+   "cena": [
+    2,
+    2.0
+   ],
+   "pausa": 0.15
+  },
+  {
+   "t": "Mas Jonas não quis ir, e fugiu num barco!",
+   "leg": [
+    "Mas Jonas não quis ir,",
+    "e <em>fugiu num barco!</em>"
+   ],
+   "cena": [
+    5,
+    2.6
+   ],
+   "pausa": 0.15
+  },
+  {
+   "t": "Aí, veio uma tempestade enorme!",
+   "leg": [
+    "Aí, veio uma <em>tempestade enorme!</em>"
+   ],
+   "cena": [
+    7,
+    2.6
+   ],
+   "humor": "susto",
+   "pausa": 0.15
+  },
+  {
+   "t": "Jonas foi parar no mar, e Deus mandou um peixe gigante, que engoliu Jonas!",
+   "leg": [
+    "Jonas foi parar no mar,",
+    "e Deus mandou um <em>peixe gigante</em>, que engoliu Jonas!"
+   ],
+   "cena": [
+    12,
+    1.6
+   ],
+   "humor": "susto",
+   "pausa": 0.15,
+   "zoom": 1.15
+  },
+  {
+   "t": "Lá dentro, Jonas orou e pediu perdão a Deus.",
+   "leg": [
+    "Lá dentro, Jonas <em>orou</em>",
+    "e pediu perdão a Deus."
+   ],
+   "cena": [
+    13,
+    3.0
+   ],
+   "pausa": 0.15
+  },
+  {
+   "t": "E o peixe devolveu Jonas na praia!",
+   "leg": [
+    "E o peixe devolveu Jonas <em>na praia!</em>"
+   ],
+   "cena": [
+    14,
+    0.25
+   ],
+   "humor": "feliz",
+   "pausa": 0.15
+  },
+  {
+   "t": "Dessa vez, Jonas obedeceu. E Deus perdoou a cidade de Nínive!",
+   "leg": [
+    "Dessa vez, Jonas <em>obedeceu</em>.",
+    "E Deus perdoou a cidade de Nínive!"
+   ],
+   "cena": [
+    17,
+    1.2
+   ],
+   "humor": "feliz",
+   "pausa": 0.15
+  },
+  {
+   "t": "Deus sempre dá uma nova chance!",
+   "leg": [
+    "Deus sempre dá uma <em>nova chance!</em>"
+   ],
+   "cena": [
+    18,
+    1.5
+   ],
+   "humor": "feliz",
+   "cartaz": "Deus sempre dá<br>uma <span style=\"color:#E8631A\">nova chance!</span>",
+   "pausa": 1.0,
+   "semLegenda": true
+  },
+  {
+   "t": "Clubinho do Reino!",
+   "fim": true
+  }
+ ],
+ "fim_min": 2.4
+}

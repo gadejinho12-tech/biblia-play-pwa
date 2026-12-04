@@ -1,0 +1,66 @@
+{
+ "nome": "jonas-3-trecho",
+ "selo": "🎬 Trecho do filme",
+ "musica": "filme",
+ "falas": [
+  {
+   "rec": "v05",
+   "t": "Mas Deus mandou um vento muito forte, e uma grande tempestade sacudiu o navio.",
+   "leg": [
+    "Mas Deus mandou um vento muito forte,",
+    "e uma grande tempestade sacudiu o navio."
+   ],
+   "topo": "O que aconteceu com <em>Jonas</em> no mar? 🌊",
+   "cena": [
+    7,
+    1.8
+   ],
+   "ref": "Jonas 1:4",
+   "humor": "susto",
+   "pausa": 0.35,
+   "humorMusica": "tempestade_j",
+   "topoAte": 2.9,
+   "zoom": 1.5,
+   "foco": "50% 62%"
+  },
+  {
+   "rec": "v08",
+   "t": "Assim que Jonas caiu na água, o mar ficou calminho.",
+   "leg": [
+    "Assim que Jonas caiu na água,",
+    "o mar ficou calminho."
+   ],
+   "cena": [
+    10,
+    0.0
+   ],
+   "ref": "Jonas 1:15",
+   "pausa": 0.3,
+   "humorMusica": "mergulho",
+   "zoom": 1.12
+  },
+  {
+   "rec": "v09",
+   "t": "E Deus mandou um grande peixe, que engoliu Jonas! Ele ficou três dias e três noites dentro do peixe.",
+   "leg": [
+    "E Deus mandou um grande peixe,",
+    "que engoliu Jonas!",
+    "Ele ficou três dias e três noites",
+    "dentro do peixe."
+   ],
+   "cena": [
+    12,
+    0.6
+   ],
+   "ref": "Jonas 1:17",
+   "pausa": 0.5,
+   "humorMusica": "peixe"
+  },
+  {
+   "t": "Papai e mamãe: o filme completo e o jogo do Jonas estão no Clubinho do Reino!",
+   "fim": true,
+   "pais": true
+  }
+ ],
+ "fim_min": 3.0
+}
