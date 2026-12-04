@@ -1,0 +1,73 @@
+{
+ "nome": "modelo-davi",
+ "filme": "davi",
+ "selo": "💡 Você sabia?",
+ "musica": "caixinha",
+ "fimCartao": "<b>Pais:</b> o filme completo e o jogo do Davi estão no Clubinho do Reino",
+ "falas": [
+  {
+   "t": "Um gigante de quase três metros?!",
+   "topo": "Um gigante de <em>quase 3 metros?!</em> 😮",
+   "semLegenda": true,
+   "cena": [
+    8,
+    4.0
+   ],
+   "humor": "susto",
+   "pausa": 0.35,
+   "zoom": 1.25,
+   "foco": "70% 62%"
+  },
+  {
+   "t": "É verdade! O gigante Golias tinha quase três metros de altura.",
+   "leg": [
+    "É verdade!",
+    "O gigante Golias tinha <em>quase três metros</em> de altura."
+   ],
+   "cena": [
+    7,
+    3.5
+   ],
+   "cartaz": "quase 3 metros!",
+   "ref": "1 Samuel 17:4",
+   "pausa": 0.3,
+   "zoom": 1.2,
+   "foco": "65% 62%"
+  },
+  {
+   "t": "Davi pegou cinco pedrinhas bem lisinhas...",
+   "leg": [
+    "Davi pegou <em>cinco pedrinhas</em> bem lisinhas..."
+   ],
+   "cena": [
+    15,
+    1.0
+   ],
+   "ref": "1 Samuel 17:40",
+   "pausa": 0.25,
+   "zoom": 1.4,
+   "foco": "50% 58%"
+  },
+  {
+   "t": "mas precisou de uma só!",
+   "leg": [
+    "mas precisou de <em>uma só!</em>"
+   ],
+   "cena": [
+    19,
+    3.0
+   ],
+   "ref": "1 Samuel 17:49",
+   "humor": "feliz",
+   "pausa": 0.45,
+   "zoom": 1.04,
+   "foco": "60% 50%"
+  },
+  {
+   "t": "Papai e mamãe: o filme completo e o jogo do Davi estão no Clubinho do Reino!",
+   "fim": true,
+   "pais": true
+  }
+ ],
+ "fim_min": 3.0
+}

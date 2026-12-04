@@ -1,0 +1,74 @@
+{
+ "nome": "modelo-rute",
+ "filme": "rute",
+ "selo": "💡 Você sabia?",
+ "musica": "caixinha",
+ "fimCartao": "<b>Pais:</b> o filme completo e o jogo da Rute estão no Clubinho do Reino",
+ "falas": [
+  {
+   "t": "Ela foi bisavó de um rei?!",
+   "topo": "Ela foi <em>bisavó de um rei?!</em> 👑",
+   "semLegenda": true,
+   "cena": [
+    12,
+    2.0
+   ],
+   "humor": "susto",
+   "pausa": 0.35,
+   "zoom": 1.9,
+   "foco": "45% 66%"
+  },
+  {
+   "t": "É verdade! Rute se casou com Boaz, e eles tiveram o Obede.",
+   "leg": [
+    "É verdade! Rute se casou com Boaz,",
+    "e eles tiveram o <em>Obede</em>."
+   ],
+   "cena": [
+    18,
+    1.5
+   ],
+   "ref": "Rute 4:13",
+   "pausa": 0.3,
+   "zoom": 1.4,
+   "foco": "50% 62%"
+  },
+  {
+   "t": "Obede foi o avô do rei Davi. Então, Rute foi bisavó dele!",
+   "leg": [
+    "Obede foi o avô do rei Davi.",
+    "Então, Rute foi <em>bisavó dele!</em>"
+   ],
+   "cena": [
+    19,
+    1.0
+   ],
+   "ref": "Rute 4:17",
+   "pausa": 0.3,
+   "zoom": 1.45,
+   "foco": "40% 62%"
+  },
+  {
+   "t": "E dessa família, depois, veio Jesus!",
+   "leg": [
+    "E dessa família, depois,",
+    "veio <em>Jesus!</em>"
+   ],
+   "cena": [
+    20,
+    1.0
+   ],
+   "ref": "Mateus 1:5",
+   "humor": "feliz",
+   "pausa": 0.45,
+   "zoom": 1.35,
+   "foco": "50% 62%"
+  },
+  {
+   "t": "Papai e mamãe: o filme completo e o jogo da Rute estão no Clubinho do Reino!",
+   "fim": true,
+   "pais": true
+  }
+ ],
+ "fim_min": 3.0
+}

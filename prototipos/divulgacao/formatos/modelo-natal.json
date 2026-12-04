@@ -1,0 +1,57 @@
+{
+ "nome": "modelo-natal",
+ "filme": "natal",
+ "selo": "💡 Você sabia?",
+ "musica": "caixinha",
+ "fimCartao": "<b>Pais:</b> o filme completo e o jogo do Natal estão no Clubinho do Reino",
+ "falas": [
+  {
+   "t": "Jesus nasceu na casa do pão?!",
+   "topo": "Jesus nasceu na <em>“casa do pão”?!</em> 🍞",
+   "semLegenda": true,
+   "cena": [
+    8,
+    3.0
+   ],
+   "humor": "susto",
+   "pausa": 0.35,
+   "zoom": 1.12
+  },
+  {
+   "t": "É verdade! Jesus nasceu em Belém, e Belém quer dizer casa do pão.",
+   "leg": [
+    "É verdade! Jesus nasceu em <em>Belém</em>,",
+    "e Belém quer dizer <em>“casa do pão”</em>."
+   ],
+   "cena": [
+    7,
+    2.0
+   ],
+   "ref": "Lucas 2:4-6",
+   "pausa": 0.3,
+   "zoom": 1.15
+  },
+  {
+   "t": "E Maria deitou o bebê numa manjedoura, o cocho onde os animais comiam!",
+   "leg": [
+    "E Maria deitou o bebê numa <em>manjedoura</em>,",
+    "o cocho onde os animais comiam!"
+   ],
+   "cena": [
+    13,
+    0.6
+   ],
+   "ref": "Lucas 2:7",
+   "humor": "feliz",
+   "pausa": 0.45,
+   "zoom": 1.45,
+   "foco": "50% 62%"
+  },
+  {
+   "t": "Papai e mamãe: o filme completo e o jogo do Natal estão no Clubinho do Reino!",
+   "fim": true,
+   "pais": true
+  }
+ ],
+ "fim_min": 3.0
+}

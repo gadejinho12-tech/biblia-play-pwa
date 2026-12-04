@@ -88,7 +88,8 @@ $('lili').innerHTML=liliSVG(); $('liliFim').innerHTML=liliSVG();
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), eo=x=>1-Math.pow(1-clamp(x,0,1),3), back=x=>{x=clamp(x,0,1);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
 let D=null, SH=[], FIM=null;
 window.iniciar=(d,cenas)=>{ D=d; SH=cenas; FIM=d.falas.find(f=>f.fim);
-  $('selo').textContent=d.selo||''; if(FIM&&FIM.pais) $('fim').classList.add('p-pais'); };
+  $('selo').textContent=d.selo||''; if(FIM&&FIM.pais) $('fim').classList.add('p-pais');
+  if(d.fimCartao) $('fim').querySelector('.pais').innerHTML=d.fimCartao; };
 function poeLili(el,t,b,humor){
   el.classList.toggle('h-feliz',humor==='feliz'); el.classList.toggle('h-susto',humor==='susto');
   const aberto=b>.1, boca=el.querySelector('.boca');
@@ -124,7 +125,7 @@ window.render=async(t)=>{
     lg.style.transform=`scale(${(.94+.06*pop).toFixed(3)})`; }
   if(lg.innerHTML!==txt) lg.innerHTML=txt; lg.style.opacity=txt?1:0;
   // cartaz
-  const cz=$('cartaz'); if(f.cartaz && fi===sh.fala){ cz.firstChild.innerHTML=f.cartaz; const a=clamp((t-f.ini-.35)/.3,0,1); cz.style.opacity=a; cz.style.transform=`scale(${(.5+.5*back((t-f.ini-.35)/.3)).toFixed(3)}) rotate(-4deg)`; } else cz.style.opacity=0;
+  const cz=$('cartaz'); if(f.cartaz && fi===sh.fala){ cz.firstChild.innerHTML=f.cartaz; cz.style.top=(f.cartazTop||300)+'px'; const a=clamp((t-f.ini-.35)/.3,0,1); cz.style.opacity=a; cz.style.transform=`scale(${(.5+.5*back((t-f.ini-.35)/.3)).toFixed(3)}) rotate(-4deg)`; } else cz.style.opacity=0;
   // Lili
   const hum= fi>=0? (F[fi].humor||'') : (f.humor||''); poeLili($('lili'),t,b,hum);
   // cartão final

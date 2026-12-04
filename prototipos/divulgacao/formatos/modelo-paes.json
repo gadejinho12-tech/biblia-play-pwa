@@ -1,0 +1,74 @@
+{
+ "nome": "modelo-paes",
+ "filme": "paes",
+ "selo": "💡 Você sabia?",
+ "musica": "caixinha",
+ "fimCartao": "<b>Pais:</b> o filme completo e o jogo dos Pães e Peixes estão no Clubinho do Reino",
+ "falas": [
+  {
+   "t": "Cinco pães e dois peixes para mais de cinco mil pessoas?!",
+   "topo": "<em>5 pães e 2 peixes</em> para mais de 5 mil pessoas?! 🍞🐟",
+   "semLegenda": true,
+   "cena": [
+    10,
+    2.0
+   ],
+   "humor": "susto",
+   "pausa": 0.35,
+   "zoom": 1.3,
+   "foco": "50% 62%"
+  },
+  {
+   "t": "É verdade! Um menino deu a Jesus cinco pães e dois peixinhos.",
+   "leg": [
+    "É verdade! Um menino deu a Jesus",
+    "<em>cinco pães e dois peixinhos</em>."
+   ],
+   "cena": [
+    7,
+    3.0
+   ],
+   "ref": "João 6:9",
+   "pausa": 0.3,
+   "zoom": 1.15,
+   "foco": "50% 62%"
+  },
+  {
+   "t": "Jesus agradeceu, repartiu, e todo mundo comeu!",
+   "leg": [
+    "Jesus agradeceu, repartiu,",
+    "e <em>todo mundo comeu!</em>"
+   ],
+   "cena": [
+    12,
+    1.5
+   ],
+   "ref": "João 6:11",
+   "pausa": 0.3,
+   "zoom": 1.25,
+   "foco": "45% 55%"
+  },
+  {
+   "t": "E ainda sobraram doze cestos!",
+   "leg": [
+    "E ainda sobraram <em>doze cestos!</em>"
+   ],
+   "cena": [
+    16,
+    1.5
+   ],
+   "cartaz": "12 cestos!",
+   "ref": "João 6:13",
+   "humor": "feliz",
+   "pausa": 0.3,
+   "zoom": 1.25,
+   "foco": "50% 65%"
+  },
+  {
+   "t": "Papai e mamãe: o filme completo e o jogo dos Pães e Peixes estão no Clubinho do Reino!",
+   "fim": true,
+   "pais": true
+  }
+ ],
+ "fim_min": 3.0
+}

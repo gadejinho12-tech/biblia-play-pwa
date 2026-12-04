@@ -1,0 +1,73 @@
+{
+ "nome": "modelo-zaqueu",
+ "filme": "zaqueu",
+ "selo": "💡 Você sabia?",
+ "musica": "caixinha",
+ "fimCartao": "<b>Pais:</b> o filme completo e o jogo do Zaqueu estão no Clubinho do Reino",
+ "falas": [
+  {
+   "t": "Um homem subiu na árvore para ver Jesus?!",
+   "topo": "Um homem subiu na <em>árvore</em> para ver Jesus?! 🌳",
+   "semLegenda": true,
+   "cena": [
+    7,
+    1.0
+   ],
+   "humor": "susto",
+   "pausa": 0.35,
+   "zoom": 1.12
+  },
+  {
+   "t": "É verdade! Zaqueu era baixinho, e não conseguia ver Jesus no meio do povo.",
+   "leg": [
+    "É verdade! Zaqueu era <em>baixinho</em>,",
+    "e não conseguia ver Jesus no meio do povo."
+   ],
+   "cena": [
+    4,
+    2.5
+   ],
+   "ref": "Lucas 19:3",
+   "pausa": 0.3,
+   "zoom": 1.3,
+   "foco": "4% 62%"
+  },
+  {
+   "t": "Então, ele subiu numa árvore bem alta, o sicômoro.",
+   "leg": [
+    "Então, ele subiu numa árvore bem alta,",
+    "o <em>sicômoro</em>."
+   ],
+   "cena": [
+    9,
+    1.0
+   ],
+   "ref": "Lucas 19:4",
+   "pausa": 0.3,
+   "zoom": 1.15,
+   "foco": "40% 55%"
+  },
+  {
+   "t": "E Jesus olhou para cima, e chamou Zaqueu pelo nome!",
+   "leg": [
+    "E Jesus olhou para cima,",
+    "e chamou Zaqueu <em>pelo nome!</em>"
+   ],
+   "cena": [
+    10,
+    1.5
+   ],
+   "ref": "Lucas 19:5",
+   "humor": "feliz",
+   "pausa": 0.45,
+   "zoom": 1.2,
+   "foco": "50% 55%"
+  },
+  {
+   "t": "Papai e mamãe: o filme completo e o jogo do Zaqueu estão no Clubinho do Reino!",
+   "fim": true,
+   "pais": true
+  }
+ ],
+ "fim_min": 3.0
+}

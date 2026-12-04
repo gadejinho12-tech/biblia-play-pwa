@@ -1,0 +1,70 @@
+{
+ "nome": "modelo-noe",
+ "filme": "noe",
+ "selo": "💡 Você sabia?",
+ "musica": "caixinha",
+ "fimCartao": "<b>Pais:</b> o filme completo e o jogo do Noé estão no Clubinho do Reino",
+ "falas": [
+  {
+   "t": "Um barco maior que um campo de futebol?!",
+   "topo": "Um barco maior que um <em>campo de futebol?!</em> 🚢",
+   "semLegenda": true,
+   "cena": [
+    20,
+    1.0
+   ],
+   "humor": "susto",
+   "pausa": 0.35,
+   "zoom": 1.15
+  },
+  {
+   "t": "É verdade! A arca de Noé tinha uns cento e trinta e cinco metros de comprimento!",
+   "leg": [
+    "É verdade!",
+    "A arca de Noé tinha uns <em>135 metros</em> de comprimento!"
+   ],
+   "cena": [
+    16,
+    1.0
+   ],
+   "cartaz": "135 metros!",
+   "ref": "Gênesis 6:15",
+   "pausa": 0.3,
+   "zoom": 1.12
+  },
+  {
+   "t": "E os animais entraram de dois em dois.",
+   "leg": [
+    "E os animais entraram <em>de dois em dois</em>."
+   ],
+   "cena": [
+    17,
+    3.5
+   ],
+   "ref": "Gênesis 7:9",
+   "pausa": 0.3,
+   "zoom": 1.3,
+   "foco": "62% 62%"
+  },
+  {
+   "t": "Lá dentro, Deus cuidou de todos eles!",
+   "leg": [
+    "Lá dentro, <em>Deus cuidou</em> de todos eles!"
+   ],
+   "cena": [
+    22,
+    1.0
+   ],
+   "ref": "Gênesis 8:1",
+   "humor": "feliz",
+   "pausa": 0.45,
+   "zoom": 1.15
+  },
+  {
+   "t": "Papai e mamãe: o filme completo e o jogo do Noé estão no Clubinho do Reino!",
+   "fim": true,
+   "pais": true
+  }
+ ],
+ "fim_min": 3.0
+}

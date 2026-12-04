@@ -16,7 +16,7 @@ def le(arq):
 
 def rec_do_filme(chave, saida):  # narração gravada que está dentro do filme (data URI)
     if os.path.exists(saida): return
-    s = open(os.path.join(RAIZ, 'filmes', 'jonas.html'), encoding='utf-8').read()
+    s = open(os.path.join(RAIZ, 'filmes', d.get('filme', 'jonas') + '.html'), encoding='utf-8').read()
     m = re.search(r'"%s":\s*"data:audio/[a-z0-9]+;base64,([^"]+)"' % re.escape(chave), s)
     open(saida, 'wb').write(base64.b64decode(m.group(1)))
 

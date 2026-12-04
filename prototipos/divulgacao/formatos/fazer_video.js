@@ -1,13 +1,13 @@
 // Monta um vídeo vertical 1080x1920 (30 fps, H.264 + AAC) a partir do roteiro <nome>.json.
 // Antes: SSL_CERT_FILE=/root/.ccr/ca-bundle.crt python3 gerar_audio.py <nome>   (gera tmp/<nome>.wav e .tempos.json)
 // Uso:   node fazer_video.js <nome>      (pule a captura das cenas do filme com PULA_CAPTURA=1)
-// 1) captura do filme filmes/jonas.html as cenas de cada fala (quadro a quadro, só o canvas, sem a interface do app)
+// 1) captura do filme filmes/<filme>.html (campo "filme" do roteiro; padrão jonas) as cenas de cada fala (quadro a quadro, só o canvas, sem a interface do app)
 // 2) desenha o palco (palco.html) quadro a quadro, com tempo controlado, e junta com o áudio.
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');const {spawn,execFileSync}=require('child_process');
 const AQUI=__dirname, nome=process.argv[2], TMP=path.join(AQUI,'tmp');
 const d=JSON.parse(fs.readFileSync(path.join(TMP,nome+'.tempos.json')));
 // campos visuais (zoom, foco, cartaz, legenda...) vêm sempre do roteiro atual; tempos e boca, do áudio
-const R=JSON.parse(fs.readFileSync(path.join(AQUI,nome+'.json'))); ['selo'].forEach(k=>d[k]=R[k]);
+const R=JSON.parse(fs.readFileSync(path.join(AQUI,nome+'.json'))); ['selo','filme','fimCartao'].forEach(k=>d[k]=R[k]);
 d.falas.forEach((f,i)=>{ const {ini,dur}=f; Object.assign(f,R.falas[i],{ini,dur}); });
 const F=d.falas, FIM=F.find(f=>f.fim), fimIni=FIM? FIM.ini-.3 : d.total;
 // cada fala (menos o cartão final) tem a sua cena: começa um pouquinho antes da voz
@@ -15,10 +15,10 @@ const SH=[]; F.forEach((f,i)=>{ if(f.fim) return; SH.push({fala:i, ini: SH.lengt
 SH.forEach((s,k)=>{ const fimS= k+1<SH.length? SH[k+1].ini : fimIni+.35; s.dur=fimS-s.ini; s.n=Math.ceil(s.dur*30)+3; s.dir=path.join(TMP,nome,'cenas','s'+String(k).padStart(2,'0')); });
 (async()=>{
   if(!process.env.PULA_CAPTURA){
-    const plano=SH.map((s,k)=>({nome:'s'+String(k).padStart(2,'0'), linhas:[[F[s.fala].cena[0], s.n/30, F[s.fala].cena[1]]], jpg:true}));
+    const plano=SH.map((s,k)=>({nome:'s'+String(k).padStart(2,'0'), linhas:[[F[s.fala].cena[0], s.n/30, F[s.fala].cena[1]]], jpg:true, js:F[s.fala].js, jsFim:F[s.fala].jsFim}));
     const pa=path.join(TMP,nome,'plano.json'); fs.writeFileSync(pa,JSON.stringify(plano));
     // tela quase quadrada (largura < altura): o filme afasta a câmera e a cena cabe inteira; dpr 2 = nitidez sobrando pro zoom
-    execFileSync('node',[path.join(AQUI,'capturar_cenas.js'),path.join(TMP,nome,'cenas'),'720','750',pa,'2'],{stdio:'inherit'});
+    execFileSync('node',[path.join(AQUI,'capturar_cenas.js'),path.join(TMP,nome,'cenas'),'720','750',pa,'2',d.filme||'jonas'],{stdio:'inherit'});
   }
   const b=await chromium.launch(); const c=await b.newContext({viewport:{width:720,height:1280},deviceScaleFactor:1.5}); const p=await c.newPage();
   p.on('pageerror',e=>console.log('pageerror',e.message));

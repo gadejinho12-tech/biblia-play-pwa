@@ -1,0 +1,72 @@
+{
+ "nome": "modelo-tempestade",
+ "filme": "tempestade",
+ "selo": "💡 Você sabia?",
+ "musica": "caixinha",
+ "fimCartao": "<b>Pais:</b> o filme completo e o jogo da Tempestade estão no Clubinho do Reino",
+ "falas": [
+  {
+   "t": "Jesus dormindo no meio da tempestade?!",
+   "topo": "Jesus <em>dormindo</em> no meio da tempestade?! ⛈️",
+   "semLegenda": true,
+   "cena": [
+    6,
+    2.0
+   ],
+   "humor": "susto",
+   "pausa": 0.35,
+   "zoom": 1.25,
+   "foco": "45% 55%"
+  },
+  {
+   "t": "É verdade! Ele estava dormindo num travesseiro, lá atrás no barco.",
+   "leg": [
+    "É verdade! Ele estava dormindo",
+    "num <em>travesseiro</em>, lá atrás no barco."
+   ],
+   "cena": [
+    10,
+    1.0
+   ],
+   "ref": "Marcos 4:38",
+   "pausa": 0.3,
+   "zoom": 1.12,
+   "foco": "50% 55%"
+  },
+  {
+   "t": "Jesus acordou e disse ao mar: Silêncio! Aquiete-se!",
+   "leg": [
+    "Jesus acordou e disse ao mar:",
+    "<em>“Silêncio! Aquiete-se!”</em>"
+   ],
+   "cena": [
+    12,
+    0.0
+   ],
+   "ref": "Marcos 4:39",
+   "pausa": 0.3,
+   "zoom": 1.12
+  },
+  {
+   "t": "E o vento e o mar obedeceram!",
+   "leg": [
+    "E o vento e o mar <em>obedeceram!</em>"
+   ],
+   "cena": [
+    16,
+    1.0
+   ],
+   "ref": "Marcos 4:41",
+   "humor": "feliz",
+   "pausa": 0.45,
+   "zoom": 1.3,
+   "foco": "50% 62%"
+  },
+  {
+   "t": "Papai e mamãe: o filme completo e o jogo da Tempestade estão no Clubinho do Reino!",
+   "fim": true,
+   "pais": true
+  }
+ ],
+ "fim_min": 3.0
+}
