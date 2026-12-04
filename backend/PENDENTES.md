@@ -44,6 +44,9 @@ Para cada filme: roteiro e fases aprovados pelo dono → cenas → vozes → jog
 
 - [x] Filme Rute e Boaz + jogo O Campo de Boaz (27/11)
 
+## Próximas histórias e padrão de produção (04/12)
+- Lista de temas e regras (mesmas vozes, só pt-BR, modelo "Você sabia?" para as redes) em prototipos/roteiros/PROXIMAS-HISTORIAS.md. Ainda não produzir.
+
 ## 2. De graça, quando der
 - [x] Supabase biblia-play reativado (26/11) e webhook da Kiwify testado: funcionou (registro de teste apagado)
 - [ ] Antes de vender: gerar token novo do webhook na Kiwify (o atual apareceu num print) e atualizar o segredo KIWIFY_TOKEN no Supabase
