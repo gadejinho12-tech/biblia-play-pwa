@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /prototipos/
+Disallow: /backend/
+Disallow: /src/
+
+Sitemap: https://clubinhodoreino.com.br/sitemap.xml
