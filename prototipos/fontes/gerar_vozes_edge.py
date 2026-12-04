@@ -5,7 +5,7 @@
 #
 # Elenco escolhido pelo dono em 25/11/2026:
 #   Narradora  -> Francisca (pt-BR), um pouco mais lenta
-#   Personagens masculinos -> Brian (multilíngue), leitura natural
+#   Personagens masculinos -> Antônio (pt-BR), variando o tom com "fator"
 #   Deus -> mantém a voz que já está no filme (não regrava)
 # Precisa: pip install edge-tts, ffprobe, e acesso a speech.platform.bing.com.
 import json, os, re, subprocess, sys, base64, tempfile
@@ -15,31 +15,31 @@ import json, os, re, subprocess, sys, base64, tempfile
 ELENCO = {
     'Narrador':     ('pt-BR-FranciscaNeural', '-12%', '+0Hz', None),
     'Deus':         ('pt-BR-AntonioNeural', '-10%', '+0Hz', {'fator': .9, 'eco': True}),
-    'Noé':          ('en-US-BrianMultilingualNeural', '-6%', '+0Hz', {'fator': .94}),
+    'Noé':          ('pt-BR-AntonioNeural', '-6%', '+0Hz', {'fator': .92}),
     'Filho de Noé': ('pt-BR-AntonioNeural', '+4%', '+0Hz', {'fator': 1.12}),
     'Vizinho':      ('pt-BR-AntonioNeural', '+6%', '+0Hz', None),
-    'Davi':         ('en-US-BrianMultilingualNeural', '+0%', '+0Hz', {'fator': 1.12}),
+    'Davi':         ('pt-BR-AntonioNeural', '+2%', '+0Hz', {'fator': 1.15}),
     'Saul':         ('pt-BR-AntonioNeural', '-4%', '+0Hz', {'fator': .95}),
     'Golias':       ('pt-BR-AntonioNeural', '-8%', '+0Hz', {'fator': .76, 'eco': True, 'volume': -15.5}),
     'Jesus':        ('pt-BR-AntonioNeural', '-8%', '+0Hz', {'fator': .97}),
-    'Pedro':        ('en-US-BrianMultilingualNeural', '+0%', '+0Hz', None),
-    'Jonas':        ('en-US-BrianMultilingualNeural', '-4%', '+0Hz', None),
+    'Pedro':        ('pt-BR-AntonioNeural', '+2%', '+0Hz', {'fator': 1.04}),
+    'Jonas':        ('pt-BR-AntonioNeural', '-2%', '+0Hz', {'fator': 1.03}),
     'Marinheiro':   ('pt-BR-AntonioNeural', '+4%', '+0Hz', None),
-    'José':         ('en-US-BrianMultilingualNeural', '-4%', '+0Hz', {'fator': .96}),
-    'Filipe':       ('en-US-BrianMultilingualNeural', '+0%', '+0Hz', None),
+    'José':         ('pt-BR-AntonioNeural', '-4%', '+0Hz', {'fator': 1.02}),
+    'Filipe':       ('pt-BR-AntonioNeural', '+2%', '+0Hz', {'fator': 1.06}),
     'André':        ('pt-BR-AntonioNeural', '+4%', '+0Hz', {'fator': .95}),
-    'Menino':       ('en-US-BrianMultilingualNeural', '+6%', '+0Hz', {'fator': 1.28}),
-    'Pastor':       ('en-US-BrianMultilingualNeural', '-2%', '+0Hz', {'fator': .97}),
-    'Zaqueu':       ('en-US-BrianMultilingualNeural', '+4%', '+0Hz', {'fator': 1.08}),
+    'Menino':       ('pt-BR-AntonioNeural', '+6%', '+0Hz', {'fator': 1.3}),
+    'Pastor':       ('pt-BR-AntonioNeural', '-2%', '+0Hz', {'fator': 1.02}),
+    'Zaqueu':       ('pt-BR-AntonioNeural', '+4%', '+0Hz', {'fator': 1.1}),
     'Povo':         ('pt-BR-AntonioNeural', '+8%', '+0Hz', {'fator': 1.03}),
     'Maria':        ('pt-BR-ThalitaMultilingualNeural', '-8%', '+0Hz', None),
     'Anjo':         ('pt-BR-ThalitaMultilingualNeural', '-10%', '+0Hz', {'eco': True}),
     'Rute':         ('pt-BR-ThalitaMultilingualNeural', '-8%', '+0Hz', None),
     'Noemi':        ('pt-BR-ThalitaMultilingualNeural', '-10%', '+0Hz', {'fator': .9}),
     'Boaz':         ('pt-BR-AntonioNeural', '-8%', '+0Hz', {'fator': .95}),
-    'Trabalhador':  ('en-US-BrianMultilingualNeural', '+0%', '+0Hz', None),
+    'Trabalhador':  ('pt-BR-AntonioNeural', '+4%', '+0Hz', {'fator': 1.06}),
 }
-HOMENS = ('en-US-BrianMultilingualNeural', '-4%', '+0Hz', None)
+HOMENS = ('pt-BR-AntonioNeural', '-2%', '+0Hz', {'fator': 1.03})
 
 def voz(quem):
     return ELENCO.get(quem, HOMENS)
