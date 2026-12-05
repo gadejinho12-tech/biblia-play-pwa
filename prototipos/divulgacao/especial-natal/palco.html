@@ -1,0 +1,244 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<!-- Palco do Especial de Natal da Lili. Duas orientações: body.h (1280x720 CSS -> 1920x1080) e body.v (720x1280 CSS -> 1080x1920).
+     Tudo é desenhado por render(t), quadro a quadro, sem transições CSS (cada quadro sai igual, sem travadas).
+     Baseado em ../formatos/palco.html (mesma Lili em SVG, mesma marca). -->
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@800;900&display=block" rel="stylesheet">
+<style>
+:root{--ceu:#4FB8EE;--sol:#FFC93C;--grama:#62BD45;--lar:#FF8A3D;--lar-tx:#E8631A;--tinta:#2B3A55}
+*{margin:0;box-sizing:border-box}
+html,body{overflow:hidden;background:#1d3768}
+body.h{width:1280px;height:720px}body.v{width:720px;height:1280px}
+body{font-family:'Baloo 2',Nunito,sans-serif;color:var(--tinta);position:relative}
+em{font-style:normal}
+/* fundo: céu de noitinha de Natal, estrelas e morros */
+.fundo{position:absolute;inset:0;background:linear-gradient(#1B3466 0%,#2F5C9E 38%,#5FB0E6 72%,#BFE6FF 100%)}
+.est{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px #ffffffaa}
+#estrelao{position:absolute;width:120px;height:120px}
+.morro{position:absolute;background:var(--grama);border-radius:50% 50% 0 0}
+.morro2{position:absolute;background:#7DCB5E;border-radius:50% 50% 0 0}
+body.h .morro{left:-100px;right:-100px;bottom:-260px;height:400px}body.h .morro2{right:-200px;width:760px;bottom:-250px;height:380px}
+body.v .morro{left:-80px;right:-80px;bottom:-200px;height:400px}body.v .morro2{right:-170px;width:560px;bottom:-200px;height:340px}
+.marca{position:absolute;background:#fff;border-radius:999px;font-weight:800;display:flex;align-items:center;gap:8px;box-shadow:0 3px 0 #CFE6F2;z-index:9}
+.marca img{border-radius:10px}.marca b{color:var(--lar-tx)}
+body.h .marca{left:18px;top:13px;padding:4px 16px 3px 6px;font-size:19px}body.h .marca img{width:30px;height:30px}
+body.v .marca{left:22px;top:24px;padding:6px 18px 6px 8px;font-size:23px}body.v .marca img{width:38px;height:38px}
+.selo{position:absolute;background:var(--lar);color:#fff;border-radius:999px;font-weight:800;box-shadow:0 5px 0 #D96A22;z-index:9;white-space:nowrap}
+body.h .selo{right:24px;top:13px;padding:3px 20px 1px;font-size:24px}
+body.v .selo{left:24px;top:174px;padding:4px 20px 2px;font-size:28px}
+/* moldura do filme */
+#moldura{position:absolute;border-radius:30px;overflow:hidden;background:#1d2a40;border:6px solid #fff;box-shadow:0 10px 0 #BFDDEE55,0 18px 40px rgba(0,0,0,.3);z-index:2}
+body.h #moldura{left:24px;top:62px;width:930px;height:524px}
+body.v #moldura{left:24px;top:240px;width:672px;height:700px;border-width:7px;border-radius:38px}
+#moldura img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+.ref{position:absolute;right:14px;top:14px;background:rgba(255,253,246,.95);color:var(--tinta);border-radius:999px;padding:3px 16px 1px;font:800 24px 'Baloo 2';opacity:0;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+body.h .ref{font-size:26px}
+/* gancho (cartão do "Você sabia?") */
+#topo{position:absolute;z-index:7;text-align:center;background:#fff;border-radius:34px;padding:16px 22px 12px;box-shadow:0 10px 0 #E2D7BD,0 18px 30px rgba(0,0,0,.25);font:800 54px/1.06 'Baloo 2';color:var(--tinta);opacity:0;transform-origin:50% 0}
+body.h #topo{left:80px;width:820px;top:84px;font-size:52px}
+body.v #topo{left:36px;right:36px;top:262px}
+#topo em{color:var(--lar-tx);white-space:nowrap}
+#topo i{font-style:normal;display:inline-block;background:var(--lar);color:#fff;border-radius:50%;width:1.25em;height:1.25em;line-height:1.3em;margin-right:.25em;box-shadow:0 4px 0 #D96A22;vertical-align:.04em}
+/* legenda */
+.leg{position:absolute;z-index:8;display:flex;justify-content:center;pointer-events:none}
+.leg span{display:inline-block;text-align:center;background:rgba(32,44,68,.9);color:#fff;border-radius:24px;text-wrap:balance;box-shadow:0 6px 18px rgba(0,0,0,.3);font-weight:800;font-family:'Baloo 2'}
+.leg span em{color:var(--sol)}
+body.h .leg{left:24px;width:930px;bottom:16px;align-items:flex-end}body.h .leg span{font-size:40px;line-height:1.08;padding:8px 26px 4px;max-width:900px}
+body.v .leg{left:44px;right:44px;bottom:388px}body.v .leg span{font-size:42px;line-height:1.12;padding:10px 24px 6px;max-width:632px}
+/* fala da Lili sozinha (modo lili): balão grande */
+#balao{position:absolute;z-index:8;display:flex;justify-content:center;opacity:0}
+#balao span{display:inline-block;background:#fff;border-radius:40px;text-align:center;font:800 64px/1.05 'Baloo 2';color:var(--tinta);padding:18px 34px 12px;box-shadow:0 10px 0 #CFE6F2,0 18px 36px rgba(0,0,0,.25);text-wrap:balance;position:relative}
+#balao span:after{content:"";position:absolute;left:50%;bottom:-26px;margin-left:-22px;border:22px solid transparent;border-top:28px solid #fff;border-bottom:0}
+#balao em{color:var(--lar-tx)}
+body.h #balao{left:80px;right:80px;top:54px}body.h #balao span{max-width:900px}
+body.v #balao{left:30px;right:30px;top:300px}body.v #balao span{max-width:660px;font-size:62px}
+/* cartaz que pula na tela */
+#cartaz{position:absolute;z-index:7;display:flex;justify-content:center;opacity:0}
+#cartaz div{background:var(--sol);color:var(--tinta);border-radius:34px;padding:14px 30px 8px;font:800 56px/1.02 'Baloo 2';text-align:center;box-shadow:0 10px 0 #E0A21B,0 18px 30px rgba(0,0,0,.25);border:5px solid #fff}
+#cartaz span{color:var(--lar-tx)}
+body.h #cartaz{left:24px;width:930px;top:200px}body.h #cartaz div{max-width:760px}
+body.v #cartaz{left:0;right:0;top:300px}body.v #cartaz div{max-width:600px}
+/* Lili */
+.lili{position:absolute;z-index:8;transform-origin:50% 100%}
+.lili .feliz,.lili .estrelas,.lili .oh{display:none}
+.lili.h-feliz .feliz,.lili.h-feliz .estrelas{display:inline}.lili.h-feliz .normal{display:none}
+.lili.h-susto .oh{display:inline}
+#lili{left:0;top:0}
+.nota{position:absolute;z-index:8;font:800 46px 'Baloo 2';color:var(--sol);text-shadow:0 3px 0 #D99A10;opacity:0}
+/* letra da música (karaokê) */
+#letra{position:absolute;z-index:8;background:rgba(27,40,70,.92);border-radius:30px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35);border:4px solid #ffffff30;opacity:0}
+#letra .parte{position:absolute;left:50%;top:-22px;transform:translateX(-50%);background:var(--sol);color:var(--tinta);border-radius:999px;padding:3px 20px 0;font:800 26px 'Baloo 2';box-shadow:0 4px 0 #E0A21B;white-space:nowrap}
+#letra .atual{color:#fff;font:800 50px/1.08 'Baloo 2';text-wrap:balance}
+#letra .atual b{font-weight:800;color:var(--sol)}
+#letra .prox{color:#ffffffa0;font:800 28px/1.1 'Baloo 2';margin-top:6px}
+body.h #letra{left:44px;width:890px;bottom:22px;padding:26px 24px 12px}
+body.v #letra{left:24px;right:24px;top:850px;padding:28px 22px 14px}body.v #letra .atual{font-size:54px}
+/* cartão do título */
+#titulo{position:absolute;inset:0;z-index:20;opacity:0;background:radial-gradient(circle at 50% 30%,#3D6FB5 0%,#1B3466 70%);overflow:hidden}
+.raio{position:absolute;left:50%;width:2400px;height:2400px;margin:-1200px 0 0 -1200px;background:repeating-conic-gradient(#ffffff16 0 10deg,#ffffff00 10deg 20deg);border-radius:50%}
+#titulo .raio{top:34%}
+#titulo .tx{position:absolute;left:0;right:0;text-align:center;color:#fff}
+#titulo .l1{font:800 54px/1 'Baloo 2';color:#BFE6FF;letter-spacing:.02em}
+#titulo .l2{font:800 132px/.92 'Baloo 2';color:var(--sol);text-shadow:0 8px 0 #D99A10,0 16px 30px rgba(0,0,0,.35)}
+#titulo .l3{display:inline-block;margin-top:14px;background:#fff;color:var(--lar-tx);border-radius:999px;padding:6px 38px 0;font:800 60px/1.1 'Baloo 2';box-shadow:0 8px 0 #CFE6F2}
+body.h #titulo .tx{top:70px}body.v #titulo .tx{top:250px}body.v #titulo .l2{font-size:120px}
+#liliTit{position:absolute}
+body.h #liliTit{left:495px;top:392px;width:290px}body.v #liliTit{left:200px;top:820px;width:320px}
+#titulo .morroT{position:absolute;left:-100px;right:-100px;background:var(--grama);border-radius:50% 50% 0 0}
+body.h #titulo .morroT{bottom:-300px;height:420px}body.v #titulo .morroT{bottom:-220px;height:420px}
+/* cartão final (pais) */
+#fim{position:absolute;inset:0;z-index:20;opacity:0;background:linear-gradient(#2F5C9E,#9FDCFF 60%,#62BD45 60%);overflow:hidden}
+#fim .raio{top:40%}
+#fim .caixa{position:absolute;text-align:center}
+body.h #fim .caixa{left:430px;right:40px;top:110px}body.v #fim .caixa{left:0;right:0;top:470px}
+#liliFim{position:absolute}
+body.h #liliFim{left:70px;top:190px;width:330px}body.v #liliFim{left:210px;top:170px;width:300px}
+#fim h1{font:800 96px/.9 'Baloo 2';color:#fff;text-shadow:0 6px 0 #1B3466aa}#fim h1 b{color:var(--sol)}
+#fim .pais{margin:22px auto 0;background:#fff;border-radius:30px;padding:18px 26px 12px;font:800 40px/1.12 'Baloo 2';box-shadow:0 8px 0 #CFE6F2;max-width:760px;text-wrap:balance}
+#fim .pais b{color:var(--lar-tx)}
+#fim .site{display:inline-block;margin-top:24px;background:var(--lar);color:#fff;border-radius:999px;padding:10px 34px 6px;font:800 44px 'Baloo 2';box-shadow:0 7px 0 #D96A22}
+body.v #fim h1{font-size:92px}body.v #fim .pais{margin:22px 40px 0;font-size:38px}
+#fim .natal{display:inline-block;background:#E2453C;color:#fff;border-radius:999px;padding:6px 28px 2px;font:800 36px 'Baloo 2';box-shadow:0 6px 0 #A92E27;margin-bottom:14px}
+</style></head><body>
+<div class="fundo"></div><div id="ceu"></div>
+<svg id="estrelao" viewBox="-60 -60 120 120"><circle r="46" fill="#FFC93C33"/><path d="M0-50 L12-14 50-14 19 8 30 46 0 23 -30 46 -19 8 -50-14 -12-14Z" fill="#FFC93C" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>
+<div class="morro2"></div><div class="morro"></div>
+<div class="marca"><img src="../../../filmes/icons/icon-192.png" alt="">Clubinho <b>do Reino</b></div>
+<div class="selo" id="selo"></div>
+<div id="moldura"><img id="fa" alt=""><div class="ref" id="ref"></div><div id="flash"></div></div>
+<div id="topo"></div>
+<div id="cartaz"><div></div></div>
+<div class="leg"><span id="leg" style="opacity:0"></span></div>
+<div id="balao"><span></span></div>
+<div id="letra"><div class="parte"></div><div class="atual"></div><div class="prox"></div></div>
+<div class="lili" id="lili"></div>
+<div class="nota" id="n1">♪</div><div class="nota" id="n2">♫</div><div class="nota" id="n3">♪</div>
+<div id="titulo"><div class="raio"></div><div class="morroT"></div>
+  <div class="tx"><div class="l1">✨ ESPECIAL ✨</div><div class="l2">de Natal</div><div class="l3">da Lili</div></div>
+  <div class="lili" id="liliTit"></div></div>
+<div id="fim"><div class="raio"></div><div class="lili" id="liliFim"></div><div class="caixa">
+  <div class="natal">🎄 Feliz Natal! 🎄</div>
+  <h1>Clubinho<br><b>do Reino</b></h1>
+  <div class="pais"><b>Pais:</b> o filme completo e o jogo do Natal estão no Clubinho do Reino</div>
+  <div class="site">clubinhodoreino.com.br</div></div></div>
+<script>
+// Lili em SVG (mesmo desenho de filmes/lili.svg e lili-festa.svg), com boca animada, três humores e gorrinho de Natal opcional
+function liliSVG(gorro){ return `<svg viewBox="20 ${gorro?8:30} 165 ${gorro?180:158}" width="100%"><rect x="78" y="146" width="14" height="34" rx="7" fill="#2B3A55"/><rect x="126" y="146" width="14" height="34" rx="7" fill="#2B3A55"/>
+<g stroke="#2B3A55" stroke-width="12" fill="#2B3A55"><circle cx="78" cy="112" r="34"/><circle cx="112" cy="96" r="36"/><circle cx="142" cy="116" r="30"/><circle cx="96" cy="138" r="30"/><circle cx="130" cy="140" r="28"/><circle cx="60" cy="132" r="22"/></g>
+<g fill="#fff"><circle cx="78" cy="112" r="34"/><circle cx="112" cy="96" r="36"/><circle cx="142" cy="116" r="30"/><circle cx="96" cy="138" r="30"/><circle cx="130" cy="140" r="28"/><circle cx="60" cy="132" r="22"/></g>
+<g class="cab"><ellipse cx="62" cy="92" rx="14" ry="8" transform="rotate(-30 62 92)" fill="#8A5A44" stroke="#2B3A55" stroke-width="5"/>
+<ellipse cx="124" cy="92" rx="14" ry="8" transform="rotate(30 124 92)" fill="#8A5A44" stroke="#2B3A55" stroke-width="5"/>
+<ellipse cx="93" cy="104" rx="30" ry="33" fill="#8A5A44" stroke="#2B3A55" stroke-width="6"/>
+<g fill="#fff" stroke="#2B3A55" stroke-width="5"><circle cx="80" cy="74" r="12"/><circle cx="106" cy="72" r="13"/><circle cx="93" cy="64" r="13"/></g>
+<g fill="#fff"><circle cx="80" cy="74" r="9.5"/><circle cx="106" cy="72" r="10.5"/><circle cx="93" cy="65" r="10"/></g>
+${gorro?`<g><path d="M70 66 Q90 18 128 30 Q140 36 136 50 Q118 40 116 64 Z" fill="#E2453C" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round"/><rect x="64" y="58" width="58" height="16" rx="8" fill="#fff" stroke="#2B3A55" stroke-width="5"/><circle cx="138" cy="52" r="9" fill="#fff" stroke="#2B3A55" stroke-width="5"/></g>`:''}
+<ellipse cx="74" cy="118" rx="7" ry="4.5" fill="#FF9DB0"/><ellipse cx="112" cy="118" rx="7" ry="4.5" fill="#FF9DB0"/>
+<g class="normal olhos"><circle cx="82" cy="100" r="6" fill="#2B3A55"/><circle cx="104" cy="100" r="6" fill="#2B3A55"/><circle cx="84" cy="98" r="2" fill="#fff"/><circle cx="106" cy="98" r="2" fill="#fff"/></g>
+<path class="feliz" d="M76 101 q6 -8 12 0 M98 101 q6 -8 12 0" fill="none" stroke="#2B3A55" stroke-width="4" stroke-linecap="round"/>
+<path class="sorriso" d="M84 116 q9 9 18 0" fill="none" stroke="#2B3A55" stroke-width="4" stroke-linecap="round"/>
+<ellipse class="boca" cx="93" cy="118" rx="7" ry="0" fill="#5a2030" stroke="#2B3A55" stroke-width="3"/></g>
+<g class="estrelas" fill="#FFC93C" stroke="#E0A21B" stroke-width="2"><path d="M30 ${gorro?40:50} l4 9 10 1 -8 6 3 10 -9 -6 -9 6 3 -10 -8 -6 10 -1z"/><path d="M160 ${gorro?62:42} l3 7 8 1 -6 5 2 8 -7 -5 -7 5 2 -8 -6 -5 8 -1z"/></g>
+<g class="oh" stroke="#FF8A3D" stroke-width="4" stroke-linecap="round"><path d="M40 62 l-10 -8 M46 50 l-4 -12 M150 60 l10 -8 M144 48 l4 -12"/></g></svg>`; }
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), eo=x=>1-Math.pow(1-clamp(x,0,1),3), eio=x=>{x=clamp(x,0,1);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}, back=x=>{x=clamp(x,0,1);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+const lerp=(a,b,u)=>a+(b-a)*u, sem=s=>s.replace(/<[^>]+>/g,'');
+let D=null, SH=[], O='h', FIM=null, ESTR=[];
+// posições da Lili: narradora (canto), sozinha (grande no meio), dançando (música)
+const POS={h:{narr:[985,398,272], meio:[455,262,370], danca:[990,372,270]}, v:{narr:[0,900,272], meio:[140,640,440], danca:[480,1046,220]}};
+window.iniciar=(d,cenas,o)=>{ D=d; SH=cenas; O=o; document.body.className=o; FIM=(d.falas||[]).find(f=>f.fim);
+  const gorro=true; $('lili').innerHTML=liliSVG(gorro); $('liliFim').innerHTML=liliSVG(gorro); $('liliTit').innerHTML=liliSVG(gorro);
+  $('selo').textContent=d.selo||''; $('selo').style.display=d.selo?'':'none';
+  // estrelinhas (sempre as mesmas: semente fixa)
+  let s=7; const rnd=()=>{ s=(s*16807)%2147483647; return s/2147483647; }; const W=o==='h'?1280:720, H=o==='h'?720:1280;
+  const ceu=$('ceu'); ceu.innerHTML=''; ESTR=[];
+  for(let i=0;i<(o==='h'?46:40);i++){ const e=document.createElement('div'); e.className='est'; const x=rnd()*W, y=rnd()*H*.62, r=2+rnd()*4; e.style.cssText=`left:${x}px;top:${y}px;width:${r}px;height:${r}px`; ceu.appendChild(e); ESTR.push([e,rnd()*6.28,1.5+rnd()*2.5]); }
+  const es=$('estrelao'); if(o==='h'){ es.style.cssText='left:1135px;top:150px;width:120px;height:120px'; } else { es.style.cssText='left:560px;top:70px;width:130px;height:130px'; }
+};
+function poeLili(el,t,b,humor,danca){
+  el.classList.toggle('h-feliz',humor==='feliz'); el.classList.toggle('h-susto',humor==='susto');
+  const aberto=b>.1, boca=el.querySelector('.boca');
+  boca.setAttribute('ry', aberto? (2+b*7.5).toFixed(1) : (humor==='susto'? 3.5:0)); boca.setAttribute('rx', humor==='susto'&&!aberto? 4.5 : 7);
+  el.querySelector('.sorriso').style.opacity=(aberto||humor==='susto')?0:1;
+  const ol=el.querySelector('.olhos'); ol.style.transformOrigin='93px 100px'; ol.style.transform=((t+1.4)%3.1<.1)?'scaleY(.1)':(humor==='susto'?'scale(1.18)':'');
+  let y=Math.sin(t*3.2)*5-b*9, r=Math.sin(t*1.8)*3, s=1;
+  if(humor==='feliz'){ y-=Math.abs(Math.sin(t*5.5))*14; r=Math.sin(t*5.5)*5; }
+  if(humor==='susto'){ s=1.05; r+=Math.sin(t*28)*1.2; }
+  if(danca){ const bt=danca.bt; y=-Math.abs(Math.sin(Math.PI*bt))*danca.alt; r=Math.sin(Math.PI*bt/2)*8; s=1+.04*Math.abs(Math.cos(Math.PI*bt)); }
+  el.style.transform=`translateY(${y.toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${s.toFixed(3)})`;
+}
+function poeCeu(t){ ESTR.forEach(([e,f,v])=>e.style.opacity=(.35+.65*Math.abs(Math.sin(t*v*.6+f))).toFixed(2)); const es=$('estrelao'); es.style.transform=`rotate(${(Math.sin(t*.8)*6).toFixed(1)}deg) scale(${(1+.06*Math.sin(t*2.4)).toFixed(3)})`; }
+function lugar(el,p){ el.style.left=p[0]+'px'; el.style.top=p[1]+'px'; el.style.width=p[2]+'px'; }
+const img=$('fa'); let fonteAtual='';
+async function quadro(t,ativa){ // mostra o quadro da cena que está no ar
+  let k=-1; for(let i=0;i<SH.length;i++) if(t>=SH[i].ini) k=i; if(k<0) k=0; const sh=SH[k]; if(!sh) return {k:-1,lt:0};
+  const lt=t-sh.ini, n=clamp(Math.floor(lt*30),0,sh.n-1), src=sh.dir+'/'+String(n).padStart(5,'0')+'.jpg';
+  if(src!==fonteAtual){ fonteAtual=src; img.src=src; try{ await img.decode(); }catch(e){} }
+  const z=(sh.zoom||(O==='h'?1.03:1.12))*(1+.035*lt/Math.max(1,sh.dur)) * (k>0? 1+.06*(1-eo(lt/.35)) : 1);
+  img.style.transformOrigin=(sh.foco||'50% 45%'); img.style.transform=`scale(${z.toFixed(4)})`;
+  $('flash').style.opacity=k>0? (.4*(1-clamp(lt/.22,0,1))).toFixed(3):0;
+  return {k,lt,sh};
+}
+function modoDe(f){ return f? (f.modo || (f.fim?'fim':'filme')) : 'filme'; }
+window.render=async(t)=>{
+  poeCeu(t);
+  if(D.tipo==='musica') return musica(t);
+  const F=D.falas, fr=Math.floor(t*30), b=D.boca[Math.min(D.boca.length-1,fr)]||0;
+  let fi=0; for(let i=0;i<F.length;i++) if(t>=F[i].ini-.15) fi=i; const f=F[fi], md=modoDe(f);
+  // quanto a Lili está "sozinha" (modo lili): passa de um jeito pro outro em 0,4 s
+  const ant=fi>0? modoDe(F[fi-1]) : md; const u=fi>0? eio((t-(f.ini-.15))/.4) : 1;
+  const solo=lerp(ant==='lili'?1:0, md==='lili'?1:0, u);
+  const q=await quadro(t);
+  const mol=$('moldura'); mol.style.opacity=(1-solo).toFixed(3); mol.style.transform=`scale(${(1-.08*solo).toFixed(3)})`;
+  // ref (só quando a moldura está no ar e a fala tem ref)
+  const rf=$('ref'); const tpOn=f.topo && t<f.ini+f.dur+.25; rf.textContent=f.ref||''; rf.style.opacity=(f.ref && md==='filme' && !tpOn)? clamp((t-f.ini-.2)/.25,0,1):0;
+  // gancho (topo): durante a fala que tem topo
+  const tp=$('topo'); if(f.topo && md==='filme'){ tp.innerHTML=f.topo; const fimT=f.ini+f.dur+.25; const a= t<fimT? clamp((t-f.ini+.15)/.2,0,1) : 1-clamp((t-fimT)/.25,0,1); const s=.9+.1*back((t-f.ini+.15)/.3); tp.style.opacity=a; tp.style.transform=`scale(${s.toFixed(3)})`; } else tp.style.opacity=0;
+  // legenda (filme) ou balão (lili)
+  const lg=$('leg'), bl=$('balao'); let txt='';
+  if(f.t && !f.semLegenda && !f.fim){ const ps=f.leg||[f.t]; const tot=ps.reduce((a,p)=>a+sem(p).length,0);
+    let acc=0, j=0; const uu=clamp((t-f.ini)/f.dur,0,1)*tot; for(let qq=0;qq<ps.length;qq++){ if(uu>=acc-0.5) j=qq; acc+=sem(ps[qq]).length; }
+    txt=md==='lili'? ps.join(' ') : ps[j]; }
+  if(md==='lili'){ lg.style.opacity=0; const sp=bl.firstChild; if(sp.innerHTML!==txt) sp.innerHTML=txt; const a=clamp((t-f.ini+.1)/.2,0,1); bl.style.opacity=txt?a:0; bl.style.transform=`scale(${(.85+.15*back((t-f.ini+.1)/.3)).toFixed(3)})`; }
+  else { bl.style.opacity=0; if(lg.innerHTML!==txt) lg.innerHTML=txt; lg.style.opacity=txt?1:0; }
+  // cartaz
+  const cz=$('cartaz'); if(f.cartaz && md==='filme'){ cz.firstChild.innerHTML=f.cartaz; cz.style.top=(O==='v'&&f.cartazTopV? f.cartazTopV+'px' : ''); const a=clamp((t-f.ini-.35)/.3,0,1); cz.style.opacity=a; cz.style.transform=`scale(${(.5+.5*back((t-f.ini-.35)/.3)).toFixed(3)}) rotate(-3deg)`; } else cz.style.opacity=0;
+  // Lili (posição entre narradora e sozinha)
+  const P=POS[O], pa=P.narr, pb=P.meio; const L=$('lili'); lugar(L,[lerp(pa[0],pb[0],solo),lerp(pa[1],pb[1],solo),lerp(pa[2],pb[2],solo)]);
+  poeLili(L,t,b,f.humor||'');
+  ['n1','n2','n3'].forEach(id=>$(id).style.opacity=0); $('letra').style.opacity=0;
+  // cartão do título
+  const ti=$('titulo'); if(md==='titulo'){ const lt=t-f.ini, a=clamp(lt/.3,0,1)*(1-clamp((lt-f.dur+.3)/.3,0,1)); ti.style.opacity=a;
+    ti.querySelector('.raio').style.transform=`rotate(${(t*10).toFixed(1)}deg)`;
+    const tx=ti.querySelector('.tx').children; [...tx].forEach((e,i)=>{ const v=back((lt-.15-i*.18)/.45); e.style.opacity=clamp((lt-.15-i*.18)/.15,0,1); e.style.transform=`scale(${(.4+.6*v).toFixed(3)})`; });
+    $('liliTit').style.opacity=clamp((lt-.5)/.2,0,1); poeLili($('liliTit'),t,0,'feliz'); } else ti.style.opacity=0;
+  // cartão final
+  const fm=$('fim'); if(FIM && t>=FIM.ini-.3){ const a=clamp((t-FIM.ini+.3)/.3,0,1); fm.style.opacity=a; fm.style.transform=`scale(${(1.06-.06*eo(a)).toFixed(3)})`;
+    fm.querySelector('.raio').style.transform=`rotate(${(t*8).toFixed(1)}deg)`; poeLili($('liliFim'),t,b,'feliz'); L.style.opacity=0; } else { fm.style.opacity=0; L.style.opacity=1; }
+  return true; };
+// ---------- música: karaokê, Lili dançando, cenas do Natal atrás ----------
+async function musica(t){
+  const Ls=D.linhas, beat=60/D.bpm, bt=t/beat;
+  await quadro(t);
+  ['topo','cartaz','balao','titulo','fim'].forEach(id=>$(id).style.opacity=0); $('leg').style.opacity=0; $('moldura').style.opacity=1; $('moldura').style.transform='';
+  $('ref').style.opacity=0;
+  let li=-1; for(let i=0;i<Ls.length;i++) if(t>=Ls[i].ini-.25) li=i;
+  const cur=li>=0 && t<Ls[li].fim+.1 ? Ls[li] : null;
+  const le=$('letra'), at=le.querySelector('.atual'), px=le.querySelector('.prox'), pt=le.querySelector('.parte');
+  let html='', prox='', parte='';
+  if(cur){ // palavra por palavra, no tempo proporcional às letras
+    const pal=cur.t.split(' '), tot=pal.reduce((a,w)=>a+w.length+1,0), canta=(cur.fim-cur.ini)*.86, u=clamp((t-cur.ini)/canta,0,1)*tot; let acc=0;
+    html=pal.map(w=>{ const on=u>acc+.5; acc+=w.length+1; return on?'<b>'+w+'</b>':w; }).join(' ');
+    const nx=Ls[li+1]; prox=nx && nx.ini-cur.fim<1.5? nx.t : ''; parte=cur.parte; }
+  else { const nx=Ls[li+1]; if(nx){ html= li<0? '🎵 <b>O Maior Presente</b> 🎵' : '🎵 🎵 🎵'; prox= nx.t; parte= li<0? 'Canta comigo!' : 'Prepara…'; } else { html='<b>Feliz Natal!</b> 🎄'; parte='Bééé!'; } }
+  if(at.innerHTML!==html) at.innerHTML=html; if(px.textContent!==prox) px.textContent=prox; px.style.display=prox?'':'none'; if(pt.textContent!==parte) pt.textContent=parte;
+  le.style.opacity=clamp(t/.4,0,1)*(1-clamp((t-D.total+.5)/.5,0,1));
+  const pop=cur? clamp((t-cur.ini+.25)/.18,0,1) : 1; at.style.transform=`scale(${(.94+.06*pop).toFixed(3)})`;
+  // Lili dança no ritmo e "canta" junto
+  const L=$('lili'); lugar(L,POS[O].danca); L.style.opacity=1;
+  const cantando=cur && t<cur.fim-.3, b=cantando? .35+.35*Math.abs(Math.sin(t*9.5)) : 0;
+  poeLili(L,t,b,'feliz',{bt,alt:O==='h'?22:18});
+  // notinhas subindo
+  ['n1','n2','n3'].forEach((id,i)=>{ const e=$(id), ph=((t/2.2)+i/3)%1, p=POS[O].danca; const sobe=O==='h'?120:70, x0=O==='h'? p[0]+(i===1?p[2]*.8:i*p[2]*.35) : (i===1? p[0]+p[2]+8 : p[0]-50-i*10); e.style.left=(x0+Math.sin(t*2+i)*12)+'px'; e.style.top=(p[1]+(O==='h'?-20:90)-ph*sobe)+'px'; e.style.opacity=(Math.sin(Math.PI*ph)*.95).toFixed(2); });
+  return true;
+}
+</script></body></html>

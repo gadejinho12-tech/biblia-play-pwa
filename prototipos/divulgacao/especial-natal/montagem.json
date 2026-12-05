@@ -1,0 +1,65 @@
+{
+ "especial-natal-corte-abertura": [
+  {
+   "segmento": "v-abertura",
+   "quadro_ini": 0,
+   "quadros": 940
+  },
+  {
+   "segmento": "v-fim",
+   "quadro_ini": 940,
+   "quadros": 179
+  }
+ ],
+ "especial-natal-corte-voce-sabia": [
+  {
+   "segmento": "v-vocesabia",
+   "quadro_ini": 0,
+   "quadros": 662
+  },
+  {
+   "segmento": "v-fim",
+   "quadro_ini": 662,
+   "quadros": 179
+  }
+ ],
+ "especial-natal-corte-musica": [
+  {
+   "segmento": "v-refrao",
+   "quadro_ini": 0,
+   "quadros": 684
+  },
+  {
+   "segmento": "v-fim",
+   "quadro_ini": 684,
+   "quadros": 179
+  }
+ ],
+ "especial-natal-youtube": [
+  {
+   "segmento": "h-abertura",
+   "quadro_ini": 0,
+   "quadros": 484
+  },
+  {
+   "segmento": "h-historia",
+   "quadro_ini": 484,
+   "quadros": 2848
+  },
+  {
+   "segmento": "h-vocesabia",
+   "quadro_ini": 3332,
+   "quadros": 989
+  },
+  {
+   "segmento": "h-musica",
+   "quadro_ini": 4321,
+   "quadros": 2580
+  },
+  {
+   "segmento": "h-final",
+   "quadro_ini": 6901,
+   "quadros": 392
+  }
+ ]
+}

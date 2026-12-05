@@ -1,0 +1,580 @@
+{
+ "_leia": "Roteiro do Especial de Natal da Lili. Cada segmento vira um pedaço de vídeo (tmp/seg/<segmento>.mp4 + .wav); montar.py junta os pedaços nos vídeos finais. 't' = o que a Lili fala (voz edge-tts); 'leg' = legenda em pedaços; 'cena' = [linha do SCRIPT de filmes/natal.html, segundo onde começa]; 'modo': lili (Lili grande, sem filme) | filme | titulo (cartão do título, sem voz, 'dur' segundos) | fim (cartão final para os pais). Item texto 'h-historia#3' = copia a fala 3 (contando do 0) daquele segmento.",
+ "filme": "natal",
+ "pecas": {
+  "especial-natal-youtube": [
+   "h-abertura",
+   "h-historia",
+   "h-vocesabia",
+   "h-musica",
+   "h-final"
+  ],
+  "especial-natal-corte-abertura": [
+   "v-abertura",
+   "v-fim"
+  ],
+  "especial-natal-corte-voce-sabia": [
+   "v-vocesabia",
+   "v-fim"
+  ],
+  "especial-natal-corte-musica": [
+   "v-refrao",
+   "v-fim"
+  ]
+ },
+ "segmentos": {
+  "h-abertura": {
+   "o": "h",
+   "selo": "",
+   "musica": "caixinha",
+   "falas": [
+    {
+     "t": "Oi! Eu sou a Lili!",
+     "modo": "lili",
+     "leg": [
+      "Oi! Eu sou a <em>Lili</em>! 👋"
+     ],
+     "humor": "feliz",
+     "pausa": 0.35
+    },
+    {
+     "t": "Sabe qual é a festa mais linda do ano?",
+     "modo": "lili",
+     "leg": [
+      "Sabe qual é a <em>festa mais linda</em> do ano?"
+     ],
+     "humor": "susto",
+     "pausa": 0.4
+    },
+    {
+     "t": "É o aniversário de Jesus!",
+     "modo": "lili",
+     "leg": [
+      "É o <em>aniversário de Jesus!</em> 🎂"
+     ],
+     "humor": "feliz",
+     "pausa": 0.35
+    },
+    {
+     "t": "Vem comigo descobrir como tudo aconteceu!",
+     "modo": "lili",
+     "leg": [
+      "Vem comigo descobrir",
+      "como <em>tudo aconteceu!</em>"
+     ],
+     "humor": "feliz",
+     "pausa": 0.2
+    },
+    {
+     "modo": "titulo",
+     "dur": 6.0
+    }
+   ]
+  },
+  "h-historia": {
+   "o": "h",
+   "selo": "📖 A história do Natal",
+   "musica": "caixinha",
+   "falas": [
+    {
+     "t": "Há muito tempo, numa cidade chamada Nazaré, vivia uma moça chamada Maria.",
+     "leg": [
+      "Há muito tempo, numa cidade chamada <em>Nazaré</em>,",
+      "vivia uma moça chamada <em>Maria</em>."
+     ],
+     "cena": [
+      2,
+      1.5
+     ],
+     "pausa": 0.45
+    },
+    {
+     "t": "Ela ia se casar com um homem bom, chamado José.",
+     "leg": [
+      "Ela ia se casar com um homem bom,",
+      "chamado <em>José</em>."
+     ],
+     "cena": [
+      2,
+      5.0
+     ],
+     "ref": "Lucas 1:27",
+     "pausa": 0.45
+    },
+    {
+     "t": "Um dia, o anjo Gabriel apareceu para ela!",
+     "leg": [
+      "Um dia, o <em>anjo Gabriel</em> apareceu para ela!"
+     ],
+     "cena": [
+      3,
+      0.2
+     ],
+     "ref": "Lucas 1:26-33",
+     "humor": "susto",
+     "pausa": 0.45,
+     "zoomV": 2.2,
+     "focoV": "51% 67%"
+    },
+    {
+     "t": "E disse: Maria, você vai ter um bebê. O nome dele vai ser Jesus, e ele vai ser Rei para sempre!",
+     "leg": [
+      "“Maria, você vai ter um bebê.",
+      "O nome dele vai ser <em>Jesus</em>,",
+      "e ele vai ser <em>Rei para sempre!</em>”"
+     ],
+     "cena": [
+      3,
+      3.0
+     ],
+     "ref": "Lucas 1:26-33",
+     "humor": "feliz",
+     "pausa": 0.45,
+     "zoomV": 2.2,
+     "focoV": "51% 67%"
+    },
+    {
+     "t": "E Maria respondeu: Eu sou serva do Senhor!",
+     "leg": [
+      "E Maria respondeu:",
+      "“Eu sou <em>serva do Senhor</em>!”"
+     ],
+     "cena": [
+      4,
+      0.5
+     ],
+     "ref": "Lucas 1:38",
+     "pausa": 0.45
+    },
+    {
+     "t": "Depois, Maria e José fizeram uma viagem bem comprida, até a cidade de Belém.",
+     "leg": [
+      "Depois, Maria e José fizeram uma viagem",
+      "bem comprida, até a cidade de <em>Belém</em>."
+     ],
+     "cena": [
+      6,
+      0.3
+     ],
+     "ref": "Lucas 2:4-5",
+     "pausa": 0.45,
+     "zoomV": 1.5,
+     "focoV": "50% 72%"
+    },
+    {
+     "t": "Mas, quando chegaram, não havia lugar para eles na hospedaria.",
+     "leg": [
+      "Mas, quando chegaram,",
+      "não havia lugar para eles <em>na hospedaria</em>."
+     ],
+     "cena": [
+      7,
+      0.8
+     ],
+     "ref": "Lucas 2:7",
+     "pausa": 0.45
+    },
+    {
+     "t": "Então eles ficaram num lugar bem simples, pertinho dos animais.",
+     "leg": [
+      "Então eles ficaram num lugar bem simples,",
+      "<em>pertinho dos animais</em>."
+     ],
+     "cena": [
+      8,
+      0.2
+     ],
+     "pausa": 0.45
+    },
+    {
+     "t": "E foi ali que Jesus nasceu! Maria enrolou o bebê em paninhos, e deitou ele na manjedoura.",
+     "leg": [
+      "E foi ali que <em>Jesus nasceu!</em>",
+      "Maria enrolou o bebê em paninhos,",
+      "e deitou ele na <em>manjedoura</em>."
+     ],
+     "cena": [
+      8,
+      5.0
+     ],
+     "ref": "Lucas 2:7",
+     "humor": "feliz",
+     "zoom": 1.25,
+     "foco": "50% 62%",
+     "cartaz": "Jesus nasceu! ⭐",
+     "pausa": 0.5
+    },
+    {
+     "t": "Naquela noite, uns pastores cuidavam das ovelhas no campo. Ovelhinhas, igual a mim!",
+     "leg": [
+      "Naquela noite, uns <em>pastores</em>",
+      "cuidavam das ovelhas no campo.",
+      "Ovelhinhas, igual a mim! 🐑"
+     ],
+     "cena": [
+      10,
+      1.0
+     ],
+     "ref": "Lucas 2:8",
+     "zoom": 1.2,
+     "foco": "50% 75%",
+     "pausa": 0.45
+    },
+    {
+     "t": "De repente, um anjo apareceu, todo brilhante, e disse: Não tenham medo! Hoje nasceu o Salvador!",
+     "leg": [
+      "De repente, um <em>anjo</em> apareceu, todo brilhante,",
+      "e disse: “Não tenham medo!",
+      "Hoje nasceu o <em>Salvador!</em>”"
+     ],
+     "cena": [
+      11,
+      0.3
+     ],
+     "ref": "Lucas 2:9-11",
+     "pausa": 0.45
+    },
+    {
+     "t": "E muitos anjos cantaram: Glória a Deus nas alturas!",
+     "leg": [
+      "E muitos anjos cantaram:",
+      "“<em>Glória a Deus</em> nas alturas!”"
+     ],
+     "cena": [
+      12,
+      1.5
+     ],
+     "ref": "Lucas 2:13-14",
+     "humor": "feliz",
+     "pausa": 0.45
+    },
+    {
+     "t": "Os pastores correram para ver, e encontraram o bebê, deitado na manjedoura, do jeitinho que o anjo falou!",
+     "leg": [
+      "Os pastores <em>correram para ver</em>,",
+      "e encontraram o bebê, deitado na manjedoura,",
+      "do jeitinho que o anjo falou!"
+     ],
+     "cena": [
+      13,
+      0.2
+     ],
+     "ref": "Lucas 2:15-16",
+     "humor": "feliz",
+     "pausa": 0.45
+    },
+    {
+     "t": "E voltaram para o campo, louvando a Deus por tudo o que viram!",
+     "leg": [
+      "E voltaram para o campo,",
+      "<em>louvando a Deus</em> por tudo o que viram!"
+     ],
+     "cena": [
+      13,
+      4.5
+     ],
+     "ref": "Lucas 2:20",
+     "humor": "feliz",
+     "pausa": 0.5
+    },
+    {
+     "t": "Depois, uns sábios do Oriente viram uma estrela diferente no céu.",
+     "leg": [
+      "Depois, uns <em>sábios do Oriente</em>",
+      "viram uma <em>estrela</em> diferente no céu. ✨"
+     ],
+     "cena": [
+      15,
+      0.3
+     ],
+     "ref": "Mateus 2:1-2",
+     "pausa": 0.45
+    },
+    {
+     "t": "E seguiram a estrela até onde Jesus estava!",
+     "leg": [
+      "E seguiram a estrela",
+      "até onde <em>Jesus</em> estava!"
+     ],
+     "cena": [
+      15,
+      4.5
+     ],
+     "ref": "Mateus 2:9",
+     "pausa": 0.45
+    },
+    {
+     "t": "Eles se ajoelharam, e deram presentes: ouro, incenso e mirra!",
+     "leg": [
+      "Eles se ajoelharam, e deram presentes:",
+      "<em>ouro, incenso e mirra!</em>"
+     ],
+     "cena": [
+      16,
+      1.0
+     ],
+     "ref": "Mateus 2:11",
+     "pausa": 0.45
+    },
+    {
+     "t": "Jesus é o maior presente que Deus deu para nós!",
+     "leg": [
+      "Jesus é o maior presente",
+      "que Deus deu para nós!"
+     ],
+     "cena": [
+      18,
+      1.0
+     ],
+     "humor": "feliz",
+     "semLegenda": true,
+     "cartaz": "Jesus é o <span>maior presente</span><br>que Deus deu para nós! 🎁",
+     "pausa": 1.0
+    },
+    {
+     "t": "Porque Deus ama muito você!",
+     "leg": [
+      "Porque Deus <em>ama muito você!</em> 💛"
+     ],
+     "cena": [
+      16,
+      3.5
+     ],
+     "ref": "João 3:16",
+     "humor": "feliz",
+     "pausa": 0.8
+    }
+   ]
+  },
+  "h-vocesabia": {
+   "o": "h",
+   "selo": "💡 Você sabia? de Natal",
+   "musica": "caixinha",
+   "falas": [
+    {
+     "t": "E agora... você sabia?",
+     "modo": "lili",
+     "leg": [
+      "E agora… <em>você sabia?</em> 💡"
+     ],
+     "humor": "susto",
+     "pausa": 0.35
+    },
+    {
+     "t": "Jesus nasceu na casa do pão?!",
+     "topo": "<i>1</i> Jesus nasceu na <em>“casa do pão”</em>?!&nbsp;🍞",
+     "semLegenda": true,
+     "cena": [
+      7,
+      2.0
+     ],
+     "humor": "susto",
+     "pausa": 0.6
+    },
+    {
+     "t": "É verdade! Jesus nasceu em Belém, e Belém quer dizer casa do pão.",
+     "leg": [
+      "É verdade! Jesus nasceu em <em>Belém</em>,",
+      "e Belém quer dizer <em>“casa do pão”</em>."
+     ],
+     "cena": [
+      7,
+      4.0
+     ],
+     "ref": "Lucas 2:4-7",
+     "pausa": 0.25
+    },
+    {
+     "t": "E, um dia, Jesus disse: Eu sou o pão da vida!",
+     "leg": [
+      "E, um dia, Jesus disse:",
+      "“Eu sou o <em>pão da vida</em>!”"
+     ],
+     "cena": [
+      18,
+      1.0
+     ],
+     "ref": "João 6:35",
+     "humor": "feliz",
+     "pausa": 0.55
+    },
+    {
+     "t": "A primeira caminha de Jesus era um cocho?!",
+     "topo": "<i>2</i> A primeira caminha de Jesus era um <em>cocho</em>?!&nbsp;🐄",
+     "semLegenda": true,
+     "cena": [
+      8,
+      3.0
+     ],
+     "humor": "susto",
+     "pausa": 0.6
+    },
+    {
+     "t": "Sim! A manjedoura era o cocho, onde os animais comiam.",
+     "leg": [
+      "Sim! A <em>manjedoura</em> era o cocho,",
+      "onde os animais comiam."
+     ],
+     "cena": [
+      8,
+      6.0
+     ],
+     "ref": "Lucas 2:7",
+     "zoom": 1.45,
+     "foco": "50% 62%",
+     "humor": "feliz",
+     "pausa": 0.55
+    },
+    {
+     "t": "Quantos presentes os sábios trouxeram?",
+     "topo": "<i>3</i> Quantos <em>presentes</em> os sábios trouxeram?&nbsp;🎁",
+     "semLegenda": true,
+     "cena": [
+      16,
+      3.0
+     ],
+     "humor": "susto",
+     "pausa": 0.6
+    },
+    {
+     "t": "Três presentes: ouro, incenso e mirra!",
+     "leg": [
+      "Três presentes:",
+      "<em>ouro, incenso e mirra!</em>"
+     ],
+     "cena": [
+      16,
+      5.5
+     ],
+     "ref": "Mateus 2:11",
+     "zoom": 1.3,
+     "foco": "62% 62%",
+     "humor": "feliz",
+     "cartaz": "ouro <span>·</span> incenso <span>·</span> mirra",
+     "pausa": 0.9,
+     "cartazTopV": 350
+    },
+    {
+     "t": "Legal, né? Agora, vamos cantar juntos!",
+     "modo": "lili",
+     "leg": [
+      "Legal, né? Agora, <em>vamos cantar juntos!</em> 🎵"
+     ],
+     "humor": "feliz",
+     "pausa": 0.3
+    }
+   ]
+  },
+  "h-musica": {
+   "o": "h",
+   "selo": "🎵 Vamos cantar!",
+   "tipo": "musica"
+  },
+  "h-final": {
+   "o": "h",
+   "musica": "caixinha",
+   "fim_min": 11.0,
+   "falas": [
+    {
+     "t": "Feliz Natal!",
+     "modo": "lili",
+     "leg": [
+      "<em>Feliz Natal!</em> 🎄"
+     ],
+     "humor": "feliz",
+     "pausa": 0.5
+    },
+    {
+     "t": "Papai e mamãe: o filme completo do Natal e o jogo estão no Clubinho do Reino!",
+     "fim": true
+    }
+   ]
+  },
+  "v-abertura": {
+   "o": "v",
+   "selo": "🎄 Especial de Natal",
+   "musica": "caixinha",
+   "falas": [
+    {
+     "t": "Sabe qual é a festa mais linda do ano?",
+     "modo": "lili",
+     "leg": [
+      "Sabe qual é a <em>festa mais linda</em> do ano?"
+     ],
+     "humor": "susto",
+     "pausa": 0.35
+    },
+    {
+     "t": "É o aniversário de Jesus!",
+     "modo": "lili",
+     "leg": [
+      "É o <em>aniversário de Jesus!</em> 🎂"
+     ],
+     "humor": "feliz",
+     "pausa": 0.3
+    },
+    {
+     "t": "Vem comigo descobrir como tudo aconteceu!",
+     "modo": "lili",
+     "leg": [
+      "Vem comigo descobrir",
+      "como <em>tudo aconteceu!</em>"
+     ],
+     "humor": "feliz",
+     "pausa": 0.15
+    },
+    {
+     "modo": "titulo",
+     "dur": 2.8
+    },
+    {
+     "t": "Um dia, o anjo Gabriel apareceu para Maria!",
+     "leg": [
+      "Um dia, o <em>anjo Gabriel</em> apareceu para Maria!"
+     ],
+     "cena": [
+      3,
+      0.2
+     ],
+     "ref": "Lucas 1:26-33",
+     "humor": "susto",
+     "pausa": 0.45,
+     "zoomV": 2.2,
+     "focoV": "51% 67%"
+    },
+    "h-historia#5",
+    "h-historia#6",
+    "h-historia#8"
+   ]
+  },
+  "v-vocesabia": {
+   "o": "v",
+   "selo": "💡 Você sabia?",
+   "musica": "caixinha",
+   "falas": [
+    "h-vocesabia#1",
+    "h-vocesabia#2",
+    "h-vocesabia#4",
+    "h-vocesabia#5",
+    "h-vocesabia#6",
+    "h-vocesabia#7"
+   ]
+  },
+  "v-refrao": {
+   "o": "v",
+   "selo": "🎵 Canta comigo!",
+   "tipo": "refrao"
+  },
+  "v-fim": {
+   "o": "v",
+   "musica": "caixinha",
+   "fim_min": 2.4,
+   "falas": [
+    {
+     "t": "Papai e mamãe: o filme completo do Natal e o jogo estão no Clubinho do Reino!",
+     "fim": true
+    }
+   ]
+  }
+ }
+}
