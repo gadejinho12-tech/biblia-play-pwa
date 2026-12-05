@@ -18,7 +18,7 @@ def textos_do_jogo(s):
     for k, t in re.findall(r"voice:\['([a-z0-9_]+)','([^']*)'\]", s): achados[k] = t
     return achados
 
-def main(nome):
+def main(nome, so=None):
     html = os.path.join(FILMES, nome + '.html')
     s = open(html, encoding='utf-8').read()
     falas = {}
@@ -32,6 +32,7 @@ def main(nome):
     for k, (quem, t) in falas.items():
         v = voz(quem)
         if v is None: continue  # Deus: mantém
+        if so and quem not in so: continue  # --so=Noé,Davi: regrava só esses personagens
         arq = os.path.join(tmp, k + '.mp3'); texto = limpa(t)
         gera(texto, v, arq)
         b64 = 'data:audio/mpeg;base64,' + base64.b64encode(open(arq, 'rb').read()).decode()
@@ -47,4 +48,7 @@ def main(nome):
     print(nome, ': regravadas', feitos, '(novas:', novos, ')')
 
 if __name__ == '__main__':
-    for n in sys.argv[1:]: main(n)
+    so = None
+    for a in sys.argv[1:]:
+        if a.startswith('--so='): so = set(a[5:].split(','))
+    for n in [a for a in sys.argv[1:] if not a.startswith('--')]: main(n, so)
