@@ -1,0 +1,68 @@
+{
+ "nome": "jonas-1-voce-sabia",
+ "selo": "💡 Você sabia?",
+ "musica": "caixinha",
+ "falas": [
+  {
+   "t": "Um homem foi engolido por um peixe gigante?!",
+   "topo": "Engolido por um <em>peixe gigante?!</em> 🐋",
+   "semLegenda": true,
+   "cena": [
+    12,
+    3.3
+   ],
+   "humor": "susto",
+   "pausa": 0.35
+  },
+  {
+   "t": "É verdade! Está na Bíblia: Jonas ficou três dias e três noites dentro do grande peixe.",
+   "leg": [
+    "É verdade! Está na Bíblia:",
+    "Jonas ficou <em>três dias e três noites</em> dentro do grande peixe."
+   ],
+   "cena": [
+    13,
+    2.2
+   ],
+   "cartaz": "3 dias<br>e 3 noites",
+   "ref": "Jonas 1:17",
+   "pausa": 0.3,
+   "zoom": 1.4,
+   "foco": "50% 60%"
+  },
+  {
+   "t": "Lá dentro, ele orou a Deus.",
+   "leg": [
+    "Lá dentro, ele <em>orou a Deus</em>."
+   ],
+   "cena": [
+    13,
+    6.5
+   ],
+   "zoom": 1.4,
+   "foco": "50% 60%",
+   "ref": "Jonas 2:1",
+   "pausa": 0.2
+  },
+  {
+   "t": "E o peixe devolveu Jonas na praia!",
+   "leg": [
+    "E o peixe devolveu Jonas <em>na praia!</em>"
+   ],
+   "cena": [
+    14,
+    0.25
+   ],
+   "zoom": 1.18,
+   "foco": "62% 62%",
+   "humor": "feliz",
+   "ref": "Jonas 2:10",
+   "pausa": 0.45
+  },
+  {
+   "t": "Clubinho do Reino!",
+   "fim": true
+  }
+ ],
+ "fim_min": 2.3
+}

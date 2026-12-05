@@ -1,0 +1,75 @@
+{
+ "nome": "modelo-criacao",
+ "filme": "criacao",
+ "selo": "💡 Você sabia?",
+ "musica": "caixinha",
+ "fimCartao": "<b>Pais:</b> assistam <b>A Criação</b> grátis no Clubinho do Reino",
+ "falas": [
+  {
+   "t": "A luz existiu antes do sol?!",
+   "topo": "A luz existiu <em>antes do sol?!</em> ☀️",
+   "semLegenda": true,
+   "cena": [
+    3,
+    1.0
+   ],
+   "humor": "susto",
+   "pausa": 0.35,
+   "zoom": 1.12
+  },
+  {
+   "t": "É verdade! Deus criou a luz no primeiro dia.",
+   "leg": [
+    "É verdade!",
+    "Deus criou a luz no <em>primeiro dia</em>."
+   ],
+   "cena": [
+    4,
+    1.5
+   ],
+   "cartaz": "1º dia ✨",
+   "ref": "Gênesis 1:3",
+   "pausa": 0.3,
+   "zoom": 1.15
+  },
+  {
+   "t": "E o sol, só no quarto dia!",
+   "leg": [
+    "E o sol, só no <em>quarto dia!</em>"
+   ],
+   "cena": [
+    9,
+    1.0
+   ],
+   "cartaz": "4º dia ☀️",
+   "ref": "Gênesis 1:14-19",
+   "pausa": 0.3,
+   "zoom": 1.12,
+   "js": "window.__sd=sunDisk; sunDisk=(x,y,r,a)=>__sd(x*.62,y+215,r*1.25,a)",
+   "jsFim": "sunDisk=window.__sd",
+   "cartazTop": 600
+  },
+  {
+   "t": "Deus fez tudo no tempo certo, e tudo era muito bom!",
+   "leg": [
+    "Deus fez tudo no tempo certo,",
+    "e tudo era <em>muito bom!</em>"
+   ],
+   "cena": [
+    15,
+    4.0
+   ],
+   "zoom": 1.35,
+   "foco": "50% 62%",
+   "ref": "Gênesis 1:31",
+   "humor": "feliz",
+   "pausa": 0.45
+  },
+  {
+   "t": "Papai e mamãe: o filme da Criação é grátis no Clubinho do Reino!",
+   "fim": true,
+   "pais": true
+  }
+ ],
+ "fim_min": 3.0
+}
