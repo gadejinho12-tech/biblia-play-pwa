@@ -12,7 +12,7 @@ const D = {
   abertura: 'O filme começa com a abertura do Clubinho (linha intro no começo do roteiro).',
   formato: '4 capítulos e cerca de 2 minutos no total (modelo aprovado).',
   resumo: 'O resumo final tem versículo com referência e o quadro "Para conversar em família".',
-  pular: 'Apertar "Pular ⏭" e ir direto ao fim NÃO pode marcar o filme como ✓ ASSISTIDO na estante (nem dar as moedinhas de assistir).',
+  pular: 'Na primeira vez o "Pular ⏭" não aparece e o jogo fica trancado até o fim do filme. Se aparecer, apertar Pular NÃO pode marcar ✓ ASSISTIDO nem dar as moedinhas.',
   controles: 'Depois de um toque na tela, os controles (e o ✕ / Pular) ficam visíveis por pelo menos 4 segundos, e o "Pular" dá para tocar.',
   progresso: 'Existe um indicador de progresso/tempo para a família saber quanto falta.',
   legenda: 'O texto da legenda (o que o leitor de tela lê) tem espaço entre as palavras: nada de "palavra.Outra" grudado.',
@@ -105,7 +105,10 @@ async function pular(ctx, id, ap) {
     if (toque) await p.tap('#play'); else await p.click('#play');
     await sleep(1200);
     const vis = await p.evaluate(() => { const x = document.getElementById('xskip'); if (!x) return 'sem'; const b = document.getElementById('xbar'); return (b && !b.hidden && !b.classList.contains('hide') && !x.hidden) ? 'ok' : 'escondido'; });
+    // primeira vez assistindo: o Pular nem aparece e o jogo fica trancado (padrão novo)
+    const pv = await p.evaluate(() => { const x = document.getElementById('xskip'), g = document.getElementById('toGame'); return { skipEscondido: !!x && x.hidden, jogoTrancado: !!g && g.disabled }; });
     if (vis === 'sem') { out.semBotao = true; }
+    else if (pv.skipEscondido) { out.primeiraVez = pv; }
     else {
       if (vis !== 'ok') { await p.mouse.click(vw / 2, vh / 2); await sleep(300); }
       if (toque) await p.tap('#xskip', { timeout: 3000 }); else await p.click('#xskip', { timeout: 3000 });
@@ -121,6 +124,8 @@ async function pular(ctx, id, ap) {
 async function controles(ctx, id, ap) {
   const { c, p, erros, toque, cdp, vw, vh } = await abrir(ctx.base, '/filmes/' + id + '.html', { aparelho: ap, esperar: 500 });
   const out = { erros, fotos: [] };
+  // quem já assistiu uma vez vê o Pular: é esse caso que importa para o toque
+  try { await p.evaluate(id => { try { localStorage.setItem('bp_' + id + '_visto', '1'); } catch (e) {} }, id); await p.reload(); await sleep(500); } catch (e) {}
   const estado = () => p.evaluate(() => {
     const vis = el => { if (!el || el.hidden || el.closest('[hidden]')) return false; let o = 1; for (let e = el; e && e.nodeType === 1; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o > .5 && getComputedStyle(el).pointerEvents !== 'none'; };
     const x = document.getElementById('xskip'), r = x && x.getBoundingClientRect();
@@ -193,6 +198,8 @@ async function rodar(ctx) {
     // pular
     const [[, pu]] = de('pular');
     if (pu.semBotao) ctx.res.add({ grupo: G, alvo: id, titulo: 'Pular não marca assistido', desc: D.pular, cor: 'amarelo', detalhes: ['o filme não tem botão #xskip'] });
+    else if (pu.primeiraVez) ctx.res.add({ grupo: G, alvo: id, titulo: 'Pular não marca assistido', desc: D.pular, cor: pu.primeiraVez.jogoTrancado ? 'verde' : 'amarelo',
+      detalhes: ['na primeira vez o Pular não aparece' + (pu.primeiraVez.jogoTrancado ? ' e o jogo fica trancado até o fim do filme' : ' (mas o botão do jogo no resumo não está trancado)')] });
     else if (pu.falha || !pu.st) ctx.res.add({ grupo: G, alvo: id, titulo: 'Pular não marca assistido', desc: D.pular, cor: 'vermelho', detalhes: ['não consegui apertar o Pular: ' + (pu.falha || pu.erroInterno || '?')], fotos: pu.fotos });
     else {
       const det = [];

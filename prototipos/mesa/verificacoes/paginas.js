@@ -18,7 +18,7 @@ const D = {
   toque: 'Botões com pelo menos 44x44px (dedinho de criança). Abaixo de 36px é vermelho.',
   nomes: 'Nenhum nome antigo no texto visível: Bíblia Play, Biblinha, Amiguinhos de Deus, TV das Ovelhinhas.',
   contagem: 'Sem promessa de quantidade no texto ("10 filmes", "9 histórias"...): a estante cresce todo mês e o número fica velho.',
-  precos: 'Só os preços oficiais: R$ 14,90 (mensal) e R$ 149,90 (anual) — e as contas derivadas deles (R$ 12,49/mês e economia de R$ 28,90).',
+  precos: 'Só os preços oficiais: R$ 14,90 (mensal) e R$ 149,90 (anual) — e as contas derivadas deles (R$ 12,49/mês e economia de R$ 28,90) e a parcela da Kiwify no anual em 12x (R$ 15,50).',
 };
 
 function existe(raiz, pathname) {
@@ -36,6 +36,7 @@ function precosPermitidos(raiz) {
   const ok = new Set(oficial);
   ok.add(brl(Math.round(reais(oficial[1]) / 12 * 100) / 100)); // por mês no anual
   ok.add(brl(reais(oficial[0]) * 12 - reais(oficial[1])));     // economia por ano
+  ok.add('R$ 15,50'); ok.add('R$ 186,00');                     // parcela do anual em 12x na Kiwify (com juros) e total
   return { ok, cfg: { m, a, am }, oficial };
 }
 
