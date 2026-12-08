@@ -98,8 +98,8 @@ input:focus{border-color:var(--ouro);outline:none}
 </div></section>
 <main class="gut"><div class="in">
   <div class="plans">
-    <div class="plan best"><span class="tag">Mais escolhido · 2 meses grátis</span><h2>Anual</h2><div class="price" id="pAnual">R$ 149,90<small> /ano</small></div><p class="note" id="pAnualMes">À vista (Pix ou cartão 1x), ou até 12x no cartão com juros. Equivale a R$ 12,49 por mês.</p><a class="btn play" id="bAnual" href="#">Assinar o anual</a></div>
-    <div class="plan"><span class="tag">Flexível</span><h2>Mensal</h2><div class="price" id="pMensal">R$ 14,90<small> /mês</small></div><p class="note">Cancele quando quiser.</p><a class="btn dark" id="bMensal" href="#">Assinar o mensal</a></div>
+    <div class="plan best"><span class="tag">Mais escolhido · 2 meses grátis</span><h2>Anual</h2><div class="price" id="pAnual">R$ 149,90<small> /ano</small></div><p class="note" id="pAnualMes">À vista (Pix, cartão 1x ou boleto), ou até 12x no cartão com juros. Equivale a R$ 12,49 por mês.</p><a class="btn play" id="bAnual" href="#">Assinar o anual</a></div>
+    <div class="plan"><span class="tag">Flexível</span><h2>Mensal</h2><div class="price" id="pMensal">R$ 14,90<small> /mês</small></div><p class="note">Renova todo mês no cartão ou pelo Pix Automático. Cancele quando quiser.</p><a class="btn dark" id="bMensal" href="#">Assinar o mensal</a></div>
   </div>
   <p class="soon" id="soon" hidden>Os pagamentos abrem em breve. Por enquanto, tudo está liberado para experimentar!</p>
   <section class="incl"><h3>O que vem na assinatura</h3><ul>
@@ -107,14 +107,14 @@ input:focus{border-color:var(--ouro);outline:none}
     <li><b>✓</b>Caça-palavras, Quiz e Jogo da memória</li><li><b>✓</b>Um filme novo todo mês</li>
     <li><b>✓</b>Vale para todos os filhos da casa</li><li><b>✓</b>Funciona sem internet depois de aberto</li></ul></section>
   <div class="already"><div><b>Já assinou?</b><div>Entre com o e-mail que você usou na compra.</div></div><a class="btn play" id="bEntrar" href="entrar.html">Entrar</a></div>
-  <p class="fine">O pagamento é feito na Kiwify (Pix ou cartão). Depois de pagar, entre aqui com o mesmo e-mail e tudo é liberado na hora.</p>
+  <p class="fine">O pagamento é feito na Kiwify (Pix, cartão ou boleto; o mensal pode ser renovado pelo Pix Automático). Depois de pagar, entre aqui com o mesmo e-mail e tudo é liberado na hora.</p>
 </div><p style="text-align:center;font-size:14px;margin:18px 0 0"><a href="termos.html">Termos de Uso</a> · <a href="privacidade.html">Política de Privacidade</a> · Garantia de 7 dias<br><span style="display:inline-block;margin-top:10px"><a class="bf-selo" href="termos.html" title="Um projeto Bennet Four · CNPJ 69.749.290/0001-77"><img src="marca/um-projeto-para-fundo-claro.svg" alt="Um projeto Bennet Four" style="height:18px;max-width:80%;vertical-align:middle"></a></span></p>
 </main>
 <script>
 const $=id=>document.getElementById(id), C=window.BP_CONTA||{}, de=new URLSearchParams(location.search).get('de');
 if(de) $('lockmsg').hidden=false;
 $('pMensal').firstChild.textContent=C.PRECO_MENSAL||'R$ 14,90'; $('pAnual').firstChild.textContent=(C.PRECO_ANUAL||'R$ 149,90').replace(',00','');
-$('pAnualMes').textContent='À vista (Pix ou cartão 1x), ou até 12x no cartão com juros. Equivale a '+(C.PRECO_ANUAL_MES||'R$ 12,49')+' por mês.';
+$('pAnualMes').textContent='À vista (Pix, cartão 1x ou boleto), ou até 12x no cartão com juros. Equivale a '+(C.PRECO_ANUAL_MES||'R$ 12,49')+' por mês.';
 if(de) $('bEntrar').href='entrar.html?de='+encodeURIComponent(de);
 for(const [b,u] of [['bMensal',C.KIWIFY_MENSAL],['bAnual',C.KIWIFY_ANUAL]]){ if(u){ $(b).href=u; $(b).target='_blank'; $(b).rel='noopener'; } else { $(b).removeAttribute('href'); $(b).setAttribute('aria-disabled','true'); $(b).style.opacity=.55; $('soon').hidden=false; } }
 // já é assinante? volta para onde estava

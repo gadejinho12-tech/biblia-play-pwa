@@ -174,7 +174,9 @@ section{position:relative}
 .films{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media (min-width:760px){ .films{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px} }
 @media (min-width:1040px){ .films{grid-template-columns:repeat(5,minmax(0,1fr))} }
-.film{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 5px 0 #EDE5CF,0 0 0 2px #F3ECD9;display:flex;flex-direction:column}
+.film{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 5px 0 #EDE5CF,0 0 0 2px #F3ECD9;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+a.film:hover{transform:translateY(-3px);box-shadow:0 8px 0 #EDE5CF,0 0 0 2px var(--sol)}
+a.film:active{transform:translateY(1px)}
 .film .th{position:relative;aspect-ratio:10/7;background:#cfe9f7}
 .film .th img{width:100%;height:100%;object-fit:cover}
 .film .tg{position:absolute;left:8px;top:8px;font:900 11px var(--body);letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#fff;color:var(--tinta)}
@@ -185,6 +187,12 @@ section{position:relative}
 @media (min-width:760px){ .film h3{font-size:20px} }
 .soon{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;font:800 15px var(--body);color:var(--tinta2)}
 .soon span.s{background:#fff;border:2px dashed #D9CFB4;border-radius:999px;padding:7px 14px;color:var(--tinta)}
+.nextup{margin:26px auto 0;max-width:560px;display:flex;align-items:center;gap:14px;background:var(--sol2);border-radius:22px;padding:14px 18px;box-shadow:0 5px 0 #E0A21B,0 0 0 2px var(--sol)}
+.nextup .ic{flex:none;width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:30px}
+.nextup .k{display:inline-block;font:900 11px var(--body);letter-spacing:.1em;text-transform:uppercase;background:var(--forte);color:#fff;border-radius:999px;padding:3px 9px}
+.nextup b{display:block;font:800 clamp(19px,4.6vw,24px)/1.1 var(--display);color:var(--tinta);margin-top:4px}
+.nextup span.w{font:800 15px var(--body);color:var(--kick)}
+.nextup + .soon{margin-top:14px}
 .filmfacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 28px}
 @media (min-width:760px){ .filmfacts{grid-template-columns:repeat(4,minmax(0,1fr))} }
 .ff{background:var(--sol2);border-radius:20px;padding:14px 16px;font:700 15px/1.35 var(--body)}
@@ -310,8 +318,8 @@ footer small{font:700 13px/1.5 var(--body);color:#C9D3E3}
 
 /* entrada */
 @keyframes rise{from{opacity:.001;transform:translateY(16px)}to{opacity:1;transform:none}}
-.hero .copy>*{animation:rise .6s both}
-.hero .copy>*:nth-child(2){animation-delay:.06s}.hero .copy>*:nth-child(3){animation-delay:.12s}.hero .copy>*:nth-child(4){animation-delay:.18s}.hero .copy>*:nth-child(5){animation-delay:.24s}
+@keyframes nudge{from{transform:translateY(8px)}to{transform:none}}
+.hero .copy>*{animation:nudge .4s ease-out both} /* texto e botões legíveis desde o primeiro quadro: só desliza, sem esmaecer */
 .heroart{animation:rise .8s .15s both}
 @media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none!important;transition:none!important} html{scroll-behavior:auto} }
 .redes{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:6px 0}
@@ -449,18 +457,19 @@ footer small{font:700 13px/1.5 var(--body);color:#C9D3E3}
     <div class="ff"><b>Novas</b>histórias todo mês</div>
   </div>
   <div class="films">
-    <article class="film"><div class="th"><img src="venda/capa-criacao.jpg" width="480" height="336" loading="lazy" alt=""><span class="tg free">Grátis</span></div><div class="tx"><h3>A Criação</h3><small>Gênesis 1–2</small></div></article>
-    <article class="film"><div class="th"><img src="venda/capa-noe.jpg" width="480" height="336" loading="lazy" alt=""></div><div class="tx"><h3>Noé e a Arca</h3><small>Gênesis 6–9</small></div></article>
-    <article class="film"><div class="th"><img src="venda/capa-davi.jpg" width="480" height="336" loading="lazy" alt=""></div><div class="tx"><h3>Davi e Golias</h3><small>1 Samuel 17</small></div></article>
-    <article class="film"><div class="th"><img src="venda/capa-jonas.jpg" width="480" height="336" loading="lazy" alt=""></div><div class="tx"><h3>Jonas e o Grande Peixe</h3><small>Jonas 1–4</small></div></article>
-    <article class="film"><div class="th"><img src="venda/capa-rute.jpg" width="480" height="336" loading="lazy" alt=""></div><div class="tx"><h3>Rute e Boaz</h3><small>Rute 1–4</small></div></article>
-    <article class="film"><div class="th"><img src="venda/capa-natal.jpg" width="480" height="336" loading="lazy" alt=""></div><div class="tx"><h3>O Nascimento de Jesus</h3><small>Lucas 2 · Mateus 2</small></div></article>
-    <article class="film"><div class="th"><img src="venda/capa-tempestade.jpg" width="480" height="336" loading="lazy" alt=""></div><div class="tx"><h3>Jesus Acalma a Tempestade</h3><small>Marcos 4</small></div></article>
-    <article class="film"><div class="th"><img src="venda/capa-ovelha.jpg" width="480" height="336" loading="lazy" alt=""></div><div class="tx"><h3>A Ovelha Perdida</h3><small>Lucas 15</small></div></article>
-    <article class="film"><div class="th"><img src="venda/capa-paes.jpg" width="480" height="336" loading="lazy" alt=""></div><div class="tx"><h3>Pães e Peixes</h3><small>João 6</small></div></article>
-    <article class="film"><div class="th"><img src="venda/capa-zaqueu.jpg" width="480" height="336" loading="lazy" alt=""></div><div class="tx"><h3>Zaqueu</h3><small>Lucas 19</small></div></article>
+    <a class="film" href="filmes/criacao.html" aria-label="Assistir grátis: A Criação"><div class="th"><img src="venda/capa-criacao.jpg" width="480" height="336" loading="lazy" alt=""><span class="tg free">Grátis</span></div><div class="tx"><h3>A Criação</h3><small>Gênesis 1–2</small></div></a>
+    <a class="film" href="filmes/noe.html" aria-label="Assistir: Noé e a Arca"><div class="th"><img src="venda/capa-noe.jpg" width="480" height="336" loading="lazy" alt=""></div><div class="tx"><h3>Noé e a Arca</h3><small>Gênesis 6–9</small></div></a>
+    <a class="film" href="filmes/davi.html" aria-label="Assistir: Davi e Golias"><div class="th"><img src="venda/capa-davi.jpg" width="480" height="336" loading="lazy" alt=""></div><div class="tx"><h3>Davi e Golias</h3><small>1 Samuel 17</small></div></a>
+    <a class="film" href="filmes/jonas.html" aria-label="Assistir: Jonas e o Grande Peixe"><div class="th"><img src="venda/capa-jonas.jpg" width="480" height="336" loading="lazy" alt=""></div><div class="tx"><h3>Jonas e o Grande Peixe</h3><small>Jonas 1–4</small></div></a>
+    <a class="film" href="filmes/rute.html" aria-label="Assistir: Rute e Boaz"><div class="th"><img src="venda/capa-rute.jpg" width="480" height="336" loading="lazy" alt=""></div><div class="tx"><h3>Rute e Boaz</h3><small>Rute 1–4</small></div></a>
+    <a class="film" href="filmes/natal.html" aria-label="Assistir: O Nascimento de Jesus"><div class="th"><img src="venda/capa-natal.jpg" width="480" height="336" loading="lazy" alt=""></div><div class="tx"><h3>O Nascimento de Jesus</h3><small>Lucas 2 · Mateus 2</small></div></a>
+    <a class="film" href="filmes/tempestade.html" aria-label="Assistir: Jesus Acalma a Tempestade"><div class="th"><img src="venda/capa-tempestade.jpg" width="480" height="336" loading="lazy" alt=""></div><div class="tx"><h3>Jesus Acalma a Tempestade</h3><small>Marcos 4</small></div></a>
+    <a class="film" href="filmes/ovelha.html" aria-label="Assistir: A Ovelha Perdida"><div class="th"><img src="venda/capa-ovelha.jpg" width="480" height="336" loading="lazy" alt=""></div><div class="tx"><h3>A Ovelha Perdida</h3><small>Lucas 15</small></div></a>
+    <a class="film" href="filmes/paes.html" aria-label="Assistir: Pães e Peixes"><div class="th"><img src="venda/capa-paes.jpg" width="480" height="336" loading="lazy" alt=""></div><div class="tx"><h3>Pães e Peixes</h3><small>João 6</small></div></a>
+    <a class="film" href="filmes/zaqueu.html" aria-label="Assistir: Zaqueu"><div class="th"><img src="venda/capa-zaqueu.jpg" width="480" height="336" loading="lazy" alt=""></div><div class="tx"><h3>Zaqueu</h3><small>Lucas 19</small></div></a>
   </div>
-  <p class="soon"><span>Chegando nos próximos meses:</span> <span class="s">Daniel</span> <span class="s">Moisés</span> <span class="s">Ester</span> <span class="s">e muito mais</span></p>
+  <div class="nextup"><span class="ic" aria-hidden="true">🦁</span><div><span class="k">Próxima história</span><b>Daniel na Cova dos Leões</b><span class="w">Chega em janeiro</span></div></div>
+  <p class="soon"><span>Em breve:</span> <span class="s">Moisés</span> <span class="s">Ester</span> <span class="s">e muito mais</span></p>
 </div></section>
 
 <!-- 5. PARA IMPRIMIR -->
@@ -511,7 +520,7 @@ footer small{font:700 13px/1.5 var(--body);color:#C9D3E3}
     <h2 class="h2" id="comoT">Como <em>funciona</em></h2>
   </div>
   <ol class="steps">
-    <li class="step"><h3>Assine</h3><p>Escolha o plano mensal ou anual. O pagamento é na Kiwify, com Pix ou cartão.</p></li>
+    <li class="step"><h3>Assine</h3><p>Escolha o plano mensal ou anual. O pagamento é na Kiwify, com Pix, cartão ou boleto.</p></li>
     <li class="step"><h3>Receba no e-mail</h3><p>O acesso é liberado automaticamente para o e-mail usado na compra.</p></li>
     <li class="step"><h3>Entre</h3><p>Em <a href="filmes/entrar.html">Entrar</a>, use o Google ou receba um código de 6 dígitos no e-mail.</p></li>
     <li class="step"><h3>Assista e brinque</h3><p>Filmes, jogos e kits liberados. Instale na tela inicial e pronto.</p></li>
@@ -529,7 +538,7 @@ footer small{font:700 13px/1.5 var(--body);color:#C9D3E3}
     <div class="plan">
       <h3>Mensal</h3>
       <div class="price"><b><sup>R$</sup>14,90</b><span>/mês</span></div>
-      <p class="bill">Cobrado todo mês. Cancele quando quiser.</p>
+      <p class="bill">Renova todo mês no cartão ou pelo Pix Automático. Cancele quando quiser.</p>
       <ul><li>Todos os filmes, com narração</li><li>Histórias novas todo mês</li><li>Jogos de cada história + jogos clássicos</li><li>Kits para imprimir</li><li>Celular, tablet e computador</li></ul>
       <a class="btn ink" href="https://pay.kiwify.com.br/vMYkAzH" target="_blank" rel="noopener">Assinar o mensal</a>
     </div>
@@ -537,7 +546,7 @@ footer small{font:700 13px/1.5 var(--body);color:#C9D3E3}
       <span class="flag">Mais escolhido · 2 meses grátis</span>
       <h3>Anual</h3>
       <div class="price"><b><sup>R$</sup>149,90</b><span>/ano</span></div>
-      <p class="bill">À vista (Pix ou cartão 1x), ou em até 12x no cartão com juros. Equivale a R$ 12,49 por mês.</p>
+      <p class="bill">À vista (Pix, cartão 1x ou boleto), ou em até 12x no cartão com juros. Equivale a R$ 12,49 por mês.</p>
       <span class="save">Economia de R$ 28,90 por ano</span>
       <ul><li>Tudo do plano mensal</li><li>Um ano inteiro de histórias</li><li>Novas histórias incluídas quando chegarem</li><li>Cancele a renovação quando quiser</li></ul>
       <a class="btn go" href="https://pay.kiwify.com.br/5AaelZx" target="_blank" rel="noopener">Assinar o anual</a>
@@ -548,7 +557,7 @@ footer small{font:700 13px/1.5 var(--body);color:#C9D3E3}
     <div class="seal" role="img" aria-label="Garantia de 7 dias"><div><b>7</b><span>dias de<br>garantia</span></div></div>
     <div class="txt"><b>Garantia de 7 dias.</b> Se não for o que você esperava, peça o reembolso em até 7 dias após a compra (Código de Defesa do Consumidor, art. 49). E você pode <b>cancelar quando quiser</b>, sem multa.</div>
   </div>
-  <p class="pay">Pagamento seguro pela Kiwify · Pix ou cartão</p>
+  <p class="pay">Pagamento seguro pela Kiwify · Pix, cartão ou boleto</p>
 </div></section>
 
 <!-- 9. FAQ -->
@@ -560,11 +569,12 @@ footer small{font:700 13px/1.5 var(--body);color:#C9D3E3}
   <div class="faq">
     <details><summary>Para qual idade é o Clubinho?</summary><div><p>Para crianças de 3 a 7 anos. Os filmes são curtinhos, narrados e com legenda, e os jogos têm botões grandes. Quem ainda não lê acompanha pela voz; quem está aprendendo a ler acompanha pela legenda.</p></div></details>
     <details><summary>Funciona em quais aparelhos?</summary><div><p>No celular, no tablet e no computador, direto no navegador. Dá para instalar na tela inicial, como um aplicativo, sem passar pela loja de apps.</p></div></details>
-    <details><summary>Precisa de internet?</summary><div><p>Precisa no primeiro acesso. Depois disso, o Clubinho funciona até sem internet, o que ajuda muito em viagens e lugares com sinal fraco.</p></div></details>
+    <details><summary>Precisa de internet? Funciona offline?</summary><div><p>Precisa de internet no primeiro acesso. Abra o Clubinho uma vez com internet (de preferência no Wi-Fi): os filmes e os jogos ficam guardados no aparelho e depois funcionam mesmo sem internet, o que ajuda muito em viagens e lugares com sinal fraco. Para garantir, abra cada filme uma vez com internet antes de sair.</p><p>O login e a assinatura precisam de internet de vez em quando: o aparelho confirma a assinatura e ela continua valendo sem internet por até 7 dias.</p></div></details>
+    <details><summary>Como instalo na tela inicial?</summary><div><p>Primeiro abra a estante do Clubinho: <a href="filmes/">clubinhodoreino.com.br/filmes</a>.</p><p><b>iPhone e iPad:</b> no Safari, toque em <b>Compartilhar</b> (o quadrado com a setinha) e depois em <b>Adicionar à Tela de Início</b>.</p><p><b>Android:</b> no Chrome, toque nos 3 pontinhos <b>⋮</b> e depois em <b>Instalar app</b> (ou <b>Adicionar à tela inicial</b>).</p><p>Pronto: o ícone do Clubinho fica junto com os outros aplicativos, sem passar pela loja de apps.</p></div></details>
     <details><summary>Como eu entro depois de assinar?</summary><div><p>O acesso é liberado automaticamente para o e-mail usado na compra. Abra <a href="filmes/entrar.html">Entrar</a> e use o botão do Google ou peça um código de 6 dígitos, que chega nesse mesmo e-mail.</p></div></details>
     <details><summary>Posso cancelar?</summary><div><p>Pode, quando quiser e sem multa. No plano mensal, a cobrança para no mês seguinte; no anual, a assinatura não é renovada.</p></div></details>
     <details><summary>Como funciona a garantia?</summary><div><p>Você tem 7 dias depois da compra para pedir o reembolso, como garante o Código de Defesa do Consumidor (art. 49). É só escrever para <a href="mailto:clubinhodoreinoofc@gmail.com">clubinhodoreinoofc@gmail.com</a>.</p></div></details>
-    <details><summary>Vai ter conteúdo novo?</summary><div><p>Sim. Já estamos produzindo as histórias de Daniel, Moisés e Ester. Quando ficarem prontas, aparecem na estante de quem assina.</p></div></details>
+    <details><summary>Vai ter conteúdo novo?</summary><div><p>Sim. A próxima é <b>Daniel na Cova dos Leões</b>, que chega em janeiro. Moisés e Ester vêm em breve. Quando ficam prontas, as histórias aparecem na estante de quem assina.</p></div></details>
     <details><summary>Quantas crianças podem usar?</summary><div><p>A assinatura é da família: uma conta, a do responsável. Os irmãos podem assistir juntos ou cada um na sua vez, nos aparelhos da casa em que você entrar com o e-mail da compra.</p></div></details>
     <details><summary>Posso experimentar antes?</summary><div><p>Pode! O filme <a href="filmes/criacao.html">A Criação</a> e o jogo dele estão liberados, sem cadastro.</p></div></details>
   </div>
