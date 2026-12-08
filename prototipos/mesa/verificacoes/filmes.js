@@ -50,7 +50,7 @@ async function estatico(ctx, id, elenco) {
     // legenda: entra em cada fala narrada e lê o texto que o leitor de tela recebe
     const grudes = [];
     for (const l of info.L) { if (l.intro || l.card != null || l.summary) continue;
-      const t = await p.evaluate(i => { __enter(i); const s = document.querySelector('#sub .txt') || document.getElementById('sub'); return s ? s.textContent : ''; }, l.i);
+      const t = await p.evaluate(i => { __enter(i); const s = document.querySelector('#sub .txt') || document.getElementById('sub'); if(!s) return ''; const c = s.cloneNode(true); c.querySelectorAll('[aria-hidden="true"]').forEach(e => e.remove()); return c.textContent; }, l.i); // só o que o leitor de tela lê (sem o que está escondido com aria-hidden)
       const m = t.match(/[\p{Ll}\d][.,!?;:…»"”)]*[\p{Lu}(]/u) || t.match(/[.,!?;:…][\p{L}]/u);
       if (m) grudes.push({ i: l.i, trecho: t.slice(Math.max(0, m.index - 18), m.index + 20).replace(/\s+/g, ' '), ref: /\d+:\d+/.test(t.slice(m.index, m.index + 40)) });
     }
