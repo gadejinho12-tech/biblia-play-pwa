@@ -132,10 +132,13 @@ if(B&&B.ON&&B.config.GOOGLE){ $('gBox').hidden=false; $('codBox').hidden=true; $
   $('gBtn').onclick=async()=>{ if(embutido){ $('mg').className='msg err'; $('mg').textContent='O Google não deixa entrar por dentro do Instagram, TikTok ou WhatsApp. Toque nos três pontinhos e escolha "Abrir no navegador", ou use o código no e-mail aqui embaixo.'; $('codBox').hidden=false; $('codAbre').hidden=true; return; }
     marca(); $('gBtn').disabled=true; $('mg').className='msg'; $('mg').textContent='Abrindo o Google…';
     try{ await B.google(location.href.split('#')[0]); }catch(err){ $('gBtn').disabled=false; $('mg').className='msg err'; $('mg').textContent='Não deu para abrir o Google agora. Tente de novo ou use o código no e-mail.'; } }; }
-const marca=()=>{ try{ sessionStorage.setItem('bp_entrando','1'); }catch(e){} };
+// volta do Google: o endereço chega com ?code= (ou #access_token=). Guardamos isso antes do Supabase limpar o endereço.
+const voltouDoGoogle=/[?&#](code|access_token)=/.test(location.href);
+// marca "estou entrando" por 10 min. Fica no localStorage porque no celular o Google pode voltar em outra aba.
+const marca=()=>{ try{ localStorage.setItem('bp_entrando',String(Date.now())); sessionStorage.setItem('bp_entrando','1'); }catch(e){} };
 function done(o){
   // acabou de entrar e tem assinatura: vai direto para a plataforma (sem a tela "Tudo liberado")
-  let agora=false; try{ agora=sessionStorage.getItem('bp_entrando')==='1'; sessionStorage.removeItem('bp_entrando'); }catch(e){}
+  let agora=voltouDoGoogle; try{ const t=+localStorage.getItem('bp_entrando')||0; if(sessionStorage.getItem('bp_entrando')==='1'||Date.now()-t<6e5) agora=true; sessionStorage.removeItem('bp_entrando'); localStorage.removeItem('bp_entrando'); }catch(e){}
   if(o&&o.ativo&&agora){ location.replace((de||'index')+'.html'); return; }
   show(3); if(o&&o.ativo){ $('t3').textContent='Tudo liberado!'; $('p3').textContent='Assinatura ativa para '+o.email+'.'; $('go').href=(de||'index')+'.html'; $('go').textContent=de?'Continuar de onde parei':'Ir para a estante'; }
   else { $('t3').textContent='Você entrou, mas…'; $('p3').textContent='Não achamos assinatura ativa para '+(o?o.email:'esse e-mail')+'. Se você acabou de pagar, espere 1 minutinho e entre de novo. Se usou outro e-mail na compra, saia e entre com ele.'; $('go').href='assinar.html'; $('go').textContent='Ver os planos'; } }
