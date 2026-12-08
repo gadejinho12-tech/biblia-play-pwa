@@ -154,6 +154,7 @@ $('back').onclick=()=>show(1);
 $('out').onclick=async()=>{ await B.logout(); show(1); };
 // voltando do Google: mostra "Entrando…" em vez da tela de login, para ninguém sair antes de terminar
 if(B&&B.ON&&voltouDoGoogle){ $('s1').hidden=true; $('s0').hidden=false;
-  setTimeout(()=>{ if(!$('s0').hidden){ $('s0').hidden=true; show(1); $('mg').className='msg err'; $('mg').textContent='Demorou mais que o normal. Confira a internet e toque em "Entrar com Google" de novo.'; } },20000); }
-if(B&&B.ON) B.refresh().then(o=>{ $('s0').hidden=true; if(o) done(o); else if(voltouDoGoogle) show(1); }).catch(()=>{ $('s0').hidden=true; show(1); });
+  setTimeout(()=>{ if(!$('s0').hidden){ $('s0').hidden=true; show(1); $('mg').className='msg err'; $('mg').textContent='Demorou mais que o normal. Confira a internet e toque em "Entrar com Google" de novo. (código: '+(window.BP_LOGIN_ERRO||'demora')+')'; } },20000); }
+const falhou=()=>{ $('s0').hidden=true; show(1); $('mg').className='msg err'; $('mg').textContent='Não conseguimos terminar o login. Toque em "Entrar com Google" de novo. Se continuar, mande um print para o suporte (código: '+(window.BP_LOGIN_ERRO||'?')+').'; if(B.config.GOOGLE){ $('gBox').hidden=false; } };
+if(B&&B.ON) B.refresh().then(o=>{ $('s0').hidden=true; if(o) done(o); else if(voltouDoGoogle) falhou(); }).catch(()=>{ if(voltouDoGoogle) falhou(); else { $('s0').hidden=true; show(1); } });
 </script>

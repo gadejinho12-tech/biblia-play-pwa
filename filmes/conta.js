@@ -19,8 +19,15 @@
       const make = () => res(window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY, { auth:{ persistSession:true, storageKey:'bp_sessao' } }));
       if(window.supabase) return make();
       const s = document.createElement('script');
-      s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
-      s.onload = make; s.onerror = () => { sbP = null; rej(new Error('sem internet')); };
+      // primeiro a cópia do próprio site (mais rápida e não depende de outro servidor); se falhar, tenta o CDN
+      s.src = 'vendor/supabase-2.45.4.js';
+      s.onload = make;
+      s.onerror = () => {
+        const s2 = document.createElement('script');
+        s2.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+        s2.onload = make; s2.onerror = () => { sbP = null; window.BP_LOGIN_ERRO = 'motor'; rej(new Error('sem internet')); };
+        document.head.appendChild(s2);
+      };
       document.head.appendChild(s);
     });
     return sbP;
@@ -35,10 +42,10 @@
   async function refresh(){
     const s = await sb(); if(!s) return null;
     const { data:{ session } } = await s.auth.getSession();
-    if(!session){ setCache(null); return null; }
+    if(!session){ window.BP_LOGIN_ERRO = /[?&#](code|access_token)=/.test(location.href) ? 'volta-sem-sessao' : 'sem-sessao'; setCache(null); return null; }
     const email = (session.user.email || '').toLowerCase();
     const { data, error } = await s.from('assinantes').select('status,plano,expira_em').eq('email', email).maybeSingle();
-    if(error) return cache();
+    if(error){ window.BP_LOGIN_ERRO = 'consulta: ' + (error.code || error.message || ''); return cache(); }
     const o = { email, ativo: ativoDe(data), status: data ? data.status : 'sem_assinatura', plano: data && data.plano, expira: data && data.expira_em, ate: Date.now() + OFFLINE_DIAS*864e5 };
     setCache(o); return o;
   }
