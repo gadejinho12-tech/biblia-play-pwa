@@ -114,6 +114,10 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(30px,5vw,48px);p
 .soon .card{background:#f5ecda}
 .soon .thumb::after{content:"Em breve";position:absolute;inset:auto 10px 10px auto;font:900 12px var(--body);letter-spacing:.1em;text-transform:uppercase;background:rgba(29,33,80,.85);color:#fff6e0;padding:6px 10px;border-radius:999px}
 .soon .thumb canvas{filter:saturate(.35) brightness(1.05)}
+.soon .card.next{background:var(--cartao);box-shadow:0 0 0 3px var(--estrela),0 14px 30px rgba(70,45,20,.16)}
+.soon .card.next .thumb canvas{filter:none}
+.soon .card.next .thumb::after{content:"Chega em janeiro";background:var(--coral);color:#fff}
+.nx{justify-self:start;font:900 11px var(--body);letter-spacing:.12em;text-transform:uppercase;background:var(--estrela);color:var(--noite3);padding:4px 9px;border-radius:999px}
 
 /* família */
 .family{background:var(--noite);color:#fff6e0;border-radius:28px;padding:clamp(22px,4vw,40px);display:grid;gap:22px;position:relative;overflow:hidden}
@@ -726,7 +730,7 @@ const GAMES=[
   { id:'quiz', name:'Quiz bíblico', desc:'Perguntas sobre os filmes, com narração.' },
   { id:'arca', name:'Minha Arca', desc:'Troque moedinhas por animais e enfeites.', href:'arca.html', noStars:true },
 ];
-const SOON=[['Daniel na Cova dos Leões','Daniel 6','leao'],['Moisés e o Mar Aberto','Êxodo 14','mar'],['Ester, a Rainha Corajosa','Ester 4–7','ester']];
+const SOON=[['Daniel na Cova dos Leões','Daniel 6','leao',1],['Moisés e o Mar Aberto','Êxodo 14','mar'],['Ester, a Rainha Corajosa','Ester 4–7','ester']];
 const starTxt=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 const TRI='<svg aria-hidden="true"><use href="#tri"/></svg>';
 
@@ -756,8 +760,8 @@ function soonScene(kind){ vSky('#f3dfb8','#fbf3e3'); vHills(120,'#cdbf94'); vGro
   else if(kind==='mar'){ ctx.fillStyle='#4f8fc0'; ctx.fillRect(0,100,110,100); ctx.fillRect(210,100,110,100); ctx.fillStyle='#e6d8b0'; ctx.fillRect(110,100,100,100); person('jose',160,176,{pose:'armsup',s:.5}); }
   else if(kind==='ester'){ ctx.fillStyle='#c9a46a'; ctx.fillRect(60,60,200,110); ctx.fillStyle='#e8c46a'; for(let i=0;i<5;i++) ctx.fillRect(76+i*40,70,16,100); person('maria',160,178,{pose:'pray',s:.55}); }
   else { ctx.fillStyle='#6a4a2a'; ctx.fillRect(196,70,14,100); ell(204,66,46,34,'#6aa653'); person('povo1',202,104,{pose:'sit',s:.4}); person('jesus',110,178,{pose:'point',s:.5}); } }
-for(const [name,ref,kind] of SOON){ const el=document.createElement('article'); el.className='card';
-  el.innerHTML=`<div class="thumb"><canvas></canvas></div><div class="body"><h3>${name}</h3><div class="meta">${ref}</div></div>`; $('soon').appendChild(el);
+for(const [name,ref,kind,next] of SOON){ const el=document.createElement('article'); el.className='card'+(next?' next':'');
+  el.innerHTML=next? `<div class="thumb"><canvas></canvas></div><div class="body"><span class="nx">Próxima história</span><h3>${name}</h3><div class="meta">${ref} · chega em janeiro</div></div>` : `<div class="thumb"><canvas></canvas></div><div class="body"><h3>${name}</h3><div class="meta">${ref}</div></div>`; $('soon').appendChild(el);
   const c=el.querySelector('canvas'); requestAnimationFrame(()=>{ const r=c.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,1.6); c.width=Math.round(r.width*dpr); c.height=Math.round(r.height*dpr); ctx=c.getContext('2d'); const k=Math.max(c.width/VW,c.height/VH); ctx.setTransform(k,0,0,k,(c.width-VW*k)/2,(c.height-VH*k)/2); G=1; try{ soonScene(kind); }catch(e){} }); }
 
 // palco: filme em destaque (o primeiro ainda não assistido) e troca sozinho

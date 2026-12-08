@@ -45,6 +45,12 @@ body.game #cv{touch-action:none} /* segurar a funda: o dedo não pode virar rola
 .xb:hover,.xb:focus-visible{opacity:1;background:rgba(20,22,50,.6)}
 .xb:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #ctrl.hide{opacity:0;pointer-events:none}
+#barw{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;height:44px}
+#barw #bar{flex:none;height:22px}
+#tm{font:800 11px/1 var(--body);color:rgba(251,243,227,.92);text-align:right;font-variant-numeric:tabular-nums;letter-spacing:.04em;text-shadow:0 1px 3px rgba(0,0,0,.55);margin-top:3px;pointer-events:none}
+#gexit{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:8;height:44px;min-width:44px;padding:0 16px;font-size:15px;opacity:.94;background:rgba(20,22,50,.5)}
+body.game #ghud{right:calc(max(12px,env(safe-area-inset-right,0px)) + 100px)}
+.sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .cb{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(251,243,227,.92);color:var(--ink);font:800 16px var(--body);cursor:pointer;display:grid;place-items:center}
 .cb.main{width:52px;height:52px;background:var(--gold);color:#fff;font-size:20px}
 .cb:focus-visible,.go:focus-visible,.ghost:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -94,11 +100,12 @@ a.ghost{text-decoration:none;display:inline-block}
 <div id="sub"><span class="who"></span><div class="txt"></div></div>
 <div id="chapter"><div class="page"><div class="num"></div><h2></h2><div class="orn">❦</div></div></div>
 <div id="xbar" hidden><button class="xb" id="xskip" aria-label="Pular para o fim do filme">Pular ⏭</button><a class="xb" href="index.html" aria-label="Sair do filme e voltar para a estante">✕</a></div>
+<button class="xb" id="gexit" hidden aria-label="Sair do jogo">✕ Sair</button>
 <div id="ctrl" hidden>
   <button class="cb" id="prev" aria-label="Capítulo anterior">⏮</button>
   <button class="cb main" id="pp" aria-label="Pausar">❚❚</button>
   <button class="cb" id="next" aria-label="Próximo capítulo">⏭</button>
-  <div id="bar" role="group" aria-label="Capítulos"></div>
+  <div id="barw"><div id="bar" role="group" aria-label="Capítulos"></div><div id="tm" aria-hidden="true">0:00 / 0:00</div></div>
   <button class="cb" id="vo" aria-label="Narração ligada">🔊</button>
 </div>
 
@@ -552,10 +559,11 @@ function music(dt,sc){ if(!AC || window.__noMusic) return; musicGain.gain.value=
   if(sc!=='golias'&&sc!=='duelo') ch.forEach((n,i)=>pluck(n+12,.035,i*.22+.4)); chordI++; } }
 
 /* ================= PLAYER ================= */
-const P={ playing:false, idx:0, lt:0, scT:0, hold:0, started:false };
+const P={ playing:false, idx:0, lt:0, scT:0, hold:0, started:false, seen:new Set() }; // seen: falas que tocaram até o fim sem pular
 const subEl=$('sub'), whoEl=subEl.querySelector('.who'), txtEl=subEl.querySelector('.txt');
 let words=[];
-function enterLine(i){
+function watchedEnough(){ const n=SCRIPT.findIndex(l=>l.summary); return n>0 && P.seen.size>=Math.ceil(n*.8); }
+function enterLine(i,natural){
   P.idx=i; P.lt=0; P.hold=0; const l=SCRIPT[i]; curLine=i;
   // tempo da cena continua quando a cena é a mesma
   const prev=SCRIPT[i-1]; if(!prev || prev.sc!==l.sc || prev.card!=null || l.card!=null) P.scT=0;
@@ -563,10 +571,10 @@ function enterLine(i){
     [[72,0],[76,.35],[79,.7],[84,1.05],[81,1.6],[79,1.95],[76,2.3],[79,2.65],[84,3.3],[88,3.7]].forEach(([n,d])=>pluck(n,.07,d)); return; }
   $('chapter').classList.toggle('on', l.card!=null);
   if(l.card!=null){ $('chapter').querySelector('.num').textContent='Capítulo '+(l.card+1); $('chapter').querySelector('h2').textContent=CH[l.card]; $('top').textContent='Cap. '+(l.card+1)+' · '+CH[l.card]; subEl.classList.remove('on'); speak(l); pluck(72,.06); pluck(76,.05,.2); pluck(79,.05,.4); return; }
-  $('summary').hidden = !l.summary; if(l.summary){ try{ if(!localStorage.getItem('bp_davi_moeda')){ localStorage.setItem('bp_davi_moeda','1'); window.bpAddCoins&&bpAddCoins(10,'por assistir!'); } localStorage.setItem('bp_davi_visto','1'); }catch(e){} }
+  $('summary').hidden = !l.summary; if(l.summary && natural && watchedEnough()){ try{ if(!localStorage.getItem('bp_davi_moeda')){ localStorage.setItem('bp_davi_moeda','1'); window.bpAddCoins&&bpAddCoins(10,'por assistir!'); } localStorage.setItem('bp_davi_visto','1'); }catch(e){} }
   TALK = l.talk || null;
   const ref=(l.text.match(/\(([^)]*)\)\s*$/)||[])[1]; const body=l.text.replace(/\s*\([^)]*\)\s*$/,'');
-  whoEl.textContent=(l.who==='Narrador'?'Narradora':l.who); txtEl.innerHTML=body.split(' ').map(w=>'<span class="w">'+w+'</span>').join(' ')+(ref?'<span class="ref">'+ref+'</span>':'');
+  whoEl.textContent=(l.who==='Narrador'?'Narradora':l.who); txtEl.innerHTML='<span class="sr">'+body+(ref?' ('+ref+')':'')+'</span><span aria-hidden="true">'+body.split(' ').map(w=>'<span class="w">'+w+'</span>').join(' ')+(ref?'<span class="ref">'+ref+'</span>':'')+'</span>';
   words=[...txtEl.querySelectorAll('.w')]; subEl.classList.toggle('on', !l.summary);
   speak(l);
 }
@@ -580,8 +588,8 @@ function update(dt){
   if(words.length){ const k=clamp(P.lt/(l.dur-.7),0,1); const n=Math.floor(k*words.length); words.forEach((w,i)=>w.classList.toggle('on', i<n)); }
   if(P.lt>=l.dur){
     if(voiceBusy() && P.hold<6){ P.hold+=dt; return; }
-    if(l.summary){ P.playing=false; $('pp').textContent='▶'; try{ localStorage.setItem('bp_davi_visto','1'); }catch(e){} return; }
-    if(P.idx+1<SCRIPT.length) enterLine(P.idx+1);
+    if(l.summary){ P.playing=false; $('pp').textContent='▶'; return; }
+    P.seen.add(P.idx); if(P.idx+1<SCRIPT.length) enterLine(P.idx+1,true);
   }
 }
 function togglePlay(force){
@@ -593,7 +601,8 @@ function togglePlay(force){
 // barra de capítulos
 const bar=$('bar'); chapterStarts.forEach((s,k)=>{ const b=document.createElement('button'); b.setAttribute('aria-label','Capítulo '+(k+1)+': '+CH[k]); b.innerHTML='<i></i>'; b.onclick=e=>{ e.stopPropagation(); seekChapter(k); }; bar.appendChild(b); });
 function updateBar(){ const bs=[...bar.children]; const t=SCRIPT[P.idx].start+Math.min(P.lt,SCRIPT[P.idx].dur);
-  bs.forEach((b,k)=>{ const s=SCRIPT[chapterStarts[k]].start, e=k+1<chapterStarts.length? SCRIPT[chapterStarts[k+1]].start : TOTAL; b.firstChild.style.width=(clamp((t-s)/(e-s),0,1)*100)+'%'; }); }
+  bs.forEach((b,k)=>{ const s=SCRIPT[chapterStarts[k]].start, e=k+1<chapterStarts.length? SCRIPT[chapterStarts[k+1]].start : TOTAL; b.firstChild.style.width=(clamp((t-s)/(e-s),0,1)*100)+'%'; });
+  const mmss=v=>Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0'), tt=mmss(Math.min(t,TOTAL))+' / '+mmss(TOTAL), tm=$('tm'); if(tm && tm.textContent!==tt) tm.textContent=tt; }
 // controles somem sozinhos; toque na tela mostra/pausa
 let idle=0; const ctrl=$('ctrl');
 function poke(){ idle=0; ctrl.classList.remove('hide'); }
@@ -771,7 +780,7 @@ function frame(ts){
   if(grainPat){ ctx.fillStyle=grainPat; ctx.fillRect(0,0,cv.width,cv.height); }
   if(vign) ctx.drawImage(vign,0,0);
   if(MODE==='game'){ music(dt, GS.stage==='stones'||GS.phase<3?'pasto':(GS.hit?'vitoria':'duelo')); }
-  else if(P.started){ music(dt,scName); updateBar(); idle+=dt; if(idle>3.5 && P.playing) ctrl.classList.add('hide'); }
+  else if(P.started){ music(dt,scName); updateBar(); idle+=dt; if(idle>5 && P.playing && !(window.__ctrlBusy && window.__ctrlBusy())) ctrl.classList.add('hide'); }
   requestAnimationFrame(frame);
 }
 fit(); requestAnimationFrame(frame);
@@ -779,9 +788,16 @@ try{ const _c=JSON.parse(localStorage.getItem('bp_cfg')||'{}'); if(_c.voz===fals
 window.__P=P; window.__GS=GS; window.__cam=cam; window.__startGame=startGame; window.__SCRIPT=SCRIPT; window.__enter=enterLine;
 </script>
 
-<script>(function(){ const x=document.getElementById('xbar'), c=document.getElementById('ctrl');
-  setInterval(()=>{ const sumOpen=!document.getElementById('summary').hidden; x.hidden=c.hidden || (typeof MODE!=='undefined' && MODE==='game'); document.getElementById('xskip').hidden=sumOpen; x.classList.toggle('hide', c.classList.contains('hide') && !sumOpen); },200);
-  document.getElementById('xskip').onclick=e=>{ e.stopPropagation(); const i=SCRIPT.findIndex(l=>l.summary); if(i<0) return; P.scT=0; enterLine(i); if(typeof poke==='function') poke(); };
+<script>(function(){ const x=document.getElementById('xbar'), c=document.getElementById('ctrl'), gx=document.getElementById('gexit'), $$=id=>document.getElementById(id);
+  // controles não somem enquanto o dedo/mouse está em cima deles (o "Pular" não pode sumir entre o toque e o clique)
+  let over=false, press=false; window.__ctrlBusy=()=>over||press;
+  [x,c].forEach(el=>{ el.addEventListener('pointerenter',()=>{ over=true; }); el.addEventListener('pointerleave',()=>{ over=false; }); el.addEventListener('pointerdown',()=>{ press=true; if(typeof poke==='function') poke(); }); });
+  addEventListener('pointerup',()=>{ setTimeout(()=>{ press=false; },0); }); addEventListener('pointercancel',()=>{ press=false; });
+  function sync(){ const sumOpen=!$$('summary').hidden, game=(typeof MODE!=='undefined' && MODE==='game'); x.hidden=c.hidden || game; $$('xskip').hidden=sumOpen; x.classList.toggle('hide', c.classList.contains('hide') && !sumOpen); gx.hidden=!game || !$$('gwin').hidden; }
+  setInterval(sync,200); try{ new MutationObserver(sync).observe(c,{attributes:true,attributeFilter:['class','hidden']}); }catch(e){}
+  $$('xskip').onclick=e=>{ e.stopPropagation(); const i=SCRIPT.findIndex(l=>l.summary); if(i<0) return; P.scT=0; enterLine(i); if(typeof poke==='function') poke(); };
+  // "✕ Sair" do jogo: volta para o resumo (ou para a capa, se o jogo foi aberto pela capa)
+  gx.onclick=e=>{ e.stopPropagation(); if(typeof leaveGame!=='function') return; leaveGame(); if(P.started){ $$('summary').hidden=false; if(typeof poke==='function') poke(); } else { $$('cover').hidden=false; c.hidden=true; $$('top').hidden=true; } sync(); };
   addEventListener('pointermove',()=>{ if(typeof poke==='function' && !c.hidden) poke(); },{passive:true}); })();</script>
 
 <style>.bp-hello{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 6px;font:800 18px/1.2 Nunito,system-ui,sans-serif;color:#3a2c24}.bp-hello[hidden]{display:none!important}.bp-hello img{width:54px;height:54px;border-radius:50%;flex:none;animation:bpHop 1.2s ease-in-out infinite alternate}@keyframes bpHop{to{transform:translateY(-5px) rotate(-4deg)}}@media (prefers-reduced-motion:reduce){.bp-hello img{animation:none}}</style>
