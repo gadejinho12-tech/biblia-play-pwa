@@ -78,7 +78,7 @@ tr:first-child td{border-top:0}
 #gateMsg{min-height:1.4em;margin:0;color:var(--bad);font-weight:800}
 body.locked .wrap{visibility:hidden}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap"><link rel="stylesheet" href="tema-biblinha.css"><script src="biblinha.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap"><link rel="stylesheet" href="tema-biblinha.css"><script src="biblinha.js" defer></script><script src="conta-config.js"></script><script src="conta.js"></script>
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateQ">
   <form class="page" id="gateForm" autocomplete="off">
     <div class="eyebrow">Só para adultos</div>
@@ -128,6 +128,12 @@ body.locked .wrap{visibility:hidden}
     <p>O login e a assinatura precisam de internet de vez em quando: o aparelho confirma a assinatura e ela continua valendo sem internet por até 7 dias.</p>
   </section>
 
+  <section class="box" id="contaBox">
+    <h2>👤 Sua conta</h2>
+    <p id="contaTxt">Você não entrou na conta neste aparelho.</p>
+    <div class="row" style="justify-content:flex-start"><a class="btn go" id="contaEntrar" href="entrar.html">Entrar na conta</a><button class="btn ghost" id="contaSair" hidden>🚪 Sair da conta</button></div>
+  </section>
+
   <section class="box">
     <h2>🧹 Apagar progresso</h2>
     <p>Apaga filmes assistidos, estrelas, moedinhas, a Minha Arca e o ajudante deste aparelho (por exemplo, para outra criança começar do zero). As configurações acima continuam.</p>
@@ -167,4 +173,11 @@ $('yes').onclick=()=>{ try{ Object.keys(localStorage).filter(k=>k.startsWith('bp
 })();
 let deferred=null; addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferred=e; $('install').hidden=false; });
 $('install').onclick=async()=>{ if(!deferred) return; deferred.prompt(); try{ await deferred.userChoice; }catch(e){} deferred=null; $('install').hidden=true; };
+
+/* sua conta: mostra o e-mail e permite sair */
+(function(){
+  const B=window.BPConta, c=B&&B.cache&&B.cache();
+  if(c&&c.email){ $('contaTxt').textContent='Conectado como '+c.email+(c.ativo?' · assinatura ativa ✅':' · sem assinatura ativa'); $('contaEntrar').hidden=true; $('contaSair').hidden=false; }
+  $('contaSair').onclick=async()=>{ $('contaSair').disabled=true; $('contaSair').textContent='Saindo…'; try{ if(B&&B.logout) await B.logout(); }catch(e){} location.href='entrar.html'; };
+})();
 </script>
