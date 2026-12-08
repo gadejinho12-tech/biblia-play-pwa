@@ -86,6 +86,7 @@ body{background:radial-gradient(120% 90% at 70% 0%,var(--noite2),var(--noite) 60
 </defs></svg>
 <header class="bar gut"><div class="in"><a class="brand" href="index.html"><svg aria-hidden="true"><use href="#logo"/></svg><span class="word"><span>Clubinho <b>do Reino</b></span></span></a><a class="pill" href="index.html">← Estante</a></div></header>
 <main class="gut wrapc">
+  <div class="card tc" id="s0" hidden><img class="lili-oi" src="lili.svg" alt=""><h1 class="tc">Entrando na sua conta…</h1><p class="tc sub">Só um instantinho, já vamos para a estante. 🐑</p></div>
   <form class="card" id="s1">
     <img class="lili-oi" src="lili.svg" alt="">
     <h1 class="tc">Que bom ver você!</h1>
@@ -151,5 +152,8 @@ $('s2').onsubmit=async e=>{ e.preventDefault(); $('ver').disabled=true; $('m2').
   $('ver').disabled=false; };
 $('back').onclick=()=>show(1);
 $('out').onclick=async()=>{ await B.logout(); show(1); };
-if(B&&B.ON) B.refresh().then(o=>{ if(o) done(o); }).catch(()=>{});
+// voltando do Google: mostra "Entrando…" em vez da tela de login, para ninguém sair antes de terminar
+if(B&&B.ON&&voltouDoGoogle){ $('s1').hidden=true; $('s0').hidden=false;
+  setTimeout(()=>{ if(!$('s0').hidden){ $('s0').hidden=true; show(1); $('mg').className='msg err'; $('mg').textContent='Demorou mais que o normal. Confira a internet e toque em "Entrar com Google" de novo.'; } },20000); }
+if(B&&B.ON) B.refresh().then(o=>{ $('s0').hidden=true; if(o) done(o); else if(voltouDoGoogle) show(1); }).catch(()=>{ $('s0').hidden=true; show(1); });
 </script>
