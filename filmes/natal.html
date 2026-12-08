@@ -778,3 +778,11 @@ function bpToast(msg){ let t=document.querySelector('.bp-toast'); if(!t){ t=docu
   t.textContent=msg; requestAnimationFrame(()=>t.classList.add('on')); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),2600); }
 function bpAddCoins(n,why){ n=Math.round(n); if(!(n>0)) return; try{ localStorage.setItem('bp_moedas', bpCoins()+n); }catch(e){ return; } bpToast('+'+n+' 🪙 '+(why||'moedinhas!')); }
 </script>
+<style>#toGame:disabled{opacity:.7;cursor:default;filter:grayscale(.4)}</style>
+<script>/* primeira vez: sem "Pular" e jogo trancado até assistir o filme de verdade */
+(function(){const id=(location.pathname.split('/').pop()||'').replace('.html','');const k='bp_'+id+'_visto';
+const viu=()=>{try{return !!localStorage.getItem(k);}catch(e){return true;}};
+const sk=document.getElementById('xskip'),tg=document.getElementById('toGame');if(tg)tg.dataset.t=tg.textContent;
+function ap(){ if(sk&&!viu()&&!sk.hidden) sk.hidden=true;
+  if(tg){ const ok=viu(), t=ok?tg.dataset.t:'🔒 Assista o filme até o fim para liberar o jogo'; if(tg.disabled!==!ok) tg.disabled=!ok; if(tg.textContent!==t) tg.textContent=t; } }
+new MutationObserver(ap).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});ap();})();</script>
