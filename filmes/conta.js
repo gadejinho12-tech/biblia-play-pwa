@@ -78,6 +78,20 @@
 
   window.BPConta = { ON, isFree, isSub, refresh, sendCode, verify, google, logout, cache, pageId, config: C };
   // portão: página paga sem assinatura → página "Assinar" (e volta depois)
-  if(ON && !isFree(pageId()) && !isSub()) location.replace('assinar.html?de=' + encodeURIComponent(pageId()));
-  else if(ON && cache() && navigator.onLine !== false) refresh().catch(()=>{});
+  // Tem login guardado (ou acabou de voltar do Google) mas a página ainda não sabe? Confere antes de trancar.
+  const temSessao = () => { try{ return !!localStorage.getItem('bp_sessao'); }catch(e){ return false; } };
+  const voltaLogin = /[?&#](code|access_token)=/.test(location.href);
+  const assinar = 'assinar.html?de=' + encodeURIComponent(pageId());
+  if(ON && !isFree(pageId()) && !isSub()){
+    if(temSessao() || voltaLogin){
+      document.documentElement.style.visibility = 'hidden';
+      refresh().then(o => { if(o && o.ativo){ document.documentElement.style.visibility = ''; location.reload(); } else location.replace(assinar); })
+               .catch(() => location.replace(assinar));
+    } else location.replace(assinar);
+  }
+  else if(ON && pageId() !== 'entrar' && (cache() || temSessao() || voltaLogin) && navigator.onLine !== false){
+    // atualiza em segundo plano; se a assinatura mudou (ex.: acabou de entrar), recarrega para destrancar os filmes
+    const antes = isSub();
+    refresh().then(o => { if(!!(o && o.ativo) !== antes) location.reload(); }).catch(()=>{});
+  }
 })();
