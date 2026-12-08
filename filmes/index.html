@@ -54,6 +54,14 @@ a{color:inherit}
 @media (max-width:520px){ .word{font-size:19px} .pill .lbl{display:none} .brand svg{width:34px;height:34px} }
 @media (max-width:430px){ .bar .brand .word{display:none} .bar .in{gap:8px} }
 
+.cfgWrap{position:relative;flex:none}
+.cfg{font-size:20px;padding:8px 10px}
+.cfgMenu{position:absolute;right:0;top:calc(100% + 8px);z-index:40;min-width:240px;background:#fff;color:#2B3A55;border-radius:18px;padding:8px;box-shadow:0 12px 32px rgba(29,33,80,.28),0 0 0 2px #FFC93C;display:grid;gap:2px}
+.cfgMenu[hidden]{display:none}
+.cfgWho{font:700 13px/1.35 var(--body);color:#5b6782;padding:8px 12px 10px;border-bottom:1px solid #EEF3F8;margin-bottom:4px;word-break:break-all}
+.cfgMenu a,.cfgMenu button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:0;border-radius:12px;background:none;color:#2B3A55;font:800 16px var(--body);text-decoration:none;cursor:pointer;text-align:left;width:100%}
+.cfgMenu a:hover,.cfgMenu button:hover,.cfgMenu a:focus-visible,.cfgMenu button:focus-visible{background:#EEF3F8;outline:none}
+#cfgSair{color:#C0392B}
 /* palco noturno */
 .stage{background:radial-gradient(120% 90% at 70% 0%,var(--noite2),var(--noite) 55%,var(--noite3));color:#fff6e0;position:relative;overflow:hidden}
 .stage .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,4vw,48px);align-items:center;padding-block:clamp(22px,5vw,56px) clamp(30px,5vw,64px)}
@@ -250,6 +258,14 @@ function bpAddCoins(n,why){ n=Math.round(n); if(!(n>0)) return; try{ localStorag
   <button class="pill gift" id="bau" aria-label="Baú do dia">🎁<span class="lbl"> Baú do dia</span><span class="dot" id="bauDot"></span></button>
   <a class="pill" id="acct" href="assinar.html" hidden>⭐<span class="lbl"> Assinar</span></a>
   <a class="av" id="me" href="ajudante.html" aria-label="Criar meu ajudante">🧒</a>
+  <div class="cfgWrap"><button class="pill cfg" id="cfgBtn" aria-label="Configurações e conta" aria-expanded="false" aria-controls="cfgMenu">⚙️</button>
+    <div class="cfgMenu" id="cfgMenu" hidden>
+      <div class="cfgWho" id="cfgWho">Você não entrou na conta</div>
+      <a href="pais.html">👨‍👩‍👧 Área dos pais</a>
+      <a href="bonus.html">🖍️ Bônus para imprimir</a>
+      <a href="entrar.html" id="cfgEntrar">🔑 Entrar na conta</a>
+      <button type="button" id="cfgSair" hidden>🚪 Sair da conta</button>
+    </div></div>
 </div></header>
 
 <section class="stage gut" id="topo" aria-label="Filme em destaque">
@@ -791,4 +807,16 @@ upd(); addEventListener('pageshow',upd);
 if('serviceWorker' in navigator && location.protocol==='https:' && !/claude\.ai|claudeusercontent/.test(location.hostname)){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
 let deferredInstall=null; addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferredInstall=e; $('installBtn').hidden=false; });
 $('installBtn').onclick=async()=>{ if(!deferredInstall) return; deferredInstall.prompt(); try{ await deferredInstall.userChoice; }catch(e){} deferredInstall=null; $('installBtn').hidden=true; };
+
+/* engrenagem: conta, área dos pais e sair */
+(function(){
+  const btn=document.getElementById('cfgBtn'), menu=document.getElementById('cfgMenu'); if(!btn) return;
+  const B=window.BPConta, c=B&&B.cache&&B.cache();
+  if(c&&c.email){ document.getElementById('cfgWho').textContent='Conectado como '+c.email; document.getElementById('cfgEntrar').hidden=true; document.getElementById('cfgSair').hidden=false; }
+  const abre=v=>{ menu.hidden=!v; btn.setAttribute('aria-expanded',String(v)); };
+  btn.onclick=e=>{ e.stopPropagation(); abre(menu.hidden); };
+  document.addEventListener('click',e=>{ if(!menu.hidden&&!menu.contains(e.target)) abre(false); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') abre(false); });
+  document.getElementById('cfgSair').onclick=async()=>{ const b=document.getElementById('cfgSair'); b.disabled=true; b.textContent='Saindo…'; try{ if(B&&B.logout) await B.logout(); }catch(e){} location.href='entrar.html'; };
+})();
 </script>
