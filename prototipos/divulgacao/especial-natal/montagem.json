@@ -49,16 +49,16 @@
   {
    "segmento": "h-vocesabia",
    "quadro_ini": 3332,
-   "quadros": 989
+   "quadros": 986
   },
   {
    "segmento": "h-musica",
-   "quadro_ini": 4321,
+   "quadro_ini": 4318,
    "quadros": 2536
   },
   {
    "segmento": "h-final",
-   "quadro_ini": 6857,
+   "quadro_ini": 6854,
    "quadros": 392
   }
  ]
