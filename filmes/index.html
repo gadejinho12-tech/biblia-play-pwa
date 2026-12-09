@@ -365,6 +365,7 @@ jonas:{ robe:['#e3b27a','#a8703f'], sash:'#5f9a4c', skin:['#e8b48a','#c98f62'], 
 jesus:{ robe:['#f6f0e0','#d2c6a6'], sash:'#c0483a', skin:['#e3ad79','#c48a5a'], hair:'#6b4423', beard:true, beardC:'#6b4423', longhair:true, s:1 },
 zaqueu:{ robe:['#a86ac8','#6a3a8a'], sash:'#f2c24a', skin:['#e2ab7c','#c48a5a'], hair:'#3a2a1a', beard:true, beardC:'#3a2a1a', cap:'#f2c24a', s:.72 },
 rute:{ robe:['#e8896a','#b8573e'], sash:'#f2c24a', skin:['#e8b48a','#c98f62'], hair:'#3a2a1a', scarf:'#8fcfc9', s:.9 },
+  moises:{ robe:['#b8574a','#7e3328'], sash:'#e8c46a', skin:['#e2ab7c','#c48a5a'], hair:'#d8d4cc', beard:true, beardC:'#eeeae2', s:1.04 },
   noemi:{ robe:['#8f7cb4','#5c4a84'], sash:'#e8d8b0', skin:['#e2b08a','#c08c66'], hair:'#cfcac2', scarf:'#e4dcec', s:.88 },
   boaz:{ robe:['#5486c6','#2c548e'], sash:'#e8b860', skin:['#d8a07a','#b07850'], hair:'#8a6440', beard:true, beardC:'#9a7450', cap:'#f0e2bf', s:1.04 },
   trab1:{ robe:['#c9a46a','#8a6a3a'], sash:'#6b4423', skin:['#c98f62','#a8714a'], hair:'#241b14', cap:'#a87848', beard:true, beardC:'#2a1e14', s:.98 },
@@ -661,6 +662,16 @@ const SCENES={
     person('rute',110,182,{pose:'kneel',s:.34,dir:1}); ctx.save(); ctx.translate(70,184); ctx.fillStyle='#a8703a'; ctx.beginPath(); ctx.moveTo(-14,-14); ctx.lineTo(14,-14); ctx.lineTo(10,0); ctx.lineTo(-10,0); ctx.closePath(); ctx.fill(); for(let i=0;i<5;i++) ell(-9+i*4.5,-16,3,2.2,'#f2c94c'); ctx.restore();
     vChip('🌾 O Campo de Boaz',8,8); },
 
+  // Moisés — o mar se abre em duas paredes de água e o povo atravessa no chão seco
+  moises(t){ const L=7, u=t%L, k=u<1? 0 : (u<3? (u-1)/2 : (u<6.3? 1 : 1-(u-6.3)/.7)), e=k*k*(3-2*k);
+    vSky('#8fd0f0','#fbeccc'); vCloud(60,24,1.1,.85); vCloud(262,30,1.2,.8);
+    const yh=74, yb=150, cx=160, p0=4+60*e, p1=1+6*e, h0=70*e, h1=8*e; ctx.fillStyle=vgrad(yh,yb,[[0,'#5fb4dc'],[1,'#2f7ab8']]); ctx.fillRect(0,yh,VW,yb-yh);
+    ctx.fillStyle='#e8d4a0'; ctx.beginPath(); ctx.moveTo(cx-p0,yb); ctx.lineTo(cx-p1,yh); ctx.lineTo(cx+p1,yh); ctx.lineTo(cx+p0,yb); ctx.closePath(); ctx.fill();
+    for(const d of [-1,1]){ ctx.fillStyle=vgrad(yb-h0,yb,[[0,'#a6e4f6'],[1,'#3f90c8']]); ctx.beginPath(); ctx.moveTo(cx+d*p0,yb); ctx.lineTo(cx+d*p0,yb-h0); ctx.lineTo(cx+d*p1,yh-h1); ctx.lineTo(cx+d*p1,yh); ctx.closePath(); ctx.fill(); if(e>.2) for(let i=0;i<6;i++){ const q=i/6; ell(lerp(cx+d*p0,cx+d*p1,q),lerp(yb-h0,yh-h1,q),lerp(7,2,q),lerp(4,1.5,q),'#ffffff'); } }
+    vGround(150,'#ecd2a0','#c8a870'); person('moises',60,182,{pose: k>0? 'armsup' : 'stand',s:.36,dir:1});
+    if(e>.9){ const w=(u-3)/3.3; for(let i=0;i<3;i++){ const d2=Math.min(1,Math.max(0,w*1.4-i*.2)); if(d2<=0||d2>=1) continue; ell(cx+(i-1)*6*(1-d2),lerp(150,yh+2,d2)-6*(1-d2),5*(1-d2)+1.5,7*(1-d2)+2,['#b8574a','#7fb8a8','#f29ab0'][i]); } }
+    vStar4(cx+30,96,4,.5+.5*Math.sin(t*6)); vChip('🌊 O Caminho no Mar',8,8); },
+
   // Tempestade — deslize o dedo para acalmar o mar
   tempestade(t){ const L=7, u=t%L; const calm=u<3.2?0:Math.min(1,(u-3.2)/1.4)*(u<6.4?1:1-(u-6.4)/.6);
     vSky(mix('#3a4660','#8cc8ef',calm),mix('#6a7690','#e7f4f6',calm)); if(calm<.6){ ctx.save(); ctx.globalAlpha=(1-calm)*.9; vCloud(60,30,1.6,.7); vCloud(200,24,1.8,.65); vCloud(290,40,1.3,.7); ctx.restore(); }
@@ -733,6 +744,7 @@ const get=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
 const FILMS=[
   { id:'criacao', t:'AT', title:'A Criação', ref:'Gênesis 1–2', lesson:'Deus criou tudo com amor, e você é uma obra especial das mãos dele.', game:'Encha o Mundo de Vida' },
   { id:'noe', t:'AT', title:'Noé e a Arca', ref:'Gênesis 6–9', lesson:'Obedecer, não desistir e confiar nas promessas de Deus.', game:'Corrida para a Arca' },
+  { id:'moises', t:'AT', title:'Moisés e o Mar Aberto', ref:'Êxodo 14', lesson:'Quando parece que não tem saída, Deus abre um caminho. Ele vai na frente e cuida de nós.', game:'O Caminho no Mar' },
   { id:'davi', t:'AT', title:'Davi e Golias', ref:'1 Samuel 17', lesson:'Deus é maior que qualquer gigante: quem confia nele tem coragem.', game:'A Funda de Davi' },
   { id:'jonas', t:'AT', title:'Jonas e o Grande Peixe', ref:'Jonas 1–4', lesson:'Deus dá uma segunda chance e ama todas as pessoas.', game:'Nade, Jonas!' },
   { id:'rute', t:'AT', title:'Rute e Boaz', ref:'Rute 1–4', lesson:'Rute foi leal, Boaz foi bondoso, e Deus transformou a tristeza em alegria.', game:'O Campo de Boaz' },
@@ -748,7 +760,7 @@ const GAMES=[
   { id:'quiz', name:'Quiz bíblico', desc:'Perguntas sobre os filmes, com narração.' },
   { id:'arca', name:'Minha Arca', desc:'Troque moedinhas por animais e enfeites.', href:'arca.html', noStars:true },
 ];
-const SOON=[['Daniel na Cova dos Leões','Daniel 6','leao',1],['Moisés e o Mar Aberto','Êxodo 14','mar'],['Ester, a Rainha Corajosa','Ester 4–7','ester']];
+const SOON=[['Daniel na Cova dos Leões','Daniel 6','leao',1],['Ester, a Rainha Corajosa','Ester 4–7','ester']];
 const starTxt=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 const TRI='<svg aria-hidden="true"><use href="#tri"/></svg>';
 

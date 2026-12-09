@@ -22,7 +22,8 @@ for(const l of fs.readFileSync(path.join(AQUI, 'cenas.txt'), 'utf8').split('\n')
 function rng(seed){ let h = 1779033703 ^ seed.length; for(const ch of seed){ h = Math.imul(h ^ ch.charCodeAt(0), 3432918353); h = h << 13 | h >>> 19; }
   return () => { h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; }; }
 const shuffle = (a, r) => { a = a.slice(); for(let i = a.length-1; i > 0; i--){ const j = Math.floor(r()*(i+1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const ACENTO = Object.assign({ NOEMI:'NOEMI', BELEM:'BELÉM', FAMILIA:'FAMÍLIA' }, DADOS.ACENTO);
+const ACENTO = Object.assign({ NOEMI:'NOEMI', BELEM:'BELÉM', FAMILIA:'FAMÍLIA', LEAO:'LEÃO' }, DADOS.ACENTO);
+ACENTO.MOISES = 'MOISÉS';
 
 /* ---------- caça-palavras ---------- */
 function cacaPalavras(id, lista){
@@ -104,9 +105,9 @@ function topo(h, tipo){ return `<div class="topo"><span class="chip">${esc(h.tit
 function kitHTML(h){
   const lista = h.palavras || DADOS.WORDS[h.id];
   const cp = cacaPalavras(h.id, lista);
-  const qs = DADOS.QS.filter(q => q.s === h.id).slice(0, 5).map((q, i) => {
+  const qs = (h.perguntas ? h.perguntas.map(([q, ...a]) => ({ q, a })) : DADOS.QS.filter(q => q.s === h.id).slice(0, 5)).map((q, i) => {
     const r = rng('quiz:' + h.id + i); const op = shuffle(q.a.slice(0, 3), r); return { q:q.q, op, certa:op.indexOf(q.a[0]) }; });
-  if(qs.length < 5) throw new Error('faltam perguntas: ' + h.id);
+  if(qs.length < (h.perguntas ? 3 : 5)) throw new Error('faltam perguntas: ' + h.id);
   const lab = labirinto(h.id);
   const cenas = CENAS[h.id];
   const imgs = [...cenas.map(c => url(path.join(AQUI, 'gerado', 'colorir', `${h.id}-${c}.png`))), 'svg:' + h.id];
@@ -151,8 +152,8 @@ function kitHTML(h){
 
   // 7. labirinto
   pg.push(`<section class="pag">${topo(h, 'Labirinto')}
-    <h2>Ajude a Lili a chegar até ${esc(h.labirinto[1])}</h2><p class="inst">Comece na Lili e passe o lápis pelo caminho, sem atravessar as paredes.</p>
-    <div class="labw"><div class="ini">${LILI}</div>${labSVG(lab, 100, 14, false)}<div class="fim">${DES.icone(h.labirinto[0])}</div></div>
+    <h2>${esc(h.labirinto[2] || 'Ajude a Lili a chegar até ' + h.labirinto[1])}</h2><p class="inst">Comece ${h.labirinto[4] || 'na Lili'} e passe o lápis pelo caminho, sem atravessar as paredes.</p>
+    <div class="labw"><div class="ini">${h.labirinto[3] ? DES.icone(h.labirinto[3]) : LILI}</div>${labSVG(lab, 100, 14, false)}<div class="fim">${DES.icone(h.labirinto[0])}</div></div>
     ${rodape(++n, total)}</section>`);
 
   // 8. respostas

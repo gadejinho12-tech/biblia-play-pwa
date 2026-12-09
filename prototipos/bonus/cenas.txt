@@ -7,6 +7,8 @@ noe arcoiris:4:.5:.5:720 pomba:5:.5:.55:600
 davi golias:5:.58:.55:620 pasto:5:auto:0:720
 jonas porto:5:auto:0:720 tempestade_j:5:auto:0:720
 rute conversa:5:auto:0:720 casa:5:auto:0:720
+# moises: capturado com a tela do filme em pé (VW=900 VH=1000)
+moises coluna:1.5:.5:.46:560 chao_seco:5:.5:.44:560
 natal estabulo:5:.5:.45:700 anjos_ceu:5:auto:0:720
 tempestade acorda:5:auto:0:720 tempestade_dorme:5:.45:.62:500
 ovelha ombros:5:auto:0:720 falta:5:auto:0:720
