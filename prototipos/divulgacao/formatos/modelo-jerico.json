@@ -1,0 +1,74 @@
+{
+ "nome": "modelo-jerico",
+ "filme": "jerico",
+ "selo": "💡 Você sabia?",
+ "musica": "caixinha",
+ "fimCartao": "<b>Pais:</b> o filme completo e o jogo estão no Clubinho do Reino 👉 link na bio",
+ "falas": [
+  {
+   "t": "Você sabia que uma muralha enorme caiu… com um grito?",
+   "topo": "Você sabia que uma <em>muralha enorme</em> caiu… com um grito? 🎺",
+   "semLegenda": true,
+   "cena": [
+    2,
+    3.0
+   ],
+   "humor": "susto",
+   "pausa": 0.35,
+   "zoom": 1.25,
+   "foco": "55% 55%"
+  },
+  {
+   "t": "Deus mandou o povo marchar em volta da cidade de Jericó durante sete dias.",
+   "leg": [
+    "Deus mandou o povo marchar em volta",
+    "da cidade de Jericó durante <em>sete dias</em>."
+   ],
+   "cena": [
+    9,
+    3.5
+   ],
+   "ref": "Josué 6:3-4",
+   "pausa": 0.3,
+   "zoom": 1.3,
+   "foco": "50% 58%"
+  },
+  {
+   "t": "No sétimo dia, os sacerdotes tocaram as trombetas e o povo gritou bem forte…",
+   "leg": [
+    "No sétimo dia, os sacerdotes tocaram as trombetas",
+    "e o povo <em>gritou bem forte</em>…"
+   ],
+   "cena": [
+    13,
+    1.0
+   ],
+   "ref": "Josué 6:20",
+   "pausa": 0.2,
+   "zoom": 1.3,
+   "foco": "45% 60%"
+  },
+  {
+   "t": "e as muralhas caíram! Deus cumpriu a promessa!",
+   "leg": [
+    "e as <em>muralhas caíram!</em>",
+    "Deus cumpriu a promessa!"
+   ],
+   "cena": [
+    14,
+    2.0
+   ],
+   "ref": "Josué 6:20",
+   "humor": "feliz",
+   "pausa": 0.45,
+   "zoom": 1.25,
+   "foco": "55% 60%"
+  },
+  {
+   "t": "Papai e mamãe: o filme completo e o jogo estão no Clubinho do Reino!",
+   "fim": true,
+   "pais": true
+  }
+ ],
+ "fim_min": 3.0
+}

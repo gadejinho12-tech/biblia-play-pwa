@@ -20,6 +20,8 @@ ELENCO = {
     'Vizinho':      ('pt-BR-AntonioNeural', '+6%', '+0Hz', None),
     'Davi':         ('pt-BR-AntonioNeural', '+2%', '+0Hz', {'fator': 1.15}),
     'Saul':         ('pt-BR-AntonioNeural', '-4%', '+0Hz', {'fator': .95}),
+    'Josué':        ('pt-BR-AntonioNeural', '-6%', '+0Hz', {'fator': .93}),
+    'Menino do povo': ('pt-BR-AntonioNeural', '+6%', '+0Hz', {'fator': 1.3}),
     'Golias':       ('pt-BR-AntonioNeural', '-8%', '+0Hz', {'fator': .76, 'eco': True, 'volume': -15.5}),
     'Jesus':        ('pt-BR-AntonioNeural', '-8%', '+0Hz', {'fator': .97}),
     'Pedro':        ('pt-BR-AntonioNeural', '+2%', '+0Hz', {'fator': 1.04}),

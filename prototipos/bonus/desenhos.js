@@ -153,6 +153,25 @@ D.zaqueu = () => coracao(400, 420, 1.4) + carinha(400, 400, 150) +
   moeda(200, 870, 46) + moeda(330, 880, 50) + moeda(470, 875, 46) + moeda(600, 880, 50) +
   estrela(120, 160, 34, 15) + estrela(680, 170, 34, 15) + estrela(700, 560, 24, 10) + estrela(100, 560, 24, 10);
 
+// as muralhas de Jericó (Josué 6:1): muro com ameias, torres, portão fechado, casas e palmeiras atrás
+function muralha(x0, y0, w, h, k = 1){ let s = `<path ${S} d="M${x0} ${y0} L${x0} ${y0-h} ` ;
+  for(let x = x0; x < x0+w-1; x += 40*k) s += `L${x} ${y0-h-22*k} L${x+20*k} ${y0-h-22*k} L${x+20*k} ${y0-h} L${Math.min(x+40*k, x0+w)} ${y0-h} `;
+  s += `L${x0+w} ${y0} Z"/>`;
+  for(let y = y0-h+38*k, r = 0; y < y0-6; y += 38*k, r++){ s += `<path ${l5} d="M${x0} ${y} L${x0+w} ${y}"/>`; for(let x = x0+(r%2 ? 30 : 60)*k; x < x0+w-10; x += 60*k) s += `<path ${l5} d="M${x} ${y} L${x} ${Math.min(y+38*k, y0)}"/>`; }
+  return s; }
+function torreJ(cx, y0, w, h){ let s = `<path ${S} d="M${cx-w/2} ${y0} L${cx-w/2} ${y0-h} L${cx-w/2} ${y0-h-26} L${cx-w/2+22} ${y0-h-26} L${cx-w/2+22} ${y0-h} L${cx-11} ${y0-h} L${cx-11} ${y0-h-26} L${cx+11} ${y0-h-26} L${cx+11} ${y0-h} L${cx+w/2-22} ${y0-h} L${cx+w/2-22} ${y0-h-26} L${cx+w/2} ${y0-h-26} L${cx+w/2} ${y0} Z"/>`;
+  return s + `<path ${S} d="M${cx-9} ${y0-h+90} L${cx-9} ${y0-h+50} Q${cx} ${y0-h+38} ${cx+9} ${y0-h+50} L${cx+9} ${y0-h+90} Z"/>`; }
+function palmeiraJ(x, y, k = 1){ let s = `<path ${S} d="M${x-9*k} ${y} Q${x-14*k} ${y-110*k} ${x+6*k} ${y-200*k} L${x+20*k} ${y-198*k} Q${x+4*k} ${y-110*k} ${x+9*k} ${y} Z"/>`;
+  const tx = x+13*k, ty = y-200*k; for(const [dx, dy] of [[-95,-10],[-70,-60],[0,-85],[70,-60],[95,-10]]) s += `<path ${S} d="M${tx} ${ty} Q${tx+dx*.5} ${ty+dy-30*k} ${tx+dx*k} ${ty+dy*k+30*k} Q${tx+dx*.45} ${ty+dy*.4} ${tx} ${ty} Z"/>`;
+  return s; }
+D.jerico = () => sol(650, 140, 54) + nuvem(190, 150, .8) +
+  palmeiraJ(160, 520, 1.15) + palmeiraJ(640, 520, 1.05) +
+  `<path ${S} d="M190 520 L190 330 L330 330 L330 520 Z"/><path ${S} d="M330 520 L330 300 L480 300 L480 520 Z"/><path ${S} d="M480 520 L480 350 L610 350 L610 520 Z"/>` +
+  `<path ${S} d="M240 380 L240 360 Q255 345 270 360 L270 380 Z"/><path ${S} d="M385 350 L385 330 Q400 315 415 330 L415 350 Z"/><path ${S} d="M525 400 L525 380 Q540 365 555 380 L555 400 Z"/>` +
+  muralha(70, 880, 660, 330) + torreJ(95, 880, 110, 400) + torreJ(705, 880, 110, 400) + torreJ(310, 880, 86, 380) + torreJ(490, 880, 86, 380) +
+  `<path ${S} d="M340 880 L340 760 Q400 690 460 760 L460 880 Z"/><path ${l5} d="M400 715 L400 880 M370 740 L370 880 M430 740 L430 880"/><path ${S} d="M325 800 L475 800 L475 822 L325 822 Z"/>` +
+  grama(962) + `<path ${L} d="M10 900 Q200 885 400 905 Q600 925 790 900"/>`;
+
 function svg(id){ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>${D[id]()}</svg>`; }
 module.exports = { svg, ids: Object.keys(D) };
 if(require.main === module){ // node desenhos.js -> grava gerado/desenhos/<id>.svg
@@ -170,6 +189,7 @@ const ICONES = {
   estrela: () => [estrela(100, 100, 85, 36), '10 10 180 180'],
   barco: () => [barco(100, 120, .32), '10 0 180 170'],
   cesto: () => [cesto(100, 110, 150, 80) + pao(70, 100, .5) + pao(130, 100, .5) + pao(100, 82, .5), '10 50 180 150'],
+  muralha: () => [`<path ${S} d="M20 180 L20 70 L45 70 L45 52 L65 52 L65 70 L90 70 L90 52 L110 52 L110 70 L135 70 L135 52 L155 52 L155 70 L180 70 L180 180 Z"/><path ${S} d="M75 180 L75 130 Q100 100 125 130 L125 180 Z"/><path ${l5} d="M20 100 L75 100 M125 100 L180 100 M20 140 L75 140 M125 140 L180 140"/>`, '5 30 190 160'],
   arvore: () => [`<path ${S} d="M85 190 L90 110 L110 110 L115 190 Z"/><circle ${S} cx="65" cy="85" r="38"/><circle ${S} cx="135" cy="85" r="38"/><circle ${S} cx="100" cy="55" r="45"/>`, '15 5 170 190'],
   lili: () => [`<g transform="translate(-10 -30) scale(1.25)"><g stroke="#000" stroke-width="12" fill="#000"><circle cx="78" cy="112" r="34"/><circle cx="112" cy="96" r="36"/><circle cx="142" cy="116" r="30"/><circle cx="96" cy="138" r="30"/><circle cx="130" cy="140" r="28"/><circle cx="60" cy="132" r="22"/></g><g fill="#fff"><circle cx="78" cy="112" r="34"/><circle cx="112" cy="96" r="36"/><circle cx="142" cy="116" r="30"/><circle cx="96" cy="138" r="30"/><circle cx="130" cy="140" r="28"/><circle cx="60" cy="132" r="22"/></g></g>`, '0 0 200 200'],
 };
