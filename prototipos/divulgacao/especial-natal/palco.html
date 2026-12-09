@@ -146,7 +146,7 @@ let D=null, SH=[], O='h', FIM=null, ESTR=[];
 // posições da Lili: narradora (canto), sozinha (grande no meio), dançando (música)
 const POS={h:{narr:[985,398,272], meio:[455,262,370], danca:[990,372,270]}, v:{narr:[0,900,272], meio:[140,640,440], danca:[480,1046,220]}};
 window.iniciar=(d,cenas,o)=>{ D=d; SH=cenas; O=o; document.body.className=o; FIM=(d.falas||[]).find(f=>f.fim);
-  const gorro=true; $('lili').innerHTML=liliSVG(gorro); $('liliFim').innerHTML=liliSVG(gorro); $('liliTit').innerHTML=liliSVG(gorro);
+  const gorro=false; /* dono decidiu: Lili sem gorro de Natal (09/12) */ $('lili').innerHTML=liliSVG(gorro); $('liliFim').innerHTML=liliSVG(gorro); $('liliTit').innerHTML=liliSVG(gorro);
   $('selo').textContent=d.selo||''; $('selo').style.display=d.selo?'':'none';
   // estrelinhas (sempre as mesmas: semente fixa)
   let s=7; const rnd=()=>{ s=(s*16807)%2147483647; return s/2147483647; }; const W=o==='h'?1280:720, H=o==='h'?720:1280;
