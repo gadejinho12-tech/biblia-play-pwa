@@ -153,6 +153,24 @@ D.zaqueu = () => coracao(400, 420, 1.4) + carinha(400, 400, 150) +
   moeda(200, 870, 46) + moeda(330, 880, 50) + moeda(470, 875, 46) + moeda(600, 880, 50) +
   estrela(120, 160, 34, 15) + estrela(680, 170, 34, 15) + estrela(700, 560, 24, 10) + estrela(100, 560, 24, 10);
 
+// Eu e Jesus: Jesus abraça uma criança de rosto em branco (a criança desenha o próprio rosto e o cabelo)
+D.criancas = () => sol(680, 130, 52) + coracao(110, 170, .38) + coracao(420, 140, .3) + estrela(120, 420, 26, 11) + estrela(720, 400, 22, 9) +
+  // Jesus: cabelo, túnica, faixa, rosto com barba
+  `<path ${S} d="M180 360 Q175 230 290 225 Q405 230 400 360 Q405 470 370 500 L210 500 Q175 470 180 360 Z"/>` +
+  `<path ${S} d="M120 975 Q110 640 210 560 L370 560 Q470 640 470 975 Z"/>` +
+  `<path ${L} d="M300 560 L240 975"/>` +
+  `<rect ${S} x="268" y="480" width="44" height="90"/>` +
+  `<circle ${S} cx="290" cy="360" r="92"/>` +
+  `<path ${S} d="M205 395 Q215 500 290 512 Q365 500 375 395 Q335 430 290 430 Q245 430 205 395 Z"/>` +
+  `<circle cx="258" cy="350" r="9"/><circle cx="322" cy="350" r="9"/><path ${L} d="M262 402 Q290 424 318 402"/>` +
+  `<path ${l5} d="M240 318 q18 -12 36 0 M304 318 q18 -12 36 0"/>` +
+  // criança: túnica, braço de Jesus no ombro dela e o rosto em branco
+  `<path ${S} d="M430 975 Q425 760 480 715 L600 715 Q655 760 650 975 Z"/>` +
+  `<path ${S} d="M440 640 Q520 690 605 718 Q635 730 630 755 Q622 778 595 770 Q510 745 432 712 Z"/>` +
+  `<circle ${S} cx="612" cy="752" r="24"/>` +
+  `<circle ${S} cx="540" cy="610" r="92"/>` +
+  flor(80, 820, 30) + flor(730, 800, 30) + flor(720, 600, 24) + grama(965);
+
 function svg(id){ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>${D[id]()}</svg>`; }
 module.exports = { svg, ids: Object.keys(D) };
 if(require.main === module){ // node desenhos.js -> grava gerado/desenhos/<id>.svg
@@ -171,6 +189,7 @@ const ICONES = {
   barco: () => [barco(100, 120, .32), '10 0 180 170'],
   cesto: () => [cesto(100, 110, 150, 80) + pao(70, 100, .5) + pao(130, 100, .5) + pao(100, 82, .5), '10 50 180 150'],
   arvore: () => [`<path ${S} d="M85 190 L90 110 L110 110 L115 190 Z"/><circle ${S} cx="65" cy="85" r="38"/><circle ${S} cx="135" cy="85" r="38"/><circle ${S} cx="100" cy="55" r="45"/>`, '15 5 170 190'],
+  coracao: () => [coracao(100, 100, .7), '10 5 180 205'],
   lili: () => [`<g transform="translate(-10 -30) scale(1.25)"><g stroke="#000" stroke-width="12" fill="#000"><circle cx="78" cy="112" r="34"/><circle cx="112" cy="96" r="36"/><circle cx="142" cy="116" r="30"/><circle cx="96" cy="138" r="30"/><circle cx="130" cy="140" r="28"/><circle cx="60" cy="132" r="22"/></g><g fill="#fff"><circle cx="78" cy="112" r="34"/><circle cx="112" cy="96" r="36"/><circle cx="142" cy="116" r="30"/><circle cx="96" cy="138" r="30"/><circle cx="130" cy="140" r="28"/><circle cx="60" cy="132" r="22"/></g></g>`, '0 0 200 200'],
 };
 module.exports.icone = (nome) => { const [c, vb] = ICONES[nome](); return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${c}</svg>`; };

@@ -364,6 +364,9 @@ jonas:{ robe:['#e3b27a','#a8703f'], sash:'#5f9a4c', skin:['#e8b48a','#c98f62'], 
   crianca:{ robe:['#ffd27a','#d9a441'], sash:'#c0503a', skin:['#f6cfa6','#e2ab7c'], hair:'#6b4423', s:.62 },
 jesus:{ robe:['#f6f0e0','#d2c6a6'], sash:'#c0483a', skin:['#e3ad79','#c48a5a'], hair:'#6b4423', beard:true, beardC:'#6b4423', longhair:true, s:1 },
 zaqueu:{ robe:['#a86ac8','#6a3a8a'], sash:'#f2c24a', skin:['#e2ab7c','#c48a5a'], hair:'#3a2a1a', beard:true, beardC:'#3a2a1a', cap:'#f2c24a', s:.72 },
+  crianca2:{ robe:['#ffb0c0','#e07890'], sash:'#f2c24a', skin:['#f0c39a','#d69b6c'], hair:'#4a3320', s:.6 },
+  crianca3:{ robe:['#9ccf7a','#5f9a4c'], sash:'#c0503a', skin:['#a8704a','#7a4a2e'], hair:'#1a120c', curly:true, s:.56 },
+  crianca4:{ robe:['#7fb4e0','#4a80b0'], sash:'#f2c24a', skin:['#e8b48a','#c98f62'], hair:'#3a2a1a', s:.58 },
 rute:{ robe:['#e8896a','#b8573e'], sash:'#f2c24a', skin:['#e8b48a','#c98f62'], hair:'#3a2a1a', scarf:'#8fcfc9', s:.9 },
   noemi:{ robe:['#8f7cb4','#5c4a84'], sash:'#e8d8b0', skin:['#e2b08a','#c08c66'], hair:'#cfcac2', scarf:'#e4dcec', s:.88 },
   boaz:{ robe:['#5486c6','#2c548e'], sash:'#e8b860', skin:['#d8a07a','#b07850'], hair:'#8a6440', beard:true, beardC:'#9a7450', cap:'#f0e2bf', s:1.04 },
@@ -652,6 +655,15 @@ const SCENES={
     for(const [cx,cy,r] of [[130,60,30],[160,46,36],[192,60,30]]) ell(cx,cy,r,r*.8,'#6aa84a');
     person('jesus',250,182,{pose:'lookup',s:.32,dir:-1,up:true}); vChip('🌳 Suba, Zaqueu!',8,8); },
 
+  // Jesus e as Crianças — toque nas crianças escondidas e elas correm até Jesus
+  criancas(t){ vSky('#9fd6f4','#f4ecd8'); vCloud(70,26,1.2,.9); vCloud(250,22,1.3,.85); vHills(112,'#b8c890'); ctx.fillStyle='#e8d4ac'; ctx.fillRect(14,92,62,64); ctx.fillStyle='#c8b080'; ctx.fillRect(10,88,70,7); ctx.fillStyle='#4a3424'; ctx.fillRect(48,108,14,13);
+    vGround(150,'#d0c88a','#a8a060'); ctx.fillStyle='#7a5236'; ctx.fillRect(232,74,14,86); for(const [cx,cy,r] of [[212,70,30],[262,66,32],[238,48,34]]) ell(cx,cy,r,r*.8,'#6aa84a');
+    person('jesus',230,178,{pose:'open',s:.36,dir:-1}); const L=6, u=t%L, n=Math.min(3,Math.floor(u/1.4));
+    [['crianca2',56,118],['crianca3',300,150],['crianca4',120,172]].forEach(([id,x0,y0],i)=>{ const k=i<n? Math.min(1,(u-i*1.4)/1)*1 : 0, x=lerp(x0,196-i*22,ease2(k)), y=lerp(y0,184,ease2(k))-Math.sin(Math.min(1,k)*Math.PI)*12;
+      person(id,x,y,{pose: k>0&&k<1? 'walk' : (k>=1? 'armsup' : 'stand'),s:.36,dir: x0>200? -1 : 1}); if(!k) vStar4(x+6,y-30,4,.5+.5*Math.sin(G*6)); });
+    if(n>0) { ctx.save(); ctx.globalAlpha=.8; ctx.fillStyle='#f07a8a'; ctx.font='14px sans-serif'; ctx.fillText('💛',222,112-((G*20)%20)); ctx.restore(); }
+    vChip('🤗 Venham até Jesus · '+n+'/3',8,8); },
+
   // Rute e Boaz — Rute recolhe as espigas no campo dourado; uma cai "de propósito", com brilho
   rute(t){ vSky('#9fd6f4','#fbeccc'); vCloud(70,26,1.2,.9); vCloud(250,22,1.3,.85); vHills(112,'#d8c878'); vGround(140,'#ecc862','#c89a3a');
     const espiga=(x,y,s,a)=>{ ctx.save(); ctx.translate(x,y); ctx.scale(s,s); ctx.rotate(a||0); ctx.strokeStyle='#b8922e'; ctx.lineWidth=1.6; ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(0,-16); ctx.stroke(); for(let i=0;i<4;i++){ ell(-2,-17-i*3.4,2.2,3,'#f6cf4e',-.4); ell(2,-18-i*3.4,2.2,3,'#e0aa30',.4); } ctx.restore(); };
@@ -741,6 +753,7 @@ const FILMS=[
   { id:'ovelha', t:'NT', title:'A Ovelha Perdida', ref:'Lucas 15', lesson:'Para Deus, você é muito importante. Ele nunca desiste de você.', game:'Ache a Ovelhinha!' },
   { id:'paes', t:'NT', title:'Pães e Peixes', ref:'João 6', lesson:'O pouquinho que damos a Jesus vira muito nas mãos dele. Deus cuida de nós.', game:'O Lanche que Não Acaba' },
   { id:'zaqueu', t:'NT', title:'Zaqueu', ref:'Lucas 19', lesson:'Jesus conhece você pelo nome, e o amor dele muda o nosso coração.', game:'Suba, Zaqueu!' },
+  { id:'criancas', t:'NT', title:'Jesus e as Crianças', ref:'Marcos 10', lesson:'Jesus ama as crianças e sempre tem tempo para você.', game:'Venham até Jesus' },
 ];
 const GAMES=[
   { id:'memoria', name:'Jogo da memória', desc:'Ache os pares de personagens e animais.' },

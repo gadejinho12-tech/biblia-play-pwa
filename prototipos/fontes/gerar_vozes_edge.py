@@ -38,6 +38,9 @@ ELENCO = {
     'Noemi':        ('pt-BR-ThalitaMultilingualNeural', '-10%', '+0Hz', {'fator': .9}),
     'Boaz':         ('pt-BR-AntonioNeural', '-8%', '+0Hz', {'fator': .95}),
     'Trabalhador':  ('pt-BR-AntonioNeural', '+4%', '+0Hz', {'fator': 1.06}),
+    'Mamãe':        ('pt-BR-ThalitaMultilingualNeural', '-8%', '+0Hz', None),
+    'Menina':       ('pt-BR-ThalitaMultilingualNeural', '-2%', '+0Hz', {'fator': 1.16}),
+    'Discípulos':   ('pt-BR-AntonioNeural', '+2%', '+0Hz', {'fator': 1.0}),
 }
 HOMENS = ('pt-BR-AntonioNeural', '-2%', '+0Hz', {'fator': 1.03})
 

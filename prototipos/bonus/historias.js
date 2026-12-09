@@ -33,4 +33,11 @@ module.exports = [
   { id:'zaqueu', titulo:'Zaqueu', ref:'Lucas 19',
     legendas:['Zaqueu subiu na árvore para ver Jesus. (Lucas 19:4)', 'Zaqueu, desça! Hoje vou ficar na sua casa. (Lucas 19:5)', 'Zaqueu ficou feliz e devolveu o que tinha tirado. (Lucas 19:8)'],
     labirinto:['arvore', 'a árvore de Zaqueu'] },
+  { id:'criancas', titulo:'Jesus e as Crianças', ref:'Marcos 10',
+    legendas:['Jesus pegou as crianças no colo e as abençoou. (Marcos 10:16)', 'Jesus disse: deixem as crianças virem até mim! (Marcos 10:14)', 'Desenhe o seu rostinho: Jesus ama você e sempre tem tempo para você! (Marcos 10:16)'],
+    labirinto:['coracao', 'Jesus'],
+    palavras:['JESUS','AMOR','COLO','FLOR','CRIANCA','BENCAO'],
+    perguntas:[['O que os discípulos disseram para as crianças?', 'Agora não, Jesus está ocupado', 'Venham correndo', 'Vão dormir'],
+      ['O que Jesus disse?', 'Deixem as crianças virem até mim', 'Voltem amanhã', 'Fiquem quietas'],
+      ['O que Jesus fez com as crianças?', 'Pegou no colo e abençoou', 'Mandou embora', 'Deu uma bronca']] },
 ];

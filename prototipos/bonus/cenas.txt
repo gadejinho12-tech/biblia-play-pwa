@@ -12,3 +12,4 @@ tempestade acorda:5:auto:0:720 tempestade_dorme:5:.45:.62:500
 ovelha ombros:5:auto:0:720 falta:5:auto:0:720
 paes agradece:5:auto:0:720 sobras:5:auto:0:720
 zaqueu sobe:5:.5:.5:720 chama:5:auto:0:720
+criancas colo:5:auto:0:720 festa:5:auto:0:720
