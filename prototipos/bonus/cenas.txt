@@ -20,3 +20,4 @@ paes agradece:5:auto:0:720 sobras:5:auto:0:720
 zaqueu sobe:5:.5:.5:720 chama:5:auto:0:720
 # samaritano: recorte à mão (a câmera do filme anda nessas cenas)
 samaritano cuida:5:.4:.62:520 curativo:8.2:.33:.62:480
+criancas colo:5:auto:0:720 festa:5:auto:0:720

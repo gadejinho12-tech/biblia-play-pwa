@@ -69,4 +69,11 @@ module.exports = [
     perguntas:[['Quem parou para ajudar o homem machucado?', 'O samaritano', 'O sacerdote', 'Ninguém'],
       ['Onde o samaritano levou o homem?', 'Para uma hospedaria', 'Para o mar', 'Para uma árvore'],
       ['O que Jesus disse no final da história?', 'Vá e faça o mesmo', 'Fique em casa', 'Corra bem rápido']] },
+  { id:'criancas', titulo:'Jesus e as Crianças', ref:'Marcos 10',
+    legendas:['Jesus pegou as crianças no colo e as abençoou. (Marcos 10:16)', 'Jesus disse: deixem as crianças virem até mim! (Marcos 10:14)', 'Desenhe o seu rostinho: Jesus ama você e sempre tem tempo para você! (Marcos 10:16)'],
+    labirinto:['coracao', 'Jesus'],
+    palavras:['JESUS','AMOR','COLO','FLOR','CRIANCA','BENCAO'],
+    perguntas:[['O que os discípulos disseram para as crianças?', 'Agora não, Jesus está ocupado', 'Venham correndo', 'Vão dormir'],
+      ['O que Jesus disse?', 'Deixem as crianças virem até mim', 'Voltem amanhã', 'Fiquem quietas'],
+      ['O que Jesus fez com as crianças?', 'Pegou no colo e abençoou', 'Mandou embora', 'Deu uma bronca']] },
 ];

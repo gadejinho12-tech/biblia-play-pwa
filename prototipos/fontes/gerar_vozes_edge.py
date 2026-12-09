@@ -51,6 +51,9 @@ ELENCO = {
     'Viajante':           ('pt-BR-AntonioNeural', '-6%', '+0Hz', {'fator': 1.0}),
     'Samaritano':         ('pt-BR-AntonioNeural', '-6%', '+0Hz', {'fator': .88}),
     'Dono da hospedaria': ('pt-BR-AntonioNeural', '+4%', '+0Hz', {'fator': 1.16}),
+    'Mamãe':        ('pt-BR-ThalitaMultilingualNeural', '-8%', '+0Hz', None),
+    'Menina':       ('pt-BR-ThalitaMultilingualNeural', '-2%', '+0Hz', {'fator': 1.16}),
+    'Discípulos':   ('pt-BR-AntonioNeural', '+2%', '+0Hz', {'fator': 1.0}),
 }
 HOMENS = ('pt-BR-AntonioNeural', '-2%', '+0Hz', {'fator': 1.03})
 

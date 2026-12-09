@@ -22,7 +22,7 @@ for(const l of fs.readFileSync(path.join(AQUI, 'cenas.txt'), 'utf8').split('\n')
 function rng(seed){ let h = 1779033703 ^ seed.length; for(const ch of seed){ h = Math.imul(h ^ ch.charCodeAt(0), 3432918353); h = h << 13 | h >>> 19; }
   return () => { h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; }; }
 const shuffle = (a, r) => { a = a.slice(); for(let i = a.length-1; i > 0; i--){ const j = Math.floor(r()*(i+1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const ACENTO = Object.assign({ NOEMI:'NOEMI', BELEM:'BELÉM', FAMILIA:'FAMÍLIA', LEAO:'LEÃO' }, DADOS.ACENTO);
+const ACENTO = Object.assign({ NOEMI:'NOEMI', BELEM:'BELÉM', FAMILIA:'FAMÍLIA', LEAO:'LEÃO', CRIANCA:'CRIANÇA', BENCAO:'BÊNÇÃO' }, DADOS.ACENTO);
 Object.assign(ACENTO, { PERDAO:'PERDÃO', ABRACO:'ABRAÇO' });
 ACENTO.MOISES = 'MOISÉS';
 
