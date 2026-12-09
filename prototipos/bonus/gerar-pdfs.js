@@ -24,6 +24,7 @@ function rng(seed){ let h = 1779033703 ^ seed.length; for(const ch of seed){ h =
 const shuffle = (a, r) => { a = a.slice(); for(let i = a.length-1; i > 0; i--){ const j = Math.floor(r()*(i+1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const ACENTO = Object.assign({ NOEMI:'NOEMI', BELEM:'BELÉM', FAMILIA:'FAMÍLIA', LEAO:'LEÃO' }, DADOS.ACENTO);
 Object.assign(ACENTO, { PERDAO:'PERDÃO', ABRACO:'ABRAÇO' });
+ACENTO.MOISES = 'MOISÉS';
 
 /* ---------- caça-palavras ---------- */
 function cacaPalavras(id, lista){
@@ -159,6 +160,8 @@ function kitHTML(h){
   else pg.push(`<section class="pag">${topo(h, 'Labirinto')}
     <h2>${esc(h.labirinto[2] || 'Ajude a Lili a chegar até ' + h.labirinto[1])}</h2><p class="inst">Comece ${h.labirinto[4] || 'na Lili'} e passe o lápis pelo caminho, sem atravessar as paredes.</p>
     <div class="labw"><div class="ini">${h.labirinto[3] ? DES.icone(h.labirinto[3]) : LILI}</div>${labSVG(lab, 100, 14, false)}<div class="fim">${DES.icone(h.labirinto[0])}</div></div>
+  // 7. labirinto
+  pg.push(`<section class="pag">${topo(h, 'Labirinto')}
     ${rodape(++n, total)}</section>`);
 
   // 8. respostas

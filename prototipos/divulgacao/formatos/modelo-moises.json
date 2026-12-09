@@ -1,0 +1,76 @@
+{
+ "nome": "modelo-moises",
+ "filme": "moises",
+ "selo": "💡 Você sabia?",
+ "musica": "caixinha",
+ "fimCartao": "<b>Pais:</b> o filme completo e o jogo estão no Clubinho do Reino 👉 link na bio",
+ "falas": [
+  {
+   "t": "Você sabia que o mar se abriu e o chão ficou sequinho?",
+   "topo": "Você sabia que o <em>mar se abriu</em> e o chão ficou sequinho?! 🌊",
+   "semLegenda": true,
+   "cena": [
+    12,
+    1.0
+   ],
+   "humor": "susto",
+   "pausa": 0.35,
+   "zoom": 1.25,
+   "foco": "50% 55%"
+  },
+  {
+   "t": "O povo de Deus estava na beira do mar, e o faraó vinha atrás.",
+   "leg": [
+    "O povo de Deus estava na <em>beira do mar</em>,",
+    "e o faraó vinha atrás."
+   ],
+   "cena": [
+    6,
+    2.0
+   ],
+   "ref": "Êxodo 14:9-10",
+   "pausa": 0.3,
+   "zoom": 1.3,
+   "foco": "50% 62%"
+  },
+  {
+   "t": "Moisés estendeu a mão, e Deus mandou um vento forte. O mar se abriu!",
+   "leg": [
+    "Moisés estendeu a mão, e Deus",
+    "mandou um vento forte. <em>O mar se abriu!</em>"
+   ],
+   "cena": [
+    11,
+    2.0
+   ],
+   "ref": "Êxodo 14:21",
+   "pausa": 0.3,
+   "zoom": 1.2,
+   "foco": "48% 55%",
+   "js": "window.__ma=SC.mar_abre; SC.mar_abre=t=>{ const l=SCRIPT[P.idx], d=l.dur; l.dur=7.5; window.__ma(t); l.dur=d; };",
+   "jsFim": "SC.mar_abre=window.__ma;"
+  },
+  {
+   "t": "E todo mundo atravessou no chão sequinho, até os bichinhos!",
+   "leg": [
+    "E todo mundo atravessou no <em>chão sequinho</em>,",
+    "até os bichinhos!"
+   ],
+   "cena": [
+    14,
+    2.0
+   ],
+   "ref": "Êxodo 14:22",
+   "humor": "feliz",
+   "pausa": 0.45,
+   "zoom": 1.25,
+   "foco": "50% 55%"
+  },
+  {
+   "t": "Papai e mamãe: o filme completo e o jogo estão no Clubinho do Reino!",
+   "fim": true,
+   "pais": true
+  }
+ ],
+ "fim_min": 3.0
+}

@@ -44,6 +44,9 @@ ELENCO = {
     'Ester':        ('pt-BR-ThalitaMultilingualNeural', '-8%', '+0Hz', None),
     'Mardoqueu':    ('pt-BR-AntonioNeural', '-6%', '+0Hz', {'fator': .92}),
     'Rei Xerxes':   ('pt-BR-AntonioNeural', '-12%', '+0Hz', {'fator': .86}),
+    'Moisés':       ('pt-BR-AntonioNeural', '-10%', '+0Hz', {'fator': .93}),
+    'O povo':       ('pt-BR-AntonioNeural', '+6%', '+0Hz', {'fator': 1.12, 'coro': True}),
+    'Menina':       ('pt-BR-ThalitaMultilingualNeural', '-2%', '+0Hz', {'fator': 1.14}),
 }
 HOMENS = ('pt-BR-AntonioNeural', '-2%', '+0Hz', {'fator': 1.03})
 
@@ -69,6 +72,7 @@ def gera(texto, v, saida):
     f = (fx or {}).get('fator', 1); filtros = []
     if f != 1: filtros.append('asetrate=24000*%s,aresample=24000,atempo=%s' % (f, round(1 / f, 4)))
     if (fx or {}).get('eco'): filtros.append('aecho=0.85:0.6:55|110:0.2|0.12')
+    if (fx or {}).get('coro'): filtros.append('chorus=0.6:0.9:45|60|75:0.45|0.4|0.35:0.3|0.4|0.35:1.8|2.4|1.3')  # várias vozes juntas (o povo)
     filtros.append('loudnorm=I=%s:TP=-1.5:LRA=11' % (fx or {}).get('volume', -18))
     filtros.append('aresample=24000')
     final = saida if fx else saida + '.norm.mp3'

@@ -205,6 +205,18 @@ D.ester = () => estrela(120, 170, 34, 15) + estrela(690, 190, 30, 13) + coracao(
   [0,1,2,3,4,5,6].map(i => { const a = (.2 + .6*i/6)*Math.PI; return `<circle ${S} cx="${(400+Math.cos(a)*90).toFixed(1)}" cy="${(600+Math.sin(a)*40).toFixed(1)}" r="12"/>`; }).join('') +
   coroaE(400, 330, 200);
 
+// o povo cantando: rosto grande cantando, pandeiro, notas musicais e o mar calminho
+function nota(x, y, k = 1){ return `<ellipse ${S} cx="${x}" cy="${y}" rx="${22*k}" ry="${16*k}" transform="rotate(-20 ${x} ${y})"/><path ${L} d="M${x+19*k} ${y-6*k} L${x+19*k} ${y-80*k} Q${x+40*k} ${y-60*k} ${x+50*k} ${y-40*k}"/>`; }
+function pandeiro(cx, cy, r){ let s = `<circle ${S} cx="${cx}" cy="${cy}" r="${r}"/><circle ${l5} cx="${cx}" cy="${cy}" r="${r*.72}"/>`;
+  for(let i = 0; i < 8; i++){ const a = i*45*Math.PI/180; s += `<circle ${S} cx="${(cx+Math.cos(a)*r).toFixed(1)}" cy="${(cy+Math.sin(a)*r).toFixed(1)}" r="${r*.14}"/>`; } return s; }
+D.moises = () => sol(660, 150, 56) + nota(130, 260, 1.1) + nota(250, 170, .8) + nota(640, 420, .9) +
+  `<path ${S} d="M250 800 Q240 640 330 600 L470 600 Q560 640 550 800 Z"/>` +
+  `<path ${S} d="M465 640 Q560 590 610 500 Q620 470 600 462 Q578 456 566 484 Q530 560 440 590 Z"/>` + pandeiro(600, 450, 62) +
+  `<path ${S} d="M335 640 Q250 600 210 520 Q200 495 222 490 Q244 486 252 510 Q290 570 360 590 Z"/>` +
+  `<circle ${S} cx="400" cy="440" r="120"/><path ${S} d="M300 400 Q300 300 400 300 Q500 300 500 400 Q470 350 400 350 Q330 350 300 400 Z"/>` +
+  `<circle cx="358" cy="430" r="11"/><circle cx="442" cy="430" r="11"/><ellipse ${S} cx="400" cy="498" rx="30" ry="24"/>` +
+  ondas(860, 26, 120) + ondas(930, 26, 120, -100);
+
 function svg(id){ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>${D[id]()}</svg>`; }
 module.exports = { svg, ids: Object.keys(D), contar: contarSVG };
 if(require.main === module){ // node desenhos.js -> grava gerado/desenhos/<id>.svg
@@ -227,6 +239,8 @@ const ICONES = {
   menino: () => [`<circle ${S} cx="100" cy="110" r="62"/><path ${S} d="M42 96 Q60 40 100 44 Q140 40 158 96 Q130 74 100 76 Q70 74 42 96 Z"/><circle cx="80" cy="112" r="7"/><circle cx="120" cy="112" r="7"/><path ${l5} d="M84 138 Q100 150 116 138"/>`, '28 30 144 150'],
   rainha: () => [`<path ${S} d="M40 120 Q35 40 100 34 Q165 40 160 120 Q165 170 140 190 L60 190 Q35 170 40 120 Z"/><circle ${S} cx="100" cy="118" r="50"/><circle cx="83" cy="112" r="6"/><circle cx="117" cy="112" r="6"/><path ${l5} d="M84 138 Q100 150 116 138"/>` + coroaE(100, 66, 90), '20 0 160 200'],
   reiester: () => [`<circle ${S} cx="100" cy="120" r="60"/><path ${S} d="M52 140 Q60 200 100 205 Q140 200 148 140 Q125 160 100 160 Q75 160 52 140 Z"/><circle cx="80" cy="112" r="7"/><circle cx="120" cy="112" r="7"/><path ${l5} d="M84 138 Q100 150 116 138"/>` + coroaE(100, 68, 110), '20 0 160 215'],
+  moises: () => [`<circle ${S} cx="100" cy="110" r="60"/><path ${S} d="M48 125 Q55 205 100 210 Q145 205 152 125 Q128 150 100 150 Q72 150 48 125 Z"/><path ${S} d="M44 105 Q50 45 100 45 Q150 45 156 105 Q130 75 100 75 Q70 75 44 105 Z"/><circle cx="80" cy="105" r="7"/><circle cx="120" cy="105" r="7"/><path ${l5} d="M86 130 Q100 140 114 130"/>`, '30 30 140 190'],
+  nuvem: () => [nuvem(100, 110, .9), '0 30 200 140'],
   lili: () => [`<g transform="translate(-10 -30) scale(1.25)"><g stroke="#000" stroke-width="12" fill="#000"><circle cx="78" cy="112" r="34"/><circle cx="112" cy="96" r="36"/><circle cx="142" cy="116" r="30"/><circle cx="96" cy="138" r="30"/><circle cx="130" cy="140" r="28"/><circle cx="60" cy="132" r="22"/></g><g fill="#fff"><circle cx="78" cy="112" r="34"/><circle cx="112" cy="96" r="36"/><circle cx="142" cy="116" r="30"/><circle cx="96" cy="138" r="30"/><circle cx="130" cy="140" r="28"/><circle cx="60" cy="132" r="22"/></g></g>`, '0 0 200 200'],
 };
 module.exports.icone = (nome) => { const [c, vb] = ICONES[nome](); return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${c}</svg>`; };

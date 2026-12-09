@@ -63,7 +63,7 @@ tr:first-child td{border-top:0}
 </div>
 <script>
 %%COMMONLITE%%
-const FILMS=[['criacao','A Criação'],['noe','Noé e a Arca'],['davi','Davi e Golias'],['jonas','Jonas e o Grande Peixe'],['rute','Rute e Boaz'],['ester','Ester, a Rainha Corajosa'],['natal','O Nascimento de Jesus'],['pesca','A Pesca Maravilhosa'],['tempestade','Jesus Acalma a Tempestade'],['ovelha','A Ovelha Perdida'],['filho','O Filho que Voltou'],['paes','Pães e Peixes'],['zaqueu','Zaqueu']];
+const FILMS=[['criacao','A Criação'],['noe','Noé e a Arca'],['moises','Moisés e o Mar Aberto'],['davi','Davi e Golias'],['jonas','Jonas e o Grande Peixe'],['rute','Rute e Boaz'],['ester','Ester, a Rainha Corajosa'],['natal','O Nascimento de Jesus'],['pesca','A Pesca Maravilhosa'],['tempestade','Jesus Acalma a Tempestade'],['ovelha','A Ovelha Perdida'],['filho','O Filho que Voltou'],['paes','Pães e Peixes'],['zaqueu','Zaqueu']];
 const GAMES=[['cacapalavras','Caça-palavras'],['memoria','Jogo da memória'],['quiz','Quiz bíblico']];
 function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 function cfg(){ try{ return JSON.parse(get('bp_cfg')||'{}'); }catch(e){ return {}; } }
