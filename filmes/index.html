@@ -365,6 +365,8 @@ jonas:{ robe:['#e3b27a','#a8703f'], sash:'#5f9a4c', skin:['#e8b48a','#c98f62'], 
 jesus:{ robe:['#f6f0e0','#d2c6a6'], sash:'#c0483a', skin:['#e3ad79','#c48a5a'], hair:'#6b4423', beard:true, beardC:'#6b4423', longhair:true, s:1 },
 zaqueu:{ robe:['#a86ac8','#6a3a8a'], sash:'#f2c24a', skin:['#e2ab7c','#c48a5a'], hair:'#3a2a1a', beard:true, beardC:'#3a2a1a', cap:'#f2c24a', s:.72 },
 rute:{ robe:['#e8896a','#b8573e'], sash:'#f2c24a', skin:['#e8b48a','#c98f62'], hair:'#3a2a1a', scarf:'#8fcfc9', s:.9 },
+  viajante:{ robe:['#d8c4a0','#a8906a'], sash:'#8a5a34', skin:['#e8b48a','#c98f62'], hair:'#5a3a22', beard:true, beardC:'#5a3a22', s:.96 },
+  samaritano:{ robe:['#4aa89a','#2a7a6e'], sash:'#f2c24a', skin:['#c98f62','#a8714a'], hair:'#c86a52', scarf:'#e8846a', beard:true, beardC:'#2a1e14', s:1.02 },
   noemi:{ robe:['#8f7cb4','#5c4a84'], sash:'#e8d8b0', skin:['#e2b08a','#c08c66'], hair:'#cfcac2', scarf:'#e4dcec', s:.88 },
   boaz:{ robe:['#5486c6','#2c548e'], sash:'#e8b860', skin:['#d8a07a','#b07850'], hair:'#8a6440', beard:true, beardC:'#9a7450', cap:'#f0e2bf', s:1.04 },
   trab1:{ robe:['#c9a46a','#8a6a3a'], sash:'#6b4423', skin:['#c98f62','#a8714a'], hair:'#241b14', cap:'#a87848', beard:true, beardC:'#2a1e14', s:.98 },
@@ -661,6 +663,14 @@ const SCENES={
     person('rute',110,182,{pose:'kneel',s:.34,dir:1}); ctx.save(); ctx.translate(70,184); ctx.fillStyle='#a8703a'; ctx.beginPath(); ctx.moveTo(-14,-14); ctx.lineTo(14,-14); ctx.lineTo(10,0); ctx.lineTo(-10,0); ctx.closePath(); ctx.fill(); for(let i=0;i<5;i++) ell(-9+i*4.5,-16,3,2.2,'#f2c94c'); ctx.restore();
     vChip('🌾 O Campo de Boaz',8,8); },
 
+  // O Bom Samaritano — leve o curativo até os dodóis do viajante
+  samaritano(t){ vSky('#9fd6f4','#f4ecd8'); vCloud(70,26,1.2,.9); vCloud(250,22,1.3,.85); vHills(118,'#e0cca0'); vGround(150,'#e8d6ae','#d2bc88');
+    const L=4.8, u=t%L, n=Math.min(3,Math.floor(u/1.3)), D=[[131,147],[124,170],[136,175]];
+    person('viajante',130,184,{pose:'sit',s:.5,dir:1}); person('samaritano',196,184,{pose:'kneel',s:.5,dir:-1});
+    D.forEach(([x,y],i)=>{ if(i<n){ glow(x,y,14,'#fff4c0',.7); vStar4(x,y,6,1); } else ell(x,y,4,3,'#f29a9a'); });
+    if(n<3){ const k=(u%1.3)/1.3, [tx,ty]=D[n], bx=lerp(270,tx,ease2(Math.min(1,k*1.3))), by=lerp(110,ty,ease2(Math.min(1,k*1.3))); ctx.save(); ctx.translate(bx,by); ctx.rotate(-.35); ctx.fillStyle='#f6d8b4'; rr(-11,-4,22,8,4); ctx.fill(); ctx.fillStyle='#fffdf6'; rr(-4,-3.5,8,7,2); ctx.fill(); ctx.restore(); }
+    vChip('🩹 Curativos · '+n+'/3',8,8); },
+
   // Tempestade — deslize o dedo para acalmar o mar
   tempestade(t){ const L=7, u=t%L; const calm=u<3.2?0:Math.min(1,(u-3.2)/1.4)*(u<6.4?1:1-(u-6.4)/.6);
     vSky(mix('#3a4660','#8cc8ef',calm),mix('#6a7690','#e7f4f6',calm)); if(calm<.6){ ctx.save(); ctx.globalAlpha=(1-calm)*.9; vCloud(60,30,1.6,.7); vCloud(200,24,1.8,.65); vCloud(290,40,1.3,.7); ctx.restore(); }
@@ -741,6 +751,7 @@ const FILMS=[
   { id:'ovelha', t:'NT', title:'A Ovelha Perdida', ref:'Lucas 15', lesson:'Para Deus, você é muito importante. Ele nunca desiste de você.', game:'Ache a Ovelhinha!' },
   { id:'paes', t:'NT', title:'Pães e Peixes', ref:'João 6', lesson:'O pouquinho que damos a Jesus vira muito nas mãos dele. Deus cuida de nós.', game:'O Lanche que Não Acaba' },
   { id:'zaqueu', t:'NT', title:'Zaqueu', ref:'Lucas 19', lesson:'Jesus conhece você pelo nome, e o amor dele muda o nosso coração.', game:'Suba, Zaqueu!' },
+  { id:'samaritano', t:'NT', title:'O Bom Samaritano', ref:'Lucas 10', lesson:'O próximo é qualquer pessoa: Jesus quer que a gente ajude quem precisa, como o samaritano.', game:'O Bom Samaritano' },
 ];
 const GAMES=[
   { id:'memoria', name:'Jogo da memória', desc:'Ache os pares de personagens e animais.' },

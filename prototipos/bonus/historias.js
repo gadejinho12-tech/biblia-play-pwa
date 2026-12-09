@@ -33,4 +33,11 @@ module.exports = [
   { id:'zaqueu', titulo:'Zaqueu', ref:'Lucas 19',
     legendas:['Zaqueu subiu na árvore para ver Jesus. (Lucas 19:4)', 'Zaqueu, desça! Hoje vou ficar na sua casa. (Lucas 19:5)', 'Zaqueu ficou feliz e devolveu o que tinha tirado. (Lucas 19:8)'],
     labirinto:['arvore', 'a árvore de Zaqueu'] },
+  { id:'samaritano', titulo:'O Bom Samaritano', ref:'Lucas 10',
+    legendas:['O samaritano parou e cuidou do homem machucado. (Lucas 10:33-34)', 'Ele colocou o homem no seu burrinho. (Lucas 10:34)', 'Ele levou o homem até uma hospedaria. (Lucas 10:34)'],
+    labirinto:['casa', 'a hospedaria', 'Leve o burrinho até a hospedaria', 'burro', 'no burrinho'],
+    palavras:['JESUS','AJUDAR','AMOR','BURRO','ESTRADA','CUIDAR'],
+    perguntas:[['Quem parou para ajudar o homem machucado?', 'O samaritano', 'O sacerdote', 'Ninguém'],
+      ['Onde o samaritano levou o homem?', 'Para uma hospedaria', 'Para o mar', 'Para uma árvore'],
+      ['O que Jesus disse no final da história?', 'Vá e faça o mesmo', 'Fique em casa', 'Corra bem rápido']] },
 ];

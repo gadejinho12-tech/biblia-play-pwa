@@ -153,6 +153,31 @@ D.zaqueu = () => coracao(400, 420, 1.4) + carinha(400, 400, 150) +
   moeda(200, 870, 46) + moeda(330, 880, 50) + moeda(470, 875, 46) + moeda(600, 880, 50) +
   estrela(120, 160, 34, 15) + estrela(680, 170, 34, 15) + estrela(700, 560, 24, 10) + estrela(100, 560, 24, 10);
 
+// a hospedaria: casa com porta em arco, janelas, placa com uma tigela de sopa e a lamparina acesa
+function casinha(cx, base, w, h){ return `<path ${S} d="M${cx-w/2} ${base} L${cx-w/2} ${base-h} L${cx+w/2} ${base-h} L${cx+w/2} ${base} Z"/>` +
+  `<path ${S} d="M${cx-w/2-20} ${base-h} L${cx+w/2+20} ${base-h} L${cx+w/2+20} ${base-h-26} L${cx-w/2-20} ${base-h-26} Z"/>`; }
+function burro(cx, base, k = 1){ const X = v => (cx + v*k).toFixed(1), Y = v => (base + v*k).toFixed(1);
+  return [-60, -30, 40, 70].map(x => `<path ${S} d="M${X(x-9)} ${Y(-80)} L${X(x+9)} ${Y(-80)} L${X(x+8)} ${Y(0)} L${X(x-8)} ${Y(0)} Z"/>`).join('') +
+    `<ellipse ${S} cx="${X(5)}" cy="${Y(-100)}" rx="${(95*k).toFixed(1)}" ry="${(45*k).toFixed(1)}"/>` +
+    `<path ${S} d="M${X(-95)} ${Y(-115)} Q${X(-125)} ${Y(-95)} ${X(-118)} ${Y(-60)}"/>` +
+    `<path ${S} d="M${X(70)} ${Y(-120)} L${X(105)} ${Y(-190)} L${X(140)} ${Y(-175)} L${X(100)} ${Y(-105)} Z"/>` +
+    `<ellipse ${S} cx="${X(135)}" cy="${Y(-185)}" rx="${(42*k).toFixed(1)}" ry="${(30*k).toFixed(1)}" transform="rotate(25 ${X(135)} ${Y(-185)})"/>` +
+    `<ellipse ${S} cx="${X(100)}" cy="${Y(-250)}" rx="${(12*k).toFixed(1)}" ry="${(38*k).toFixed(1)}" transform="rotate(-15 ${X(100)} ${Y(-250)})"/>` +
+    `<ellipse ${S} cx="${X(130)}" cy="${Y(-252)}" rx="${(12*k).toFixed(1)}" ry="${(38*k).toFixed(1)}" transform="rotate(10 ${X(130)} ${Y(-252)})"/>` +
+    `<circle cx="${X(135)}" cy="${Y(-195)}" r="${(7*k).toFixed(1)}"/><circle cx="${X(165)}" cy="${Y(-178)}" r="${(4*k).toFixed(1)}"/>` +
+    `<path ${l5} d="M${X(120)} ${Y(-165)} Q${X(140)} ${Y(-158)} ${X(155)} ${Y(-168)}"/>`; }
+D.samaritano = () => sol(670, 140, 55) + nuvem(190, 150, .9) +
+  casinha(330, 880, 400, 330) + casinha(330, 524, 180, 120) +
+  `<path ${S} d="M280 880 L280 760 A50 50 0 0 1 380 760 L380 880 Z"/><circle cx="360" cy="820" r="8"/>` +
+  `<path ${S} d="M160 640 L160 600 A30 30 0 0 1 220 600 L220 640 Z"/><path ${S} d="M440 640 L440 600 A30 30 0 0 1 500 600 L500 640 Z"/>` +
+  `<path ${S} d="M300 460 L300 430 A30 30 0 0 1 360 430 L360 460 Z"/>` +
+  // lamparina acesa na janela
+  `<path ${S} d="M450 640 Q470 620 490 640 Z"/><path ${S} d="M476 622 Q470 600 480 590 Q492 604 484 622 Z"/>` +
+  // placa com a tigela
+  `<path ${L} d="M130 700 L60 700 M75 700 L75 718"/><path ${S} d="M40 718 L110 718 L110 780 L40 780 Z"/><path ${S} d="M55 740 L95 740 Q91 764 75 764 Q59 764 55 740 Z"/>` +
+  `<path ${l5} d="M65 732 q-4 -10 2 -18 M77 732 q-4 -10 2 -18 M89 732 q-4 -10 2 -18"/>` +
+  burro(610, 935, .85) + coracao(110, 330, .3) + estrela(720, 420, 26, 11) + grama(965);
+
 function svg(id){ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>${D[id]()}</svg>`; }
 module.exports = { svg, ids: Object.keys(D) };
 if(require.main === module){ // node desenhos.js -> grava gerado/desenhos/<id>.svg
@@ -171,6 +196,8 @@ const ICONES = {
   barco: () => [barco(100, 120, .32), '10 0 180 170'],
   cesto: () => [cesto(100, 110, 150, 80) + pao(70, 100, .5) + pao(130, 100, .5) + pao(100, 82, .5), '10 50 180 150'],
   arvore: () => [`<path ${S} d="M85 190 L90 110 L110 110 L115 190 Z"/><circle ${S} cx="65" cy="85" r="38"/><circle ${S} cx="135" cy="85" r="38"/><circle ${S} cx="100" cy="55" r="45"/>`, '15 5 170 190'],
+  casa: () => [casinha(100, 190, 140, 110) + `<path ${S} d="M85 190 L85 160 A15 15 0 0 1 115 160 L115 190 Z"/><path ${S} d="M45 120 L45 105 A12 12 0 0 1 69 105 L69 120 Z"/><path ${S} d="M131 120 L131 105 A12 12 0 0 1 155 105 L155 120 Z"/>`, '10 40 180 160'],
+  burro: () => [burro(80, 195, .55), '0 40 200 160'],
   lili: () => [`<g transform="translate(-10 -30) scale(1.25)"><g stroke="#000" stroke-width="12" fill="#000"><circle cx="78" cy="112" r="34"/><circle cx="112" cy="96" r="36"/><circle cx="142" cy="116" r="30"/><circle cx="96" cy="138" r="30"/><circle cx="130" cy="140" r="28"/><circle cx="60" cy="132" r="22"/></g><g fill="#fff"><circle cx="78" cy="112" r="34"/><circle cx="112" cy="96" r="36"/><circle cx="142" cy="116" r="30"/><circle cx="96" cy="138" r="30"/><circle cx="130" cy="140" r="28"/><circle cx="60" cy="132" r="22"/></g></g>`, '0 0 200 200'],
 };
 module.exports.icone = (nome) => { const [c, vb] = ICONES[nome](); return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${c}</svg>`; };
