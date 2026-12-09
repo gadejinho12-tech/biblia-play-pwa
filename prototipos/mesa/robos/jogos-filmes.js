@@ -11,6 +11,7 @@
 //   samaritano <- novo (mesmo jeito da rute: __alvos())
 //   criancas <- novo: o jogo expõe __alvos() (toques e arrastos da fase atual)
 //   jose <- novo (mesmo jeito da rute/daniel: __alvos())
+//   jerico <- novo (mesmo jeito da rute/daniel: __alvos())
 // Cada robô recebe J = { p, T, cdp, toque, vw, vh, alvo(fase, nome, {x,y,r}), nota(texto, 'vermelho'|'amarelo'), foto(nome), dentro(q,m) }.
 // Um filme novo precisa de um robô novo aqui (o resto da mesa já pega o filme sozinho).
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -335,8 +336,24 @@ async function jose(J) {
   return true;
 }
 
+// ---------- jerico: o jogo expõe __alvos(). Fase 1: arrasta o povo em volta da cidade (7 voltas);
+// fase 2: toca na trombeta que brilha (7); fase 3: toca no botão do grito até a barra encher.
+async function jerico(J) {
+  const { p, T } = J; const NOME = ['povo', 'trombeta', 'botão do grito'];
+  await p.evaluate(() => { window.__alvosC = () => { const a = __alvos(), k = innerHeight / 720; return { tap: (a.tap || []).map(([x, y]) => __v2c(x, y)), drag: (a.drag || []).map(([p, q]) => [__v2c(p[0], p[1]), __v2c(q[0], q[1])]), rCss: a.r * k }; }; });
+  for (let f = 1; f <= 3; f++) { await esperaFase(p, f); await J.foto('fase' + f); let ok = false; const t0 = Date.now();
+    while (Date.now() - t0 < 90000) { const st = await p.evaluate(() => ({ ph: GS.phase, fin: GS.finished })); if (st.ph !== f || st.fin) { ok = true; break; }
+      const a = await p.evaluate(() => __alvosC());
+      for (const q of a.tap) J.alvo(f, NOME[f - 1], { ...q, r: a.rCss }); for (const [q, r] of a.drag) { J.alvo(f, NOME[f - 1] + ' (arrastar)', { ...q, r: a.rCss }); J.alvo(f, 'destino', { ...r, r: null }); }
+      if (a.tap.length) { const q = a.tap[0]; await T.tap(q.x, q.y); }
+      else if (a.drag.length) { const [q, r] = a.drag[0]; await T.drag([q, r], 0, 14); } else await sleep(250);
+      await sleep(180); }
+    if (!ok) { J.nota('A fase ' + f + ' não terminou', 'vermelho'); return false; } }
+  return true;
+}
+
 const ROBOS = {
-  criacao, noe, davi, rute, pesca, filho, ester, moises, samaritano, jose,
+  criacao, noe, davi, rute, pesca, filho, ester, moises, samaritano, jose, jerico,
   criancas: roboAlvos(['criança escondida', 'criancinha', 'botão do rostinho']),
   natal: roboLaco(AB.natal), jonas: roboLaco(AB.jonas), tempestade: roboLaco(AB.tempestade),
   ovelha: roboFases(FASES.ovelha), paes: roboFases(FASES.paes), zaqueu: roboFases(FASES.zaqueu),

@@ -351,6 +351,7 @@ davi:{ robe:['#e8d9a8','#b8a070'], sash:'#8a5a34', skin:['#f6cfa6','#e2ab7c'], h
   golias:{ robe:['#e6b862','#94621f'], armor:true, sash:'#5a2a1a', skin:['#d8a07a','#b07850'], hair:'#2a1a10', beard:true, beardC:'#2e1e12', helmet:true, s:2.3 },
   saul:{ robe:['#9a6ac8','#5a3a8a'], sash:'#e8b860', skin:['#e8b88a','#c8946a'], hair:'#3a2a1a', beard:true, beardC:'#3a2a1a', crown:true, s:1.02 },
   soldado:{ robe:['#a8805a','#6e4e32'], sash:'#5a3a22', skin:['#e2ab7c','#c48a5a'], hair:'#3a2a1a', cap:'#8a6a48', s:.95 },
+  sacj:{ robe:['#fbf8f0','#d8d0bc'], sash:'#4a76b0', skin:['#d8a07a','#b07850'], hair:'#3a2a1a', beard:true, beardC:'#3a2a1a', cap:'#ffffff', s:.96 },
   irmao:{ robe:['#7a9ac0','#4a6a90'], sash:'#5a3a22', skin:['#f0c39a','#d69b6c'], hair:'#4a3320', cap:'#7a5a3a', s:.97 },
 adao:{ robe:['#8fbf6a','#557f3a'], sash:'#7a5a2a', skin:['#e8b48a','#c98f62'], hair:'#5a3a22', s:1 },
   eva:{ robe:['#b4d47e','#6f9a48'], sash:'#e8a0a8', skin:['#f3c8a0','#dca07a'], hair:'#8a4a26', longhair:true, s:.94 },
@@ -624,6 +625,20 @@ const SCENES={
     if(u>2.35&&u<2.7){ glow(gx-2,96,30,'#ffffff',.8*(1-(u-2.35)/.35)); }
     vPop('+⭐',gx-10,80,(u-2.4)/1.1); vChip('🎯 Funda de Davi · '+(u>2.4?3:2)+'/3',8,8); },
 
+  // Jericó — o povo marcha em volta da cidade, conta 7 voltas e as muralhas caem
+  jerico(t){ const L=8.5, u=t%L, q=Math.min(1,u/6), n=Math.min(7,Math.floor(q*7)+1), fall=Math.max(0,Math.min(1,(u-6.3)/1.1));
+    vSky('#8cd0f2','#fbe7c4'); vCloud(70,26,1.2,.9); vCloud(250,22,1.3,.85); vHills(112,'#d8c49a'); vGround(140,'#ecd6a4','#c8a670');
+    ctx.save(); ctx.strokeStyle='rgba(255,250,235,.75)'; ctx.lineWidth=2; ctx.setLineDash([5,5]); ctx.beginPath(); ctx.ellipse(160,152,124,30,0,0,7); ctx.stroke(); ctx.restore();
+    const a=Math.PI/2+q*7*Math.PI*2, anda=(tras)=>{ for(let i=0;i<3;i++){ const b=a-i*.32, s=Math.sin(b); if((s<0)!==tras) continue; person(i? (i>1? 'povo2' : 'povo1') : 'sacj',160+Math.cos(b)*124,152+s*30,{pose: q<1? 'walk' : 'armsup',s:.22*(.8+.2*(s+1)/2),dir: s>0? -1 : 1}); } };
+    anda(true);
+    for(let i=0;i<3;i++){ ctx.fillStyle=['#e8d2a4','#dcc08e','#ead8b0'][i]; ctx.fillRect(122+i*26,96-(i%2)*8,22,40); }
+    [[-1,108,160],[1,160,212]].forEach(([d,x0,x1])=>{ const px=d<0? x0 : x1; ctx.save(); ctx.translate(px,146); ctx.rotate(d*fall*1.35); ctx.translate(-px,-146);
+      ctx.fillStyle=vgrad(112,146,[[0,'#f0d4a0'],[1,'#b88e56']]); ctx.fillRect(x0,114,x1-x0,32); for(let xx=x0+2;xx<x1-4;xx+=8) ctx.fillRect(xx,110,4,5);
+      ctx.fillStyle='#d8b478'; ctx.fillRect(d<0? x0 : x1-12,104,12,42); if(d>0){ ctx.fillStyle='#7a4e2a'; ctx.fillRect(x0-1,128,10,18); } else { ctx.fillStyle='#7a4e2a'; ctx.fillRect(x1-9,128,10,18); } ctx.restore(); });
+    if(fall>0&&fall<1){ ctx.save(); ctx.globalAlpha=Math.sin(fall*Math.PI)*.8; for(let i=0;i<5;i++) ell(100+i*30,140,22,10,'#f4e6c8'); ctx.restore(); }
+    anda(false);
+    vChip(fall>0? '🎺 As muralhas caíram!' : '🎺 Volta '+n+'/7',8,8); },
+
   // Jonas — nadando no fundo do mar, pegando conchinhas
   jonas(t){ vSky('#4aa0cc','#0f3e66'); ctx.save(); ctx.globalAlpha=.18; ctx.fillStyle='#ffffff'; for(let i=0;i<4;i++){ ctx.beginPath(); const x=40+i*80+Math.sin(G*.5+i)*10; ctx.moveTo(x,0); ctx.lineTo(x+30,0); ctx.lineTo(x+60,VH); ctx.lineTo(x+10,VH); ctx.fill(); } ctx.restore();
     ctx.save(); ctx.globalAlpha=.35; ctx.fillStyle='#0a2a4a'; ctx.beginPath(); const wx=((t*22)%520)-120; ctx.ellipse(wx,70,90,30,0,0,7); ctx.fill(); ctx.beginPath(); ctx.moveTo(wx-80,70); ctx.lineTo(wx-120,50); ctx.lineTo(wx-118,92); ctx.fill(); ctx.restore();
@@ -816,6 +831,7 @@ const FILMS=[
   { id:'noe', t:'AT', title:'Noé e a Arca', ref:'Gênesis 6–9', lesson:'Obedecer, não desistir e confiar nas promessas de Deus.', game:'Corrida para a Arca' },
   { id:'moises', t:'AT', title:'Moisés e o Mar Aberto', ref:'Êxodo 14', lesson:'Quando parece que não tem saída, Deus abre um caminho. Ele vai na frente e cuida de nós.', game:'O Caminho no Mar' },
   { id:'jose', t:'AT', title:'José e a Túnica Colorida', ref:'Gênesis 37–45', lesson:'Deus esteve com José longe de casa, e José perdoou os irmãos.', game:'A Túnica de José' },
+  { id:'jerico', t:'AT', title:'As Muralhas de Jericó', ref:'Josué 6', lesson:'O povo obedeceu a Deus com paciência, e Deus cumpriu a promessa: as muralhas caíram!', game:'As Muralhas de Jericó' },
   { id:'davi', t:'AT', title:'Davi e Golias', ref:'1 Samuel 17', lesson:'Deus é maior que qualquer gigante: quem confia nele tem coragem.', game:'A Funda de Davi' },
   { id:'jonas', t:'AT', title:'Jonas e o Grande Peixe', ref:'Jonas 1–4', lesson:'Deus dá uma segunda chance e ama todas as pessoas.', game:'Nade, Jonas!' },
   { id:'rute', t:'AT', title:'Rute e Boaz', ref:'Rute 1–4', lesson:'Rute foi leal, Boaz foi bondoso, e Deus transformou a tristeza em alegria.', game:'O Campo de Boaz' },

@@ -276,6 +276,25 @@ D.jose = () => sol(670, 130, 52) + nuvem(180, 140, .85) + `<path ${L} d="M0 880 
   `<path ${S} d="M318 880 Q400 790 482 880 Z"/>` + [[370,860],[400,840],[430,860],[385,875],[415,875],[400,815]].map(([x, y]) => `<ellipse ${S} cx="${x}" cy="${y}" rx="11" ry="7"/>`).join('') +
   saco(215, 950, .9) + saco(585, 950, .9) + grama(965);
 
+// as muralhas de Jericó (Josué 6:1): muro com ameias, torres, portão fechado, casas e palmeiras atrás
+function muralha(x0, y0, w, h, k = 1){ let s = `<path ${S} d="M${x0} ${y0} L${x0} ${y0-h} ` ;
+  for(let x = x0; x < x0+w-1; x += 40*k) s += `L${x} ${y0-h-22*k} L${x+20*k} ${y0-h-22*k} L${x+20*k} ${y0-h} L${Math.min(x+40*k, x0+w)} ${y0-h} `;
+  s += `L${x0+w} ${y0} Z"/>`;
+  for(let y = y0-h+38*k, r = 0; y < y0-6; y += 38*k, r++){ s += `<path ${l5} d="M${x0} ${y} L${x0+w} ${y}"/>`; for(let x = x0+(r%2 ? 30 : 60)*k; x < x0+w-10; x += 60*k) s += `<path ${l5} d="M${x} ${y} L${x} ${Math.min(y+38*k, y0)}"/>`; }
+  return s; }
+function torreJ(cx, y0, w, h){ let s = `<path ${S} d="M${cx-w/2} ${y0} L${cx-w/2} ${y0-h} L${cx-w/2} ${y0-h-26} L${cx-w/2+22} ${y0-h-26} L${cx-w/2+22} ${y0-h} L${cx-11} ${y0-h} L${cx-11} ${y0-h-26} L${cx+11} ${y0-h-26} L${cx+11} ${y0-h} L${cx+w/2-22} ${y0-h} L${cx+w/2-22} ${y0-h-26} L${cx+w/2} ${y0-h-26} L${cx+w/2} ${y0} Z"/>`;
+  return s + `<path ${S} d="M${cx-9} ${y0-h+90} L${cx-9} ${y0-h+50} Q${cx} ${y0-h+38} ${cx+9} ${y0-h+50} L${cx+9} ${y0-h+90} Z"/>`; }
+function palmeiraJ(x, y, k = 1){ let s = `<path ${S} d="M${x-9*k} ${y} Q${x-14*k} ${y-110*k} ${x+6*k} ${y-200*k} L${x+20*k} ${y-198*k} Q${x+4*k} ${y-110*k} ${x+9*k} ${y} Z"/>`;
+  const tx = x+13*k, ty = y-200*k; for(const [dx, dy] of [[-95,-10],[-70,-60],[0,-85],[70,-60],[95,-10]]) s += `<path ${S} d="M${tx} ${ty} Q${tx+dx*.5} ${ty+dy-30*k} ${tx+dx*k} ${ty+dy*k+30*k} Q${tx+dx*.45} ${ty+dy*.4} ${tx} ${ty} Z"/>`;
+  return s; }
+D.jerico = () => sol(650, 140, 54) + nuvem(190, 150, .8) +
+  palmeiraJ(160, 520, 1.15) + palmeiraJ(640, 520, 1.05) +
+  `<path ${S} d="M190 520 L190 330 L330 330 L330 520 Z"/><path ${S} d="M330 520 L330 300 L480 300 L480 520 Z"/><path ${S} d="M480 520 L480 350 L610 350 L610 520 Z"/>` +
+  `<path ${S} d="M240 380 L240 360 Q255 345 270 360 L270 380 Z"/><path ${S} d="M385 350 L385 330 Q400 315 415 330 L415 350 Z"/><path ${S} d="M525 400 L525 380 Q540 365 555 380 L555 400 Z"/>` +
+  muralha(70, 880, 660, 330) + torreJ(95, 880, 110, 400) + torreJ(705, 880, 110, 400) + torreJ(310, 880, 86, 380) + torreJ(490, 880, 86, 380) +
+  `<path ${S} d="M340 880 L340 760 Q400 690 460 760 L460 880 Z"/><path ${l5} d="M400 715 L400 880 M370 740 L370 880 M430 740 L430 880"/><path ${S} d="M325 800 L475 800 L475 822 L325 822 Z"/>` +
+  grama(962) + `<path ${L} d="M10 900 Q200 885 400 905 Q600 925 790 900"/>`;
+
 function svg(id){ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>${D[id]()}</svg>`; }
 module.exports = { svg, ids: Object.keys(D), contar: contarSVG };
 if(require.main === module){ // node desenhos.js -> grava gerado/desenhos/<id>.svg
@@ -293,6 +312,7 @@ const ICONES = {
   estrela: () => [estrela(100, 100, 85, 36), '10 10 180 180'],
   barco: () => [barco(100, 120, .32), '10 0 180 170'],
   cesto: () => [cesto(100, 110, 150, 80) + pao(70, 100, .5) + pao(130, 100, .5) + pao(100, 82, .5), '10 50 180 150'],
+  muralha: () => [`<path ${S} d="M20 180 L20 70 L45 70 L45 52 L65 52 L65 70 L90 70 L90 52 L110 52 L110 70 L135 70 L135 52 L155 52 L155 70 L180 70 L180 180 Z"/><path ${S} d="M75 180 L75 130 Q100 100 125 130 L125 180 Z"/><path ${l5} d="M20 100 L75 100 M125 100 L180 100 M20 140 L75 140 M125 140 L180 140"/>`, '5 30 190 160'],
   arvore: () => [`<path ${S} d="M85 190 L90 110 L110 110 L115 190 Z"/><circle ${S} cx="65" cy="85" r="38"/><circle ${S} cx="135" cy="85" r="38"/><circle ${S} cx="100" cy="55" r="45"/>`, '15 5 170 190'],
   casa: () => [`<rect ${S} x="30" y="70" width="140" height="110"/><rect ${S} x="20" y="58" width="160" height="16" rx="5"/><path ${S} d="M80 180 L80 130 Q100 105 120 130 L120 180 Z"/><rect ${S} x="45" y="90" width="26" height="28" rx="6"/><rect ${S} x="129" y="90" width="26" height="28" rx="6"/>`, '10 40 180 150'],
   menino: () => [`<circle ${S} cx="100" cy="110" r="62"/><path ${S} d="M42 96 Q60 40 100 44 Q140 40 158 96 Q130 74 100 76 Q70 74 42 96 Z"/><circle cx="80" cy="112" r="7"/><circle cx="120" cy="112" r="7"/><path ${l5} d="M84 138 Q100 150 116 138"/>`, '28 30 144 150'],
