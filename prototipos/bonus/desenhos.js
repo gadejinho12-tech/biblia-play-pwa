@@ -153,6 +153,30 @@ D.zaqueu = () => coracao(400, 420, 1.4) + carinha(400, 400, 150) +
   moeda(200, 870, 46) + moeda(330, 880, 50) + moeda(470, 875, 46) + moeda(600, 880, 50) +
   estrela(120, 160, 34, 15) + estrela(680, 170, 34, 15) + estrela(700, 560, 24, 10) + estrela(100, 560, 24, 10);
 
+// Samuel ouvindo a voz de Deus: o menino ajoelhado na esteira, a lâmpada de Deus acesa, a lua e as estrelas
+function samuelChamaSVG(x, y, k = 1){ return `<path ${S} d="M${x} ${y} q${-15*k} ${-20*k} 0 ${-44*k} q${15*k} ${24*k} 0 ${44*k} Z"/>`; }
+function samuelMenorahSVG(cx, base, k = 1){ const top = base - 300*k;
+  let s = `<path ${S} d="M${cx-60*k} ${base} L${cx+60*k} ${base} L${cx+18*k} ${base-34*k} L${cx-18*k} ${base-34*k} Z"/><path ${L} d="M${cx} ${base-34*k} L${cx} ${top}"/>`;
+  for(const r of [35, 70, 105]) s += `<path ${L} d="M${cx-r*k} ${top} A${r*k} ${r*k} 0 0 0 ${cx+r*k} ${top}"/>`;
+  for(const dx of [-105, -70, -35, 0, 35, 70, 105]) s += `<path ${S} d="M${cx+dx*k-13*k} ${top-4*k} L${cx+dx*k+13*k} ${top-4*k} L${cx+dx*k+7*k} ${top+12*k} L${cx+dx*k-7*k} ${top+12*k} Z"/>` + samuelChamaSVG(cx+dx*k, top-8*k, k);
+  return s; }
+function samuelMeninoSVG(cx, cy, r, aberto){ // rosto do menino com cabelo; olhos fechados (ouvindo) ou abertos
+  return `<ellipse ${S} cx="${cx-r*.96}" cy="${cy+r*.08}" rx="${r*.18}" ry="${r*.27}"/><circle ${S} cx="${cx}" cy="${cy}" r="${r}"/>` +
+    `<path ${S} d="M${cx-r*.98} ${cy-r*.1} Q${cx-r} ${cy-r*1.15} ${cx} ${cy-r*1.08} Q${cx+r} ${cy-r*1.15} ${cx+r*.98} ${cy-r*.1} Q${cx+r*.6} ${cy-r*.6} ${cx} ${cy-r*.52} Q${cx-r*.6} ${cy-r*.6} ${cx-r*.98} ${cy-r*.1} Z"/>` +
+    (aberto ? carinha(cx, cy + r*.12, r*.9) : `<path ${l5} d="M${cx-r*.5} ${cy+r*.05} q${r*.16} ${r*.14} ${r*.32} 0 M${cx+r*.18} ${cy+r*.05} q${r*.16} ${r*.14} ${r*.32} 0"/><path ${L} d="M${cx-r*.3} ${cy+r*.4} Q${cx} ${cy+r*.62} ${cx+r*.3} ${cy+r*.4}"/>`); }
+function samuelEliSVG(cx, cy, r){ // o sacerdote Eli: barba grande e turbante
+  return `<path ${S} d="M${cx-r*.9} ${cy+r*.1} Q${cx-r*.9} ${cy+r*1.5} ${cx} ${cy+r*1.7} Q${cx+r*.9} ${cy+r*1.5} ${cx+r*.9} ${cy+r*.1} Z"/><circle ${S} cx="${cx}" cy="${cy}" r="${r}"/>` +
+    `<path ${S} d="M${cx-r*.75} ${cy+r*.35} Q${cx-r*.6} ${cy+r*1.3} ${cx} ${cy+r*1.4} Q${cx+r*.6} ${cy+r*1.3} ${cx+r*.75} ${cy+r*.35} Q${cx} ${cy+r*.6} ${cx-r*.75} ${cy+r*.35} Z"/>` +
+    `<path ${S} d="M${cx-r*1.02} ${cy-r*.2} Q${cx-r*1.05} ${cy-r*1.3} ${cx} ${cy-r*1.32} Q${cx+r*1.05} ${cy-r*1.3} ${cx+r*1.02} ${cy-r*.2} Q${cx} ${cy-r*.5} ${cx-r*1.02} ${cy-r*.2} Z"/><path ${l5} d="M${cx-r*.9} ${cy-r*.62} Q${cx} ${cy-r*.95} ${cx+r*.9} ${cy-r*.62}"/>` +
+    `<circle cx="${cx-r*.33}" cy="${cy-r*.02}" r="${r*.09}"/><circle cx="${cx+r*.33}" cy="${cy-r*.02}" r="${r*.09}"/><path ${l5} d="M${cx-r*.25} ${cy+r*.5} Q${cx} ${cy+r*.66} ${cx+r*.25} ${cy+r*.5}"/>`; }
+D.samuel = () => estrela(105, 140, 34, 15) + estrela(420, 105, 28, 12) + estrela(290, 260, 22, 10) + estrela(560, 210, 20, 9) +
+  `<circle ${S} cx="690" cy="160" r="62"/><circle ${l5} cx="668" cy="140" r="13"/><circle ${l5} cx="710" cy="182" r="9"/>` +
+  `<path ${L} d="M20 885 L780 885"/>` + samuelMenorahSVG(170, 885, 1) + `<rect ${S} x="350" y="850" width="410" height="35" rx="10"/>` +
+  `<path ${S} d="M446 862 Q432 722 472 652 L600 652 Q648 722 660 862 Z"/><path ${L} d="M456 768 Q552 798 650 768"/>` +
+  `<path ${S} d="M566 706 Q594 646 618 612 Q634 654 606 716 Z"/><path ${L} d="M520 690 Q566 724 590 706"/>` +
+  samuelMeninoSVG(540, 552, 92) +
+  `<path ${L} d="M392 515 Q372 558 392 602"/><path ${L} d="M357 488 Q327 558 357 628"/><path ${L} d="M322 461 Q282 558 322 655"/>`;
+
 function svg(id){ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>${D[id]()}</svg>`; }
 module.exports = { svg, ids: Object.keys(D) };
 if(require.main === module){ // node desenhos.js -> grava gerado/desenhos/<id>.svg
@@ -171,6 +195,8 @@ const ICONES = {
   barco: () => [barco(100, 120, .32), '10 0 180 170'],
   cesto: () => [cesto(100, 110, 150, 80) + pao(70, 100, .5) + pao(130, 100, .5) + pao(100, 82, .5), '10 50 180 150'],
   arvore: () => [`<path ${S} d="M85 190 L90 110 L110 110 L115 190 Z"/><circle ${S} cx="65" cy="85" r="38"/><circle ${S} cx="135" cy="85" r="38"/><circle ${S} cx="100" cy="55" r="45"/>`, '15 5 170 190'],
+  meninosamuel: () => [samuelMeninoSVG(104, 112, 62, true), '16 20 170 165'],
+  elisamuel: () => [samuelEliSVG(100, 98, 56), '20 10 160 200'],
   lili: () => [`<g transform="translate(-10 -30) scale(1.25)"><g stroke="#000" stroke-width="12" fill="#000"><circle cx="78" cy="112" r="34"/><circle cx="112" cy="96" r="36"/><circle cx="142" cy="116" r="30"/><circle cx="96" cy="138" r="30"/><circle cx="130" cy="140" r="28"/><circle cx="60" cy="132" r="22"/></g><g fill="#fff"><circle cx="78" cy="112" r="34"/><circle cx="112" cy="96" r="36"/><circle cx="142" cy="116" r="30"/><circle cx="96" cy="138" r="30"/><circle cx="130" cy="140" r="28"/><circle cx="60" cy="132" r="22"/></g></g>`, '0 0 200 200'],
 };
 module.exports.icone = (nome) => { const [c, vb] = ICONES[nome](); return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${c}</svg>`; };
