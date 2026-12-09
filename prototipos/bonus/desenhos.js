@@ -153,6 +153,22 @@ D.zaqueu = () => coracao(400, 420, 1.4) + carinha(400, 400, 150) +
   moeda(200, 870, 46) + moeda(330, 880, 50) + moeda(470, 875, 46) + moeda(600, 880, 50) +
   estrela(120, 160, 34, 15) + estrela(680, 170, 34, 15) + estrela(700, 560, 24, 10) + estrela(100, 560, 24, 10);
 
+// o celeiro cheio do Egito (Gênesis 41:48-49): cúpula de barro, trigo na porta, feixes e sacos
+function feixe(cx, base, k = 1){ let s = '';
+  for(let i = -4; i <= 4; i++) s += `<path ${l5} d="M${cx+i*4*k} ${base} Q${cx+i*2*k} ${base-60*k} ${cx+i*9*k} ${base-118*k}"/>`;
+  for(let i = -4; i <= 4; i++){ const x = cx+i*9.5*k, y = base-132*k+Math.abs(i)*4*k; s += `<ellipse ${S} cx="${x}" cy="${y}" rx="${8*k}" ry="${18*k}" transform="rotate(${i*6} ${x} ${y})"/>`; }
+  return s + `<rect ${S} x="${cx-24*k}" y="${base-72*k}" width="${48*k}" height="${16*k}" rx="5"/>`; }
+function saco(cx, base, k = 1){ return `<path ${S} d="M${cx-52*k} ${base} Q${cx-64*k} ${base-72*k} ${cx-22*k} ${base-98*k} L${cx+22*k} ${base-98*k} Q${cx+64*k} ${base-72*k} ${cx+52*k} ${base} Z"/>` +
+  `<path ${l5} d="M${cx-24*k} ${base-90*k} Q${cx} ${base-80*k} ${cx+24*k} ${base-90*k}"/><ellipse ${S} cx="${cx}" cy="${base-104*k}" rx="${26*k}" ry="${10*k}"/>`; }
+D.jose = () => sol(670, 130, 52) + nuvem(180, 140, .85) + `<path ${L} d="M0 880 L800 880"/>` +
+  feixe(80, 880, 1.1) + feixe(720, 880, 1.1) +
+  `<path ${S} d="M190 880 L190 520 Q190 300 400 290 Q610 300 610 520 L610 880 Z"/>` +
+  `<path ${l5} d="M190 610 L610 610 M190 705 L610 705 M200 470 Q400 440 600 470"/>` +
+  `<ellipse ${S} cx="400" cy="292" rx="52" ry="16"/><circle ${S} cx="400" cy="400" r="36"/>` +
+  `<path ${S} d="M335 880 L335 760 Q400 700 465 760 L465 880 Z"/>` +
+  `<path ${S} d="M318 880 Q400 790 482 880 Z"/>` + [[370,860],[400,840],[430,860],[385,875],[415,875],[400,815]].map(([x, y]) => `<ellipse ${S} cx="${x}" cy="${y}" rx="11" ry="7"/>`).join('') +
+  saco(215, 950, .9) + saco(585, 950, .9) + grama(965);
+
 function svg(id){ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>${D[id]()}</svg>`; }
 module.exports = { svg, ids: Object.keys(D) };
 if(require.main === module){ // node desenhos.js -> grava gerado/desenhos/<id>.svg
@@ -171,6 +187,8 @@ const ICONES = {
   barco: () => [barco(100, 120, .32), '10 0 180 170'],
   cesto: () => [cesto(100, 110, 150, 80) + pao(70, 100, .5) + pao(130, 100, .5) + pao(100, 82, .5), '10 50 180 150'],
   arvore: () => [`<path ${S} d="M85 190 L90 110 L110 110 L115 190 Z"/><circle ${S} cx="65" cy="85" r="38"/><circle ${S} cx="135" cy="85" r="38"/><circle ${S} cx="100" cy="55" r="45"/>`, '15 5 170 190'],
+  tunica: () => [`<path ${S} d="M82 40 L40 58 L48 86 L70 78 L64 170 L136 170 L130 78 L152 86 L160 58 L118 40 Q100 56 82 40 Z"/><path ${l5} d="M50 72 L150 72 M66 100 L134 100 M65 128 L135 128 M64 152 L136 152"/>`, '20 20 160 170'],
+  irmaos: () => [`<path ${S} d="M40 190 Q40 120 75 115 Q110 120 110 190 Z"/><circle ${S} cx="75" cy="85" r="32"/><path ${S} d="M100 190 Q100 125 132 120 Q164 125 164 190 Z"/><circle ${S} cx="132" cy="92" r="29"/><circle cx="66" cy="82" r="5"/><circle cx="85" cy="82" r="5"/><circle cx="124" cy="89" r="5"/><circle cx="141" cy="89" r="5"/><path ${l5} d="M65 97 Q75 105 85 97 M123 103 Q132 110 141 103"/>`, '20 40 165 160'],
   lili: () => [`<g transform="translate(-10 -30) scale(1.25)"><g stroke="#000" stroke-width="12" fill="#000"><circle cx="78" cy="112" r="34"/><circle cx="112" cy="96" r="36"/><circle cx="142" cy="116" r="30"/><circle cx="96" cy="138" r="30"/><circle cx="130" cy="140" r="28"/><circle cx="60" cy="132" r="22"/></g><g fill="#fff"><circle cx="78" cy="112" r="34"/><circle cx="112" cy="96" r="36"/><circle cx="142" cy="116" r="30"/><circle cx="96" cy="138" r="30"/><circle cx="130" cy="140" r="28"/><circle cx="60" cy="132" r="22"/></g></g>`, '0 0 200 200'],
 };
 module.exports.icone = (nome) => { const [c, vb] = ICONES[nome](); return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${c}</svg>`; };

@@ -22,7 +22,7 @@ for(const l of fs.readFileSync(path.join(AQUI, 'cenas.txt'), 'utf8').split('\n')
 function rng(seed){ let h = 1779033703 ^ seed.length; for(const ch of seed){ h = Math.imul(h ^ ch.charCodeAt(0), 3432918353); h = h << 13 | h >>> 19; }
   return () => { h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; }; }
 const shuffle = (a, r) => { a = a.slice(); for(let i = a.length-1; i > 0; i--){ const j = Math.floor(r()*(i+1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const ACENTO = Object.assign({ NOEMI:'NOEMI', BELEM:'BELÉM', FAMILIA:'FAMÍLIA' }, DADOS.ACENTO);
+const ACENTO = Object.assign({ NOEMI:'NOEMI', BELEM:'BELÉM', FAMILIA:'FAMÍLIA', LEAO:'LEÃO', TUNICA:'TÚNICA' }, DADOS.ACENTO);
 
 /* ---------- caça-palavras ---------- */
 function cacaPalavras(id, lista){
@@ -104,9 +104,9 @@ function topo(h, tipo){ return `<div class="topo"><span class="chip">${esc(h.tit
 function kitHTML(h){
   const lista = h.palavras || DADOS.WORDS[h.id];
   const cp = cacaPalavras(h.id, lista);
-  const qs = DADOS.QS.filter(q => q.s === h.id).slice(0, 5).map((q, i) => {
+  const qs = (h.perguntas ? h.perguntas.map(([q, ...a]) => ({ q, a })) : DADOS.QS.filter(q => q.s === h.id).slice(0, 5)).map((q, i) => {
     const r = rng('quiz:' + h.id + i); const op = shuffle(q.a.slice(0, 3), r); return { q:q.q, op, certa:op.indexOf(q.a[0]) }; });
-  if(qs.length < 5) throw new Error('faltam perguntas: ' + h.id);
+  if(qs.length < (h.perguntas ? 3 : 5)) throw new Error('faltam perguntas: ' + h.id);
   const lab = labirinto(h.id);
   const cenas = CENAS[h.id];
   const imgs = [...cenas.map(c => url(path.join(AQUI, 'gerado', 'colorir', `${h.id}-${c}.png`))), 'svg:' + h.id];
@@ -120,7 +120,7 @@ function kitHTML(h){
     <p class="eyebrow">Kit para imprimir e colorir</p>
     <h1>${esc(h.titulo)}</h1>
     <p class="ref">${esc(h.ref)}</p>
-    <ul class="tem"><li>3 desenhos para colorir</li><li>Caça-palavras</li><li>Quiz da história</li><li>Labirinto</li><li>Respostas para os adultos</li></ul>
+    <ul class="tem"><li>3 desenhos para colorir</li><li>Caça-palavras</li><li>Quiz da história</li><li>${h.contar ? esc(h.contar[1]) : 'Labirinto'}</li><li>Respostas para os adultos</li></ul>
     <div class="grama"></div>
     <img class="selo" src="${SELO}" alt="Um projeto Bennet Four">
     ${rodape(++n, total)}</section>`);
@@ -149,10 +149,15 @@ function kitHTML(h){
     <ol class="quiz">${qs.map(q => `<li><p>${esc(q.q)}</p><div class="ops">${q.op.map(o => `<span><i></i>${esc(o)}</span>`).join('')}</div></li>`).join('')}</ol>
     ${rodape(++n, total)}</section>`);
 
-  // 7. labirinto
-  pg.push(`<section class="pag">${topo(h, 'Labirinto')}
-    <h2>Ajude a Lili a chegar até ${esc(h.labirinto[1])}</h2><p class="inst">Comece na Lili e passe o lápis pelo caminho, sem atravessar as paredes.</p>
-    <div class="labw"><div class="ini">${LILI}</div>${labSVG(lab, 100, 14, false)}<div class="fim">${DES.icone(h.labirinto[0])}</div></div>
+  // 7. labirinto (ou, se a história pede, "conte os peixes": contar = [quantos, título])
+  if(h.contar) pg.push(`<section class="pag">${topo(h, esc(h.contar[1]))}
+    <h2>${esc(h.contar[2])}</h2><p class="inst">Conte os peixinhos, pinte cada um e escreva quantos são no quadrado.</p>
+    <div class="quadro conta">${DES.contar(h.contar[0])}</div>
+    <p class="leg">São <span class="caixa"></span> peixinhos!</p>
+    ${rodape(++n, total)}</section>`);
+  else pg.push(`<section class="pag">${topo(h, 'Labirinto')}
+    <h2>${esc(h.labirinto[2] || 'Ajude a Lili a chegar até ' + h.labirinto[1])}</h2><p class="inst">Comece ${h.labirinto[4] || 'na Lili'} e passe o lápis pelo caminho, sem atravessar as paredes.</p>
+    <div class="labw"><div class="ini">${h.labirinto[3] ? DES.icone(h.labirinto[3]) : LILI}</div>${labSVG(lab, 100, 14, false)}<div class="fim">${DES.icone(h.labirinto[0])}</div></div>
     ${rodape(++n, total)}</section>`);
 
   // 8. respostas
@@ -160,7 +165,7 @@ function kitHTML(h){
     <h2>Respostas <small>(para os adultos)</small></h2>
     <div class="rgrid">
       <div><h3>Caça-palavras</h3>${gradeSVG(cp, 600, true)}</div>
-      <div><h3>Labirinto</h3>${labSVG(lab, 100, 14, true)}</div>
+      ${h.contar ? `<div><h3>${esc(h.contar[1])}</h3><p class="leg">${h.contar[0]} peixinhos</p></div>` : `<div><h3>Labirinto</h3>${labSVG(lab, 100, 14, true)}</div>`}
     </div>
     <h3>Quiz</h3>
     <ol class="rq">${qs.map(q => `<li>${esc(q.q)} <b>${esc(q.op[q.certa])}</b></li>`).join('')}</ol>
@@ -188,6 +193,7 @@ html,body{margin:0;padding:0;background:#fff;color:#2B3A55;font-family:Nunito,sy
 .quadro{width:178mm;height:217mm;border:2.2pt solid #2B3A55;border-radius:7mm;overflow:hidden;display:flex}
 .quadro img,.quadro svg{width:100%;height:100%;display:block;object-fit:cover}
 .leg{margin:5mm 0 0;text-align:center;font:800 15pt/1.25 Nunito,sans-serif;max-width:170mm}
+.quadro.conta{height:180mm}.caixa{display:inline-block;width:22mm;height:14mm;border:1.8pt solid #2B3A55;border-radius:3mm;vertical-align:middle;margin:0 2mm}
 .leg small{display:block;font:700 10.5pt Nunito,sans-serif;color:#5B6A86;margin-top:1mm}
 h2{font:800 22pt/1.1 'Baloo 2',sans-serif;margin:2mm 0 1mm;text-align:center}
 h2 small{font-size:12pt;color:#5B6A86}
