@@ -376,6 +376,8 @@ rute:{ robe:['#e8896a','#b8573e'], sash:'#f2c24a', skin:['#e8b48a','#c98f62'], h
   moises:{ robe:['#b8574a','#7e3328'], sash:'#e8c46a', skin:['#e2ab7c','#c48a5a'], hair:'#d8d4cc', beard:true, beardC:'#eeeae2', s:1.04 },
   viajante:{ robe:['#d8c4a0','#a8906a'], sash:'#8a5a34', skin:['#e8b48a','#c98f62'], hair:'#5a3a22', beard:true, beardC:'#5a3a22', s:.96 },
   samaritano:{ robe:['#4aa89a','#2a7a6e'], sash:'#f2c24a', skin:['#c98f62','#a8714a'], hair:'#c86a52', scarf:'#e8846a', beard:true, beardC:'#2a1e14', s:1.02 },
+  samuel:{ robe:['#6a9ad8','#4170b0'], sash:'#f4efe2', skin:['#e8b48a','#c98f62'], hair:'#4a2e1c', s:.62 },
+  eli:{ robe:['#f2ecdc','#cfc4a8'], sash:'#5a7ac8', skin:['#e0aa80','#c08860'], hair:'#e8e4dc', beard:true, beardC:'#f6f2ea', cap:'#ece4d0', s:1.02 },
   noemi:{ robe:['#8f7cb4','#5c4a84'], sash:'#e8d8b0', skin:['#e2b08a','#c08c66'], hair:'#cfcac2', scarf:'#e4dcec', s:.88 },
   boaz:{ robe:['#5486c6','#2c548e'], sash:'#e8b860', skin:['#d8a07a','#b07850'], hair:'#8a6440', beard:true, beardC:'#9a7450', cap:'#f0e2bf', s:1.04 },
 jaco:{ robe:['#8a6ac0','#5a3a8a'], sash:'#e8b860', skin:['#e8b48a','#c98f62'], hair:'#f2efe8', beard:true, scarf:'#c9a878', s:1 },
@@ -697,6 +699,15 @@ const SCENES={
     vChip('🤗 Venham até Jesus · '+n+'/3',8,8); },
 
   // Rute e Boaz — Rute recolhe as espigas no campo dourado; uma cai "de propósito", com brilho
+  // Samuel — à noite, perto da lâmpada de Deus, o menino ouve alguém chamar: "Samuel!"
+  samuel(t){ const L=6, u=t%L, ch=u>1.4&&u<3.8, acordou=u>2.1; vSky('#34325a','#1e1c36'); ctx.fillStyle='#3a3048'; ctx.fillRect(0,162,VW,VH-162);
+    ctx.strokeStyle='rgba(10,10,30,.25)'; ctx.lineWidth=2; for(let x=14;x<VW;x+=30){ ctx.beginPath(); ctx.moveTo(x,0); ctx.quadraticCurveTo(x+4,80,x,160); ctx.stroke(); }
+    glow(100,96,96,'#ffc870',.35); ctx.strokeStyle='#e8b84a'; ctx.lineWidth=3; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(100,160); ctx.lineTo(100,104); ctx.stroke(); for(const r of [9,18,27]){ ctx.beginPath(); ctx.arc(100,104,r,0,Math.PI); ctx.stroke(); }
+    for(const bx of [-27,-18,-9,0,9,18,27]){ ell(100+bx,99,2,3.6,'#ffb030'); ell(100+bx,100,1,1.6,'#fff0a0'); } ctx.fillStyle='#e8b84a'; ctx.fillRect(91,158,18,4);
+    person('eli',36,170,{pose:'sit',s:.42,dir:1}); ctx.fillStyle='#c8a46a'; ctx.fillRect(186,170,96,6); ell(262,166,10,4,'#f2ead8');
+    if(acordou) person('samuel',250,166,{pose:'sit',s:.62,dir:-1,up:true}); else { ctx.save(); ctx.translate(208,155); ctx.rotate(Math.PI/2); person('samuel',0,0,{pose:'sleep',s:.62,dir:-1}); ctx.restore(); ctx.fillStyle='#7aa86a'; ctx.fillRect(196,150,46,20); }
+    if(ch){ const k=Math.min(1,(u-1.4)*2); ctx.save(); ctx.globalAlpha=k; glow(170,70,80,'#fff4c8',.5); ctx.font='800 20px Nunito,system-ui,sans-serif'; ctx.textAlign='center'; ctx.fillStyle='#fff4c8'; ctx.fillText('Samuel!',170,62); ctx.restore(); }
+    vChip('👂 Fala, Senhor!',8,8); },
   rute(t){ vSky('#9fd6f4','#fbeccc'); vCloud(70,26,1.2,.9); vCloud(250,22,1.3,.85); vHills(112,'#d8c878'); vGround(140,'#ecc862','#c89a3a');
     const espiga=(x,y,s,a)=>{ ctx.save(); ctx.translate(x,y); ctx.scale(s,s); ctx.rotate(a||0); ctx.strokeStyle='#b8922e'; ctx.lineWidth=1.6; ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(0,-16); ctx.stroke(); for(let i=0;i<4;i++){ ell(-2,-17-i*3.4,2.2,3,'#f6cf4e',-.4); ell(2,-18-i*3.4,2.2,3,'#e0aa30',.4); } ctx.restore(); };
     for(let i=0;i<34;i++) espiga(4+i*9.6,142+(i%3)*2,1+Math.sin(i)*.1,Math.sin(t*1.5+i)*.08);
@@ -832,6 +843,7 @@ const FILMS=[
   { id:'moises', t:'AT', title:'Moisés e o Mar Aberto', ref:'Êxodo 14', lesson:'Quando parece que não tem saída, Deus abre um caminho. Ele vai na frente e cuida de nós.', game:'O Caminho no Mar' },
   { id:'jose', t:'AT', title:'José e a Túnica Colorida', ref:'Gênesis 37–45', lesson:'Deus esteve com José longe de casa, e José perdoou os irmãos.', game:'A Túnica de José' },
   { id:'jerico', t:'AT', title:'As Muralhas de Jericó', ref:'Josué 6', lesson:'O povo obedeceu a Deus com paciência, e Deus cumpriu a promessa: as muralhas caíram!', game:'As Muralhas de Jericó' },
+  { id:'samuel', t:'AT', title:'Samuel Ouve a Voz de Deus', ref:'1 Samuel 1–3', lesson:'Deus ouve quem ora, e fala com as crianças também: a gente pode dizer “Fala, Senhor!”.', game:'Fala, Senhor!' },
   { id:'davi', t:'AT', title:'Davi e Golias', ref:'1 Samuel 17', lesson:'Deus é maior que qualquer gigante: quem confia nele tem coragem.', game:'A Funda de Davi' },
   { id:'jonas', t:'AT', title:'Jonas e o Grande Peixe', ref:'Jonas 1–4', lesson:'Deus dá uma segunda chance e ama todas as pessoas.', game:'Nade, Jonas!' },
   { id:'rute', t:'AT', title:'Rute e Boaz', ref:'Rute 1–4', lesson:'Rute foi leal, Boaz foi bondoso, e Deus transformou a tristeza em alegria.', game:'O Campo de Boaz' },

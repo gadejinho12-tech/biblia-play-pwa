@@ -143,7 +143,7 @@ body.locked .wrap{visibility:hidden}
 </div>
 <script>
 const $ = id => document.getElementById(id);
-const FILMS=[['criacao','A Criação'],['noe','Noé e a Arca'],['jerico','As Muralhas de Jericó'],['jose','José e a Túnica Colorida'],['moises','Moisés e o Mar Aberto'],['davi','Davi e Golias'],['jonas','Jonas e o Grande Peixe'],['rute','Rute e Boaz'],['ester','Ester, a Rainha Corajosa'],['natal','O Nascimento de Jesus'],['pesca','A Pesca Maravilhosa'],['tempestade','Jesus Acalma a Tempestade'],['ovelha','A Ovelha Perdida'],['filho','O Filho que Voltou'],['paes','Pães e Peixes'],['zaqueu','Zaqueu'],['criancas','Jesus e as Crianças'],['samaritano','O Bom Samaritano']];
+const FILMS=[['criacao','A Criação'],['noe','Noé e a Arca'],['samuel','Samuel Ouve a Voz de Deus'],['jerico','As Muralhas de Jericó'],['jose','José e a Túnica Colorida'],['moises','Moisés e o Mar Aberto'],['davi','Davi e Golias'],['jonas','Jonas e o Grande Peixe'],['rute','Rute e Boaz'],['ester','Ester, a Rainha Corajosa'],['natal','O Nascimento de Jesus'],['pesca','A Pesca Maravilhosa'],['tempestade','Jesus Acalma a Tempestade'],['ovelha','A Ovelha Perdida'],['filho','O Filho que Voltou'],['paes','Pães e Peixes'],['zaqueu','Zaqueu'],['criancas','Jesus e as Crianças'],['samaritano','O Bom Samaritano']];
 const GAMES=[['cacapalavras','Caça-palavras'],['memoria','Jogo da memória'],['quiz','Quiz bíblico']];
 function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 function cfg(){ try{ return JSON.parse(get('bp_cfg')||'{}'); }catch(e){ return {}; } }
