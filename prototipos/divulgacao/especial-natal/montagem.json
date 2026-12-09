@@ -27,11 +27,11 @@
   {
    "segmento": "v-refrao",
    "quadro_ini": 0,
-   "quadros": 684
+   "quadros": 845
   },
   {
    "segmento": "v-fim",
-   "quadro_ini": 684,
+   "quadro_ini": 845,
    "quadros": 179
   }
  ],
@@ -54,11 +54,11 @@
   {
    "segmento": "h-musica",
    "quadro_ini": 4321,
-   "quadros": 2580
+   "quadros": 2536
   },
   {
    "segmento": "h-final",
-   "quadro_ini": 6901,
+   "quadro_ini": 6857,
    "quadros": 392
   }
  ]
