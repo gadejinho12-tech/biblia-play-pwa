@@ -1,7 +1,7 @@
 {
  "_leia": "Tempos (segundos, a partir do começo da música) de cada linha da letra de “O Maior Presente”. Ao trocar a música: ouça a nova faixa e acerte 'ini'/'fim' de cada linha (e 'duracao' é lida do arquivo novo). 'cena' = [linha do SCRIPT de filmes/natal.html, segundo] mostrada a partir daquela linha. 'corte' = linhas (índices) do corte vertical do refrão; 'antes'/'depois' = segundos a mais antes/depois.",
  "arquivo": "especial-natal-musica.wav",
- "duracao": 86.0,
+ "duracao": 84.52,
  "bpm": 120,
  "cenaIntro": [
   8,
@@ -21,8 +21,8 @@
   {
    "parte": "Verso",
    "t": "Lá em Belém, numa noite de paz,",
-   "ini": 8.0,
-   "fim": 12.0,
+   "ini": 7.73,
+   "fim": 12.08,
    "cena": [
     7,
     1.0
@@ -31,8 +31,8 @@
   {
    "parte": "Verso",
    "t": "uma estrela brilhou como nunca brilhou jamais!",
-   "ini": 12.0,
-   "fim": 16.0,
+   "ini": 12.11,
+   "fim": 16.28,
    "cena": [
     15,
     1.0
@@ -40,9 +40,9 @@
   },
   {
    "parte": "Verso",
-   "t": "Maria e José, um cantinho encontrou,",
-   "ini": 16.0,
-   "fim": 20.0,
+   "t": "José e Maria um cantinho acharam,",
+   "ini": 16.31,
+   "fim": 20.2,
    "cena": [
     8,
     0.5
@@ -50,9 +50,9 @@
   },
   {
    "parte": "Verso",
-   "t": "e numa manjedoura o Menino deitou.",
-   "ini": 20.0,
-   "fim": 24.0,
+   "t": "e numa manjedoura o Menino deitaram.",
+   "ini": 20.23,
+   "fim": 23.98,
    "cena": [
     8,
     5.5
@@ -61,8 +61,8 @@
   {
    "parte": "Refrão",
    "t": "Jesus nasceu, Jesus nasceu!",
-   "ini": 24.0,
-   "fim": 28.0,
+   "ini": 24.01,
+   "fim": 28.62,
    "cena": [
     13,
     0.3
@@ -71,8 +71,8 @@
   {
    "parte": "Refrão",
    "t": "O maior presente que Deus nos deu!",
-   "ini": 28.0,
-   "fim": 32.0,
+   "ini": 28.65,
+   "fim": 32.54,
    "cena": [
     17,
     0.5
@@ -81,8 +81,8 @@
   {
    "parte": "Refrão",
    "t": "Bate palminha, canta comigo:",
-   "ini": 32.0,
-   "fim": 36.0,
+   "ini": 32.57,
+   "fim": 36.32,
    "cena": [
     18,
     0.5
@@ -91,8 +91,8 @@
   {
    "parte": "Refrão",
    "t": "Jesus é o Rei, Jesus é amigo!",
-   "ini": 36.0,
-   "fim": 40.0,
+   "ini": 36.35,
+   "fim": 41.08,
    "cena": [
     13,
     3.0
@@ -100,9 +100,9 @@
   },
   {
    "parte": "Verso",
-   "t": "Os pastorzinhos correram pra ver,",
-   "ini": 44.0,
-   "fim": 48.0,
+   "t": "Os anjos cantaram: “Nasceu o Salvador!”",
+   "ini": 41.17,
+   "fim": 45.28,
    "cena": [
     10,
     1.0
@@ -110,9 +110,9 @@
   },
   {
    "parte": "Verso",
-   "t": "os anjos cantavam: “Hoje veio o Salvador!”",
-   "ini": 48.0,
-   "fim": 52.0,
+   "t": "Os pastorzinhos correram com muito amor.",
+   "ini": 45.41,
+   "fim": 48.62,
    "cena": [
     12,
     1.0
@@ -121,8 +121,8 @@
   {
    "parte": "Verso",
    "t": "E os sábios seguiram a estrela no céu,",
-   "ini": 52.0,
-   "fim": 56.0,
+   "ini": 48.65,
+   "fim": 53.38,
    "cena": [
     15,
     2.0
@@ -131,8 +131,8 @@
   {
    "parte": "Verso",
    "t": "trazendo presentes pro Rei de Israel!",
-   "ini": 56.0,
-   "fim": 60.0,
+   "ini": 53.41,
+   "fim": 57.54,
    "cena": [
     16,
     1.0
@@ -141,8 +141,8 @@
   {
    "parte": "Refrão",
    "t": "Jesus nasceu, Jesus nasceu!",
-   "ini": 60.0,
-   "fim": 64.0,
+   "ini": 57.75,
+   "fim": 61.46,
    "cena": [
     17,
     3.0
@@ -151,8 +151,8 @@
   {
    "parte": "Refrão",
    "t": "O maior presente que Deus nos deu!",
-   "ini": 64.0,
-   "fim": 68.0,
+   "ini": 61.49,
+   "fim": 65.56,
    "cena": [
     18,
     3.0
@@ -161,8 +161,8 @@
   {
    "parte": "Refrão",
    "t": "Bate palminha, canta comigo:",
-   "ini": 68.0,
-   "fim": 72.0,
+   "ini": 65.59,
+   "fim": 69.16,
    "cena": [
     13,
     5.0
@@ -171,8 +171,8 @@
   {
    "parte": "Refrão",
    "t": "Jesus é o Rei, Jesus é amigo!",
-   "ini": 72.0,
-   "fim": 76.0,
+   "ini": 69.19,
+   "fim": 76.08,
    "cena": [
     16,
     4.0
@@ -180,9 +180,9 @@
   },
   {
    "parte": "Final",
-   "t": "Bééé! Feliz Natal! 🎄",
-   "ini": 76.0,
-   "fim": 80.0,
+   "t": "Feliz Natal! 🎄",
+   "ini": 79.57,
+   "fim": 83.12,
    "cena": [
     18,
     4.0
