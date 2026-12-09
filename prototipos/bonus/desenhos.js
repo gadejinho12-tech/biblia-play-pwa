@@ -153,6 +153,25 @@ D.zaqueu = () => coracao(400, 420, 1.4) + carinha(400, 400, 150) +
   moeda(200, 870, 46) + moeda(330, 880, 50) + moeda(470, 875, 46) + moeda(600, 880, 50) +
   estrela(120, 160, 34, 15) + estrela(680, 170, 34, 15) + estrela(700, 560, 24, 10) + estrela(100, 560, 24, 10);
 
+// rei feliz: rosto grande com coroa e barba, braços para o alto, sol e coraçõezinhos
+function coroa(cx, y, w){ const h = w*.55; return `<path ${S} d="M${cx-w/2} ${y} L${cx-w/2} ${y-h} L${cx-w/4} ${y-h*.55} L${cx} ${y-h*1.1} L${cx+w/4} ${y-h*.55} L${cx+w/2} ${y-h} L${cx+w/2} ${y} Z"/>` +
+  `<circle ${S} cx="${cx}" cy="${y-h*1.1}" r="${w*.06}"/><circle ${S} cx="${cx-w/2}" cy="${y-h}" r="${w*.05}"/><circle ${S} cx="${cx+w/2}" cy="${y-h}" r="${w*.05}"/>` +
+  `<path ${l5} d="M${cx-w/2} ${y-h*.25} L${cx+w/2} ${y-h*.25}"/>`; }
+D.daniel = () => sol(660, 150, 58) + coracao(130, 200, .35) + coracao(700, 470, .28) + estrela(140, 470, 26, 11) +
+  // corpo (túnica) e braços para o alto
+  `<path ${S} d="M250 975 Q240 700 330 640 L470 640 Q560 700 550 975 Z"/>` +
+  `<path ${L} d="M300 760 Q400 800 500 760"/>` +
+  `<path ${S} d="M335 670 Q250 600 200 460 Q190 430 215 425 Q240 422 250 450 Q290 560 360 620 Z"/>` +
+  `<path ${S} d="M465 670 Q550 600 600 460 Q610 430 585 425 Q560 422 550 450 Q510 560 440 620 Z"/>` +
+  `<circle ${S} cx="222" cy="430" r="26"/><circle ${S} cx="578" cy="430" r="26"/>` +
+  // rosto, barba e coroa
+  `<path ${S} d="M310 470 Q300 640 400 680 Q500 640 490 470 Z"/>` +
+  `<circle ${S} cx="400" cy="430" r="110"/>` +
+  `<path ${S} d="M300 470 Q310 610 400 640 Q490 610 500 470 Q450 520 400 520 Q350 520 300 470 Z"/>` +
+  `<circle cx="362" cy="420" r="11"/><circle cx="438" cy="420" r="11"/>` +
+  `<path ${L} d="M365 470 Q400 500 435 470"/><path ${l5} d="M340 395 q20 -14 40 0 M420 395 q20 -14 40 0"/>` +
+  coroa(400, 345, 190) + grama(965);
+
 function svg(id){ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>${D[id]()}</svg>`; }
 module.exports = { svg, ids: Object.keys(D) };
 if(require.main === module){ // node desenhos.js -> grava gerado/desenhos/<id>.svg
@@ -171,6 +190,8 @@ const ICONES = {
   barco: () => [barco(100, 120, .32), '10 0 180 170'],
   cesto: () => [cesto(100, 110, 150, 80) + pao(70, 100, .5) + pao(130, 100, .5) + pao(100, 82, .5), '10 50 180 150'],
   arvore: () => [`<path ${S} d="M85 190 L90 110 L110 110 L115 190 Z"/><circle ${S} cx="65" cy="85" r="38"/><circle ${S} cx="135" cy="85" r="38"/><circle ${S} cx="100" cy="55" r="45"/>`, '15 5 170 190'],
+  leao: () => [`<circle ${S} cx="100" cy="100" r="78"/>` + [0,1,2,3,4,5,6,7,8,9,10,11].map(i => { const a = i*30*Math.PI/180; return `<circle ${S} cx="${(100+Math.cos(a)*70).toFixed(1)}" cy="${(100+Math.sin(a)*70).toFixed(1)}" r="22"/>`; }).join('') + `<circle ${S} cx="100" cy="100" r="60"/><circle cx="78" cy="92" r="7"/><circle cx="122" cy="92" r="7"/><path ${S} d="M90 112 L110 112 L100 124 Z"/><path ${l5} d="M86 132 Q100 142 114 132"/>`, '0 0 200 200'],
+  rei: () => [`<circle ${S} cx="100" cy="120" r="60"/><path ${S} d="M52 140 Q60 200 100 205 Q140 200 148 140 Q125 160 100 160 Q75 160 52 140 Z"/><circle cx="80" cy="112" r="7"/><circle cx="120" cy="112" r="7"/><path ${l5} d="M84 138 Q100 150 116 138"/>` + coroa(100, 68, 110), '20 0 160 215'],
   lili: () => [`<g transform="translate(-10 -30) scale(1.25)"><g stroke="#000" stroke-width="12" fill="#000"><circle cx="78" cy="112" r="34"/><circle cx="112" cy="96" r="36"/><circle cx="142" cy="116" r="30"/><circle cx="96" cy="138" r="30"/><circle cx="130" cy="140" r="28"/><circle cx="60" cy="132" r="22"/></g><g fill="#fff"><circle cx="78" cy="112" r="34"/><circle cx="112" cy="96" r="36"/><circle cx="142" cy="116" r="30"/><circle cx="96" cy="138" r="30"/><circle cx="130" cy="140" r="28"/><circle cx="60" cy="132" r="22"/></g></g>`, '0 0 200 200'],
 };
 module.exports.icone = (nome) => { const [c, vb] = ICONES[nome](); return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${c}</svg>`; };

@@ -1,0 +1,53 @@
+{
+ "nome": "modelo-daniel",
+ "filme": "daniel",
+ "selo": "💡 Você sabia?",
+ "musica": "caixinha",
+ "fimCartao": "<b>Pais:</b> o filme completo e o jogo estão no Clubinho do Reino 👉 link na bio",
+ "falas": [
+  {
+   "t": "Daniel passou a noite inteira com leões… e acordou sem nenhum arranhão?!",
+   "topo": "Daniel passou a noite inteira com <em>leões</em>… e acordou sem nenhum arranhão?! 🦁",
+   "semLegenda": true,
+   "cena": [19, 1.0],
+   "humor": "susto",
+   "pausa": 0.35,
+   "zoom": 1.3,
+   "foco": "50% 60%"
+  },
+  {
+   "t": "É verdade! Daniel foi colocado na cova dos leões.",
+   "leg": ["É verdade! Daniel foi colocado", "na <em>cova dos leões</em>."],
+   "cena": [14, 2.5],
+   "ref": "Daniel 6:16",
+   "pausa": 0.3,
+   "zoom": 1.35,
+   "foco": "55% 62%"
+  },
+  {
+   "t": "Mas Deus mandou um anjo, e fechou a boca dos leões!",
+   "leg": ["Mas Deus mandou um <em>anjo</em>,", "e fechou a boca dos leões!"],
+   "cena": [19, 3.0],
+   "ref": "Daniel 6:22",
+   "pausa": 0.3,
+   "zoom": 1.4,
+   "foco": "45% 62%"
+  },
+  {
+   "t": "De manhã, Daniel saiu da cova sem nenhum arranhão!",
+   "leg": ["De manhã, Daniel saiu da cova", "<em>sem nenhum arranhão!</em>"],
+   "cena": [20, 1.0],
+   "ref": "Daniel 6:23",
+   "humor": "feliz",
+   "pausa": 0.45,
+   "zoom": 1.35,
+   "foco": "48% 62%"
+  },
+  {
+   "t": "Papai e mamãe: o filme completo e o jogo estão no Clubinho do Reino!",
+   "fim": true,
+   "pais": true
+  }
+ ],
+ "fim_min": 3.0
+}

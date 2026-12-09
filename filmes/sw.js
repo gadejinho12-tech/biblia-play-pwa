@@ -1,6 +1,6 @@
 // Clubinho do Reino Filmes — funciona sem internet depois do primeiro acesso.
 // IMPORTANTE: ao publicar uma versão nova, aumente a VERSAO para os aparelhos baixarem tudo de novo.
-const VERSAO='filmes-v40';
+const VERSAO='filmes-v41';
 const ARQUIVOS=[
   './',
   './ajudante.html',
@@ -12,6 +12,7 @@ const ARQUIVOS=[
   './bonus/davi.png',
   './bonus/jonas.png',
   './bonus/rute.png',
+  './bonus/daniel.png',
   './bonus/natal.png',
   './bonus/tempestade.png',
   './bonus/ovelha.png',
@@ -36,6 +37,7 @@ const ARQUIVOS=[
   './capa-noe.jpg',
   './capa-tempestade.jpg',
   './criacao.html',
+  './daniel.html',
   './davi.html',
   './index.html',
   './jonas.html',
