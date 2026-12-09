@@ -172,6 +172,22 @@ const contarSVG = (n) => { let s = ondas(60, 16, 120) + ondas(690, 16, 120);
   CONTA_POS.slice(0, n).forEach(([x, y, r], i) => { s += `<g transform="rotate(${r} ${x} ${y})${i % 2 ? ` scale(-1 1) translate(${-2*x} 0)` : ''}">${peixe(x, y, .55)}</g>`; });
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 720" width="800" height="720"><rect width="800" height="720" fill="#fff"/>${s}</svg>`; };
 
+// festa na casa do pai: bandeirinhas, mesa com pão e uvas, anel, sandálias, notas musicais e corações
+function nota(x, y, k = 1){ return `<ellipse ${S} cx="${x}" cy="${y}" rx="${22*k}" ry="${16*k}" transform="rotate(-20 ${x} ${y})"/><path ${L} d="M${x+19*k} ${y-6*k} L${x+19*k} ${y-90*k} Q${x+50*k} ${y-70*k} ${x+52*k} ${y-40*k}"/>`; }
+D.filho = () => {
+  let s = `<path ${L} d="M30 120 Q400 260 770 120"/>`;
+  for(let i = 0; i < 9; i++){ const t = (i+.5)/9, x = 30 + t*740, y = 120 + Math.sin(t*Math.PI)*102; s += `<path ${S} d="M${x-30} ${y-4} L${x+30} ${y+4} L${x+4} ${y+62} Z"/>`; }
+  s += nota(130, 360) + nota(650, 330, .9) + coracao(400, 330, .32) + estrela(260, 300, 26, 11) + estrela(560, 420, 22, 9);
+  // anel e sandálias
+  s += `<circle ${S} cx="150" cy="560" r="62"/><circle ${S} cx="150" cy="560" r="40"/><path ${S} d="M122 500 L150 462 L178 500 Z"/>`;
+  s += `<ellipse ${S} cx="610" cy="565" rx="36" ry="78" transform="rotate(-10 610 565)"/><ellipse ${S} cx="700" cy="565" rx="36" ry="78" transform="rotate(10 700 565)"/>` +
+    `<path ${l5} d="M580 540 L640 530 M672 530 L730 540 M582 590 L638 586 M674 586 L728 590"/>`;
+  // mesa com pão, uvas e jarra
+  s += `<rect ${S} x="190" y="770" width="26" height="150" rx="8"/><rect ${S} x="584" y="770" width="26" height="150" rx="8"/><rect ${S} x="150" y="740" width="500" height="44" rx="14"/>`;
+  s += pao(300, 700, .9) + `<ellipse ${S} cx="400" cy="728" rx="70" ry="16"/>` + [[380,700],[410,700],[440,700],[395,672],[425,672],[410,646]].map(([x,y]) => `<circle ${S} cx="${x}" cy="${y}" r="17"/>`).join('');
+  s += `<path ${S} d="M500 735 L490 640 Q520 600 550 640 L560 735 Z"/><path ${L} d="M555 655 q34 10 8 50"/>`;
+  return s + grama(965);
+};
 function svg(id){ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>${D[id]()}</svg>`; }
 module.exports = { svg, ids: Object.keys(D), contar: contarSVG };
 if(require.main === module){ // node desenhos.js -> grava gerado/desenhos/<id>.svg
@@ -190,6 +206,8 @@ const ICONES = {
   barco: () => [barco(100, 120, .32), '10 0 180 170'],
   cesto: () => [cesto(100, 110, 150, 80) + pao(70, 100, .5) + pao(130, 100, .5) + pao(100, 82, .5), '10 50 180 150'],
   arvore: () => [`<path ${S} d="M85 190 L90 110 L110 110 L115 190 Z"/><circle ${S} cx="65" cy="85" r="38"/><circle ${S} cx="135" cy="85" r="38"/><circle ${S} cx="100" cy="55" r="45"/>`, '15 5 170 190'],
+  casa: () => [`<rect ${S} x="30" y="70" width="140" height="110"/><rect ${S} x="20" y="58" width="160" height="16" rx="5"/><path ${S} d="M80 180 L80 130 Q100 105 120 130 L120 180 Z"/><rect ${S} x="45" y="90" width="26" height="28" rx="6"/><rect ${S} x="129" y="90" width="26" height="28" rx="6"/>`, '10 40 180 150'],
+  menino: () => [`<circle ${S} cx="100" cy="110" r="62"/><path ${S} d="M42 96 Q60 40 100 44 Q140 40 158 96 Q130 74 100 76 Q70 74 42 96 Z"/><circle cx="80" cy="112" r="7"/><circle cx="120" cy="112" r="7"/><path ${l5} d="M84 138 Q100 150 116 138"/>`, '28 30 144 150'],
   lili: () => [`<g transform="translate(-10 -30) scale(1.25)"><g stroke="#000" stroke-width="12" fill="#000"><circle cx="78" cy="112" r="34"/><circle cx="112" cy="96" r="36"/><circle cx="142" cy="116" r="30"/><circle cx="96" cy="138" r="30"/><circle cx="130" cy="140" r="28"/><circle cx="60" cy="132" r="22"/></g><g fill="#fff"><circle cx="78" cy="112" r="34"/><circle cx="112" cy="96" r="36"/><circle cx="142" cy="116" r="30"/><circle cx="96" cy="138" r="30"/><circle cx="130" cy="140" r="28"/><circle cx="60" cy="132" r="22"/></g></g>`, '0 0 200 200'],
 };
 module.exports.icone = (nome) => { const [c, vb] = ICONES[nome](); return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${c}</svg>`; };
