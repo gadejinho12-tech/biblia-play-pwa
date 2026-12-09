@@ -47,6 +47,10 @@ ELENCO = {
     'Moisés':       ('pt-BR-AntonioNeural', '-10%', '+0Hz', {'fator': .93}),
     'O povo':       ('pt-BR-AntonioNeural', '+6%', '+0Hz', {'fator': 1.12, 'coro': True}),
     'Menina':       ('pt-BR-ThalitaMultilingualNeural', '-2%', '+0Hz', {'fator': 1.14}),
+    'Professor da lei':   ('pt-BR-AntonioNeural', '+2%', '+0Hz', {'fator': 1.12}),
+    'Viajante':           ('pt-BR-AntonioNeural', '-6%', '+0Hz', {'fator': 1.0}),
+    'Samaritano':         ('pt-BR-AntonioNeural', '-6%', '+0Hz', {'fator': .88}),
+    'Dono da hospedaria': ('pt-BR-AntonioNeural', '+4%', '+0Hz', {'fator': 1.16}),
 }
 HOMENS = ('pt-BR-AntonioNeural', '-2%', '+0Hz', {'fator': 1.03})
 

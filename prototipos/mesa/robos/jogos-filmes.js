@@ -8,6 +8,7 @@
 //   filho <- novo (mesmo jeito da rute: __alvos())
 //   ester <- novo (mesmo jeito da rute: __alvos())
 //   moises <- novo (mesmo jeito da rute: __alvos())
+//   samaritano <- novo (mesmo jeito da rute: __alvos())
 // Cada robô recebe J = { p, T, cdp, toque, vw, vh, alvo(fase, nome, {x,y,r}), nota(texto, 'vermelho'|'amarelo'), foto(nome), dentro(q,m) }.
 // Um filme novo precisa de um robô novo aqui (o resto da mesa já pega o filme sozinho).
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -270,7 +271,7 @@ async function ester(J) {
 }
 
 const ROBOS = {
-  criacao, noe, davi, rute, pesca, filho, ester, moises,
+  criacao, noe, davi, rute, pesca, filho, ester, moises, samaritano,
   natal: roboLaco(AB.natal), jonas: roboLaco(AB.jonas), tempestade: roboLaco(AB.tempestade),
   ovelha: roboFases(FASES.ovelha), paes: roboFases(FASES.paes), zaqueu: roboFases(FASES.zaqueu),
 };

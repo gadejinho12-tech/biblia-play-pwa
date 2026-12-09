@@ -162,6 +162,8 @@ function kitHTML(h){
     <div class="labw"><div class="ini">${h.labirinto[3] ? DES.icone(h.labirinto[3]) : LILI}</div>${labSVG(lab, 100, 14, false)}<div class="fim">${DES.icone(h.labirinto[0])}</div></div>
   // 7. labirinto
   pg.push(`<section class="pag">${topo(h, 'Labirinto')}
+    <h2>${esc(h.labirinto[2] || 'Ajude a Lili a chegar até ' + h.labirinto[1])}</h2><p class="inst">Comece ${h.labirinto[4] || 'na Lili'} e passe o lápis pelo caminho, sem atravessar as paredes.</p>
+    <div class="labw"><div class="ini">${h.labirinto[3] ? DES.icone(h.labirinto[3]) : LILI}</div>${labSVG(lab, 100, 14, false)}<div class="fim">${DES.icone(h.labirinto[0])}</div></div>
     ${rodape(++n, total)}</section>`);
 
   // 8. respostas
