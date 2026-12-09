@@ -28,7 +28,8 @@ def junta_linha(o, t):
     if mo and mt and o.lstrip().startswith('const KB'):
         d = json.loads(mo.group(1)); d.update(json.loads(mt.group(1)))
         return o[:mo.start()] + json.dumps(d, ensure_ascii=False) + o[mo.end():]
-    a, b = itens(o), itens(t)
+    eh_lista = lambda x: re.match(r"\s*(const \w+\s*=\s*)?\[", x) or re.match(r"\s*'\./", x)
+    a, b = (itens(o), itens(t)) if eh_lista(o) and eh_lista(t) else (None, None)
     if a and b:
         return o[:a[1]] + ','.join(uniao(a[0], b[0])) + o[a[2]:]
     return None
@@ -57,8 +58,8 @@ def resolve(txt, nome):
         if len(o) == len(t) and all(junta_linha(a, b) is not None or re.match(r'\s*criacao, ', a) for a, b in zip(o, t)):
             for a, b in zip(o, t):
                 out.append(junta_robos(a, b) if re.match(r'\s*criacao, ', a) else junta_linha(a, b))
-        else:
-            out += o + t
+        else:  # blocos diferentes: os dois, sem repetir as linhas iguais
+            out += o + [x for x in t if x not in o or not x.strip()]
     return ''.join(out)
 
 def junta_mesa(caminho):  # robôs da Mesa: pega o arquivo de cá e acrescenta o robô novo do outro lado

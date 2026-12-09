@@ -188,6 +188,23 @@ D.filho = () => {
   s += `<path ${S} d="M500 735 L490 640 Q520 600 550 640 L560 735 Z"/><path ${L} d="M555 655 q34 10 8 50"/>`;
   return s + grama(965);
 };
+// Ester com a coroa: rosto grande com véu e coroa, manto de rainha, coraçõezinhos e estrelas
+function coroaE(cx, y, w){ const h = w*.5; return `<path ${S} d="M${cx-w/2} ${y} L${cx-w/2} ${y-h} L${cx-w/4} ${y-h*.5} L${cx} ${y-h*1.15} L${cx+w/4} ${y-h*.5} L${cx+w/2} ${y-h} L${cx+w/2} ${y} Z"/>` +
+  `<circle ${S} cx="${cx}" cy="${y-h*1.15}" r="${w*.055}"/><circle ${S} cx="${cx-w/2}" cy="${y-h}" r="${w*.045}"/><circle ${S} cx="${cx+w/2}" cy="${y-h}" r="${w*.045}"/>` +
+  `<circle ${S} cx="${cx}" cy="${y-h*.35}" r="${w*.07}"/><path ${l5} d="M${cx-w/2} ${y-h*.12} L${cx+w/2} ${y-h*.12}"/>`; }
+D.ester = () => estrela(120, 170, 34, 15) + estrela(690, 190, 30, 13) + coracao(120, 520, .28) + coracao(690, 540, .3) +
+  // manto (capa) atrás e vestido
+  `<path ${S} d="M230 975 Q230 760 300 640 L500 640 Q570 760 570 975 Z"/>` +
+  `<path ${S} d="M300 975 Q290 760 340 650 L460 650 Q510 760 500 975 Z"/>` +
+  `<path ${L} d="M320 780 Q400 815 480 780"/><path ${l5} d="M400 815 L400 975"/>` +
+  // véu, rosto, colar e coroa
+  `<path ${S} d="M260 470 Q250 300 400 285 Q550 300 540 470 Q560 600 500 660 L300 660 Q240 600 260 470 Z"/>` +
+  `<circle ${S} cx="400" cy="460" r="115"/>` +
+  `<circle cx="362" cy="450" r="11"/><circle cx="438" cy="450" r="11"/><path ${L} d="M362 505 Q400 535 438 505"/>` +
+  `<path ${l5} d="M335 395 Q365 375 400 380 Q435 375 465 395"/>` +
+  [0,1,2,3,4,5,6].map(i => { const a = (.2 + .6*i/6)*Math.PI; return `<circle ${S} cx="${(400+Math.cos(a)*90).toFixed(1)}" cy="${(600+Math.sin(a)*40).toFixed(1)}" r="12"/>`; }).join('') +
+  coroaE(400, 330, 200);
+
 function svg(id){ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>${D[id]()}</svg>`; }
 module.exports = { svg, ids: Object.keys(D), contar: contarSVG };
 if(require.main === module){ // node desenhos.js -> grava gerado/desenhos/<id>.svg
@@ -208,6 +225,8 @@ const ICONES = {
   arvore: () => [`<path ${S} d="M85 190 L90 110 L110 110 L115 190 Z"/><circle ${S} cx="65" cy="85" r="38"/><circle ${S} cx="135" cy="85" r="38"/><circle ${S} cx="100" cy="55" r="45"/>`, '15 5 170 190'],
   casa: () => [`<rect ${S} x="30" y="70" width="140" height="110"/><rect ${S} x="20" y="58" width="160" height="16" rx="5"/><path ${S} d="M80 180 L80 130 Q100 105 120 130 L120 180 Z"/><rect ${S} x="45" y="90" width="26" height="28" rx="6"/><rect ${S} x="129" y="90" width="26" height="28" rx="6"/>`, '10 40 180 150'],
   menino: () => [`<circle ${S} cx="100" cy="110" r="62"/><path ${S} d="M42 96 Q60 40 100 44 Q140 40 158 96 Q130 74 100 76 Q70 74 42 96 Z"/><circle cx="80" cy="112" r="7"/><circle cx="120" cy="112" r="7"/><path ${l5} d="M84 138 Q100 150 116 138"/>`, '28 30 144 150'],
+  rainha: () => [`<path ${S} d="M40 120 Q35 40 100 34 Q165 40 160 120 Q165 170 140 190 L60 190 Q35 170 40 120 Z"/><circle ${S} cx="100" cy="118" r="50"/><circle cx="83" cy="112" r="6"/><circle cx="117" cy="112" r="6"/><path ${l5} d="M84 138 Q100 150 116 138"/>` + coroaE(100, 66, 90), '20 0 160 200'],
+  reiester: () => [`<circle ${S} cx="100" cy="120" r="60"/><path ${S} d="M52 140 Q60 200 100 205 Q140 200 148 140 Q125 160 100 160 Q75 160 52 140 Z"/><circle cx="80" cy="112" r="7"/><circle cx="120" cy="112" r="7"/><path ${l5} d="M84 138 Q100 150 116 138"/>` + coroaE(100, 68, 110), '20 0 160 215'],
   lili: () => [`<g transform="translate(-10 -30) scale(1.25)"><g stroke="#000" stroke-width="12" fill="#000"><circle cx="78" cy="112" r="34"/><circle cx="112" cy="96" r="36"/><circle cx="142" cy="116" r="30"/><circle cx="96" cy="138" r="30"/><circle cx="130" cy="140" r="28"/><circle cx="60" cy="132" r="22"/></g><g fill="#fff"><circle cx="78" cy="112" r="34"/><circle cx="112" cy="96" r="36"/><circle cx="142" cy="116" r="30"/><circle cx="96" cy="138" r="30"/><circle cx="130" cy="140" r="28"/><circle cx="60" cy="132" r="22"/></g></g>`, '0 0 200 200'],
 };
 module.exports.icone = (nome) => { const [c, vb] = ICONES[nome](); return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${c}</svg>`; };

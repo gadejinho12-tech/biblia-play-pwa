@@ -41,6 +41,9 @@ ELENCO = {
     'Pai':          ('pt-BR-AntonioNeural', '-8%', '+0Hz', {'fator': .9}),
     'Filho mais novo': ('pt-BR-AntonioNeural', '+2%', '+0Hz', {'fator': 1.14}),
     'Irmão mais velho': ('pt-BR-AntonioNeural', '-2%', '+0Hz', {'fator': 1.03}),
+    'Ester':        ('pt-BR-ThalitaMultilingualNeural', '-8%', '+0Hz', None),
+    'Mardoqueu':    ('pt-BR-AntonioNeural', '-6%', '+0Hz', {'fator': .92}),
+    'Rei Xerxes':   ('pt-BR-AntonioNeural', '-12%', '+0Hz', {'fator': .86}),
 }
 HOMENS = ('pt-BR-AntonioNeural', '-2%', '+0Hz', {'fator': 1.03})
 

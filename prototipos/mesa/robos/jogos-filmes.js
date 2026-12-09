@@ -6,6 +6,7 @@
 //   rute <- prototipos/pente-fino/teste-jogos-rute.js
 //   pesca <- novo (mesmo jeito da rute/daniel: __alvos())
 //   filho <- novo (mesmo jeito da rute: __alvos())
+//   ester <- novo (mesmo jeito da rute: __alvos())
 // Cada robô recebe J = { p, T, cdp, toque, vw, vh, alvo(fase, nome, {x,y,r}), nota(texto, 'vermelho'|'amarelo'), foto(nome), dentro(q,m) }.
 // Um filme novo precisa de um robô novo aqui (o resto da mesa já pega o filme sozinho).
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -252,7 +253,7 @@ async function filho(J) {
 }
 
 const ROBOS = {
-  criacao, noe, davi, rute, pesca, filho,
+  criacao, noe, davi, rute, pesca, filho, ester,
   natal: roboLaco(AB.natal), jonas: roboLaco(AB.jonas), tempestade: roboLaco(AB.tempestade),
   ovelha: roboFases(FASES.ovelha), paes: roboFases(FASES.paes), zaqueu: roboFases(FASES.zaqueu),
 };
