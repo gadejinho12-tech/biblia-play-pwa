@@ -661,6 +661,17 @@ const SCENES={
     person('rute',110,182,{pose:'kneel',s:.34,dir:1}); ctx.save(); ctx.translate(70,184); ctx.fillStyle='#a8703a'; ctx.beginPath(); ctx.moveTo(-14,-14); ctx.lineTo(14,-14); ctx.lineTo(10,0); ctx.lineTo(-10,0); ctx.closePath(); ctx.fill(); for(let i=0;i<5;i++) ell(-9+i*4.5,-16,3,2.2,'#f2c94c'); ctx.restore();
     vChip('🌾 O Campo de Boaz',8,8); },
 
+  // Pesca Maravilhosa — toque nos peixinhos para eles entrarem na rede
+  pesca(t){ const L=6, u=t%L, n=Math.min(5,Math.floor(u/1.0)); vSky('#8cd0f2','#e8f4f2'); vCloud(70,26,1.2,.9); vCloud(250,22,1.3,.85); vHills(96,'#a8c89a');
+    ctx.save(); waves(116,3,'#6ab8e0','#1e5a8a',1.4,false); ctx.restore();
+    ctx.save(); ctx.translate(92,140+Math.sin(G*1.6)*2); person('pedro',22,-14,{pose:'hold',s:.3,dir:1}); person('jesus',-24,-16,{pose:'sit',s:.3,dir:1}); vBoat(Math.sin(G)*.03); ctx.restore();
+    ctx.strokeStyle='rgba(250,244,225,.8)'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(150,146); ctx.quadraticCurveTo(176,168,196,150); ctx.lineTo(186,184); ctx.quadraticCurveTo(170,192,156,180); ctx.closePath(); ctx.stroke();
+    const C=['#ff9a5a','#ffd24a','#6ac8f0','#f07aa8','#8ad86a'];
+    for(let i=0;i<n;i++) vFish(160+(i%3)*10,166+(i>>1)*5,.6,C[i],i%2?1:-1);
+    if(n<5){ const fx=[250,226,280,240,270][n], fy=[150,170,165,142,178][n], k=(u%1); vFish(fx,fy-Math.sin(Math.min(1,k*2)*Math.PI)*10,1,C[n],-1); if(k>.55) vTouch(fx+4,fy+4,(k-.55)*2.2); }
+    ctx.save(); waves(188,2,'#5aa8d8','#2a5a8a',2,true); ctx.restore();
+    vChip('🐟 Na rede · '+n+'/5',8,8); },
+
   // Tempestade — deslize o dedo para acalmar o mar
   tempestade(t){ const L=7, u=t%L; const calm=u<3.2?0:Math.min(1,(u-3.2)/1.4)*(u<6.4?1:1-(u-6.4)/.6);
     vSky(mix('#3a4660','#8cc8ef',calm),mix('#6a7690','#e7f4f6',calm)); if(calm<.6){ ctx.save(); ctx.globalAlpha=(1-calm)*.9; vCloud(60,30,1.6,.7); vCloud(200,24,1.8,.65); vCloud(290,40,1.3,.7); ctx.restore(); }
@@ -737,6 +748,7 @@ const FILMS=[
   { id:'jonas', t:'AT', title:'Jonas e o Grande Peixe', ref:'Jonas 1–4', lesson:'Deus dá uma segunda chance e ama todas as pessoas.', game:'Nade, Jonas!' },
   { id:'rute', t:'AT', title:'Rute e Boaz', ref:'Rute 1–4', lesson:'Rute foi leal, Boaz foi bondoso, e Deus transformou a tristeza em alegria.', game:'O Campo de Boaz' },
   { id:'natal', t:'NT', title:'O Nascimento de Jesus', ref:'Lucas 2 · Mateus 2', lesson:'Jesus é o maior presente de Deus para o mundo, porque Deus ama você.', game:'A Estrela de Belém' },
+  { id:'pesca', t:'NT', title:'A Pesca Maravilhosa', ref:'Lucas 5', lesson:'Pedro obedeceu Jesus mesmo cansado, e Jesus deu muito mais do que ele esperava.', game:'A Pesca Maravilhosa' },
   { id:'tempestade', t:'NT', title:'Jesus Acalma a Tempestade', ref:'Marcos 4', lesson:'Jesus tem poder sobre tudo: quando temos medo, podemos chamar por Ele.', game:'Silêncio, Mar!' },
   { id:'ovelha', t:'NT', title:'A Ovelha Perdida', ref:'Lucas 15', lesson:'Para Deus, você é muito importante. Ele nunca desiste de você.', game:'Ache a Ovelhinha!' },
   { id:'paes', t:'NT', title:'Pães e Peixes', ref:'João 6', lesson:'O pouquinho que damos a Jesus vira muito nas mãos dele. Deus cuida de nós.', game:'O Lanche que Não Acaba' },

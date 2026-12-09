@@ -153,8 +153,27 @@ D.zaqueu = () => coracao(400, 420, 1.4) + carinha(400, 400, 150) +
   moeda(200, 870, 46) + moeda(330, 880, 50) + moeda(470, 875, 46) + moeda(600, 880, 50) +
   estrela(120, 160, 34, 15) + estrela(680, 170, 34, 15) + estrela(700, 560, 24, 10) + estrela(100, 560, 24, 10);
 
+// a rede cheia de peixes (Lucas 5:6): saco de rede com malha, boias e peixinhos sorrindo
+const REDE = 'M140 330 Q120 620 280 820 Q400 930 520 820 Q680 620 660 330 Z';
+const PEIXES_REDE = [[290,450,.62,-12],[480,430,.6,10],[380,560,.66,4],[250,620,.56,20],[520,600,.6,-16],[390,720,.58,-6],[300,760,.45,12],[500,760,.48,-10]];
+D.pesca = () => {
+  let s = sol(660, 140, 58) + nuvem(170, 140, .85) + ondas(300, 18, 120);
+  s += `<path ${S} d="${REDE}"/><clipPath id="rd"><path d="${REDE}"/></clipPath><g clip-path="url(#rd)" fill="none" stroke="#000" stroke-width="3">`;
+  for(let k = -800; k < 1000; k += 62) s += `<path d="M${k} 300 L${k+600} 960"/><path d="M${k+600} 300 L${k} 960"/>`;
+  s += `</g>`;
+  for(const [x, y, k, r] of PEIXES_REDE) s += `<g transform="rotate(${r} ${x} ${y})">${peixe(x, y, k)}</g>`;
+  s += `<path ${L} d="${REDE}"/>` + [160, 260, 360, 460, 560, 650].map(x => `<ellipse ${S} cx="${x}" cy="330" rx="26" ry="20"/>`).join('');
+  s += `<g transform="rotate(-35 150 220)">${peixe(150, 220, .42)}</g><g transform="rotate(30 700 400) scale(-1 1) translate(-1400 0)">${peixe(700, 400, .42)}</g>`;
+  return s + ondas(905, 20, 120);
+};
+// "Conte os peixes": n peixinhos espalhados (sem malha por cima, para contar e pintar)
+const CONTA_POS = [[170,170,-10],[400,140,8],[630,180,-6],[260,330,12],[520,320,-14],[150,480,6],[400,470,-4],[650,470,10],[280,600,-8],[540,610,6]];
+const contarSVG = (n) => { let s = ondas(60, 16, 120) + ondas(690, 16, 120);
+  CONTA_POS.slice(0, n).forEach(([x, y, r], i) => { s += `<g transform="rotate(${r} ${x} ${y})${i % 2 ? ` scale(-1 1) translate(${-2*x} 0)` : ''}">${peixe(x, y, .55)}</g>`; });
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 720" width="800" height="720"><rect width="800" height="720" fill="#fff"/>${s}</svg>`; };
+
 function svg(id){ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>${D[id]()}</svg>`; }
-module.exports = { svg, ids: Object.keys(D) };
+module.exports = { svg, ids: Object.keys(D), contar: contarSVG };
 if(require.main === module){ // node desenhos.js -> grava gerado/desenhos/<id>.svg
   const fs = require('fs'), path = require('path'); const dir = path.join(__dirname, 'gerado', 'desenhos'); fs.mkdirSync(dir, { recursive: true });
   for(const id of Object.keys(D)){ fs.writeFileSync(path.join(dir, id + '.svg'), svg(id)); console.log('ok', id); }

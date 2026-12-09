@@ -1,0 +1,53 @@
+{
+ "nome": "modelo-pesca",
+ "filme": "pesca",
+ "selo": "💡 Você sabia?",
+ "musica": "caixinha",
+ "fimCartao": "<b>Pais:</b> o filme completo e o jogo estão no Clubinho do Reino 👉 link na bio",
+ "falas": [
+  {
+   "t": "Eles pescaram a noite toda e não pegaram nada… até Jesus chegar!",
+   "topo": "Eles pescaram a noite toda e <em>não pegaram nada</em>… até Jesus chegar! 🎣",
+   "semLegenda": true,
+   "cena": [2, 4.0],
+   "humor": "susto",
+   "pausa": 0.35,
+   "zoom": 1.3,
+   "foco": "50% 60%"
+  },
+  {
+   "t": "Jesus disse a Pedro: jogue as redes na parte funda!",
+   "leg": ["Jesus disse a Pedro: jogue as redes", "na <em>parte funda</em>!"],
+   "cena": [8, 2.5],
+   "ref": "Lucas 5:4",
+   "pausa": 0.3,
+   "zoom": 1.3,
+   "foco": "55% 60%"
+  },
+  {
+   "t": "Pedro obedeceu, e as redes ficaram tão cheias que começaram a rasgar!",
+   "leg": ["Pedro obedeceu, e as redes ficaram", "<em>tão cheias que começaram a rasgar!</em>"],
+   "cena": [11, 4.5],
+   "ref": "Lucas 5:6",
+   "pausa": 0.3,
+   "zoom": 1.35,
+   "foco": "55% 62%"
+  },
+  {
+   "t": "Foi tanto peixe que encheram dois barcos!",
+   "leg": ["Foi tanto peixe que", "encheram <em>dois barcos!</em>"],
+   "cena": [13, 4.0],
+   "ref": "Lucas 5:7",
+   "humor": "feliz",
+   "pausa": 0.45,
+   "zoom": 1.3,
+   "foco": "50% 62%"
+  },
+  {
+   "t": "Papai e mamãe: o filme completo e o jogo estão no Clubinho do Reino!",
+   "fim": true,
+   "pais": true
+  }
+ ],
+ "fim_min": 3.0
+}
