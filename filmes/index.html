@@ -365,6 +365,8 @@ jonas:{ robe:['#e3b27a','#a8703f'], sash:'#5f9a4c', skin:['#e8b48a','#c98f62'], 
 jesus:{ robe:['#f6f0e0','#d2c6a6'], sash:'#c0483a', skin:['#e3ad79','#c48a5a'], hair:'#6b4423', beard:true, beardC:'#6b4423', longhair:true, s:1 },
 zaqueu:{ robe:['#a86ac8','#6a3a8a'], sash:'#f2c24a', skin:['#e2ab7c','#c48a5a'], hair:'#3a2a1a', beard:true, beardC:'#3a2a1a', cap:'#f2c24a', s:.72 },
 rute:{ robe:['#e8896a','#b8573e'], sash:'#f2c24a', skin:['#e8b48a','#c98f62'], hair:'#3a2a1a', scarf:'#8fcfc9', s:.9 },
+  ester:{ robe:['#a87ad8','#6e4aa8'], sash:'#f2c24a', skin:['#e8b48a','#c98f62'], hair:'#3a2418', scarf:'#f6ecfa', crown:true, s:.92 },
+  xerxes:{ robe:['#3f6ac0','#24408a'], sash:'#f2c24a', skin:['#d8a07a','#b07850'], hair:'#2a1e14', beard:true, beardC:'#2a1e14', crown:true, s:1.08 },
   noemi:{ robe:['#8f7cb4','#5c4a84'], sash:'#e8d8b0', skin:['#e2b08a','#c08c66'], hair:'#cfcac2', scarf:'#e4dcec', s:.88 },
   boaz:{ robe:['#5486c6','#2c548e'], sash:'#e8b860', skin:['#d8a07a','#b07850'], hair:'#8a6440', beard:true, beardC:'#9a7450', cap:'#f0e2bf', s:1.04 },
   trab1:{ robe:['#c9a46a','#8a6a3a'], sash:'#6b4423', skin:['#c98f62','#a8714a'], hair:'#241b14', cap:'#a87848', beard:true, beardC:'#2a1e14', s:.98 },
@@ -661,6 +663,16 @@ const SCENES={
     person('rute',110,182,{pose:'kneel',s:.34,dir:1}); ctx.save(); ctx.translate(70,184); ctx.fillStyle='#a8703a'; ctx.beginPath(); ctx.moveTo(-14,-14); ctx.lineTo(14,-14); ctx.lineTo(10,0); ctx.lineTo(-10,0); ctx.closePath(); ctx.fill(); for(let i=0;i<5;i++) ell(-9+i*4.5,-16,3,2.2,'#f2c94c'); ctx.restore();
     vChip('🌾 O Campo de Boaz',8,8); },
 
+  // Ester — a rainha corajosa chega até o rei, e ele estende o cetro de ouro
+  ester(t){ vSky('#f2e6cc','#e4d2ae'); ctx.fillStyle='#c8b08a'; ctx.fillRect(0,150,VW,60); for(let i=0;i<8;i++){ ctx.fillStyle=i%2? 'rgba(90,138,208,.85)' : 'rgba(250,248,240,.95)'; ctx.beginPath(); ctx.moveTo(i*40,0); ctx.lineTo(i*40+40,0); ctx.quadraticCurveTo(i*40+20,26,i*40,0); ctx.fill(); }
+    for(const cx of [30,290]){ ctx.fillStyle='#f4ecd8'; ctx.fillRect(cx-8,40,16,112); ctx.fillStyle='#e8b84a'; ctx.fillRect(cx-14,34,28,8); }
+    ctx.fillStyle='#7a3a8a'; ctx.beginPath(); ctx.moveTo(130,150); ctx.lineTo(200,150); ctx.lineTo(240,210); ctx.lineTo(90,210); ctx.closePath(); ctx.fill();
+    ctx.fillStyle='#e8b84a'; ctx.beginPath(); ctx.moveTo(72,150); ctx.lineTo(72,96); ctx.quadraticCurveTo(95,70,118,96); ctx.lineTo(118,150); ctx.closePath(); ctx.fill(); ctx.fillStyle='#3f6ac0'; ctx.fillRect(80,100,30,50);
+    person('xerxes',95,168,{pose:'sit',s:.34,dir:1}); const L=6, u=t%L, k=Math.min(1,Math.max(0,(u-1)/1.2)), ex=lerp(270,180,Math.min(1,Math.max(0,(u-2.4)/2)));
+    const a=lerp(-.2,1.2,k), hx=95+22*.34*1.08, hy=168-8*.34*1.08; ctx.save(); ctx.translate(hx,hy); ctx.rotate(a); ctx.strokeStyle='#d89a20'; ctx.lineWidth=3; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(0,-38); ctx.stroke(); ell(0,-42,4.5,4.5,'#f2c24a'); ctx.restore();
+    if(k>=1) vStar4(hx+Math.sin(a)*42,hy-Math.cos(a)*42,5,.5+.5*Math.sin(t*6));
+    person('ester',ex,182,{pose: u>2.4 && u<4.4? 'walk' : 'stand',s:.36,dir:-1}); vChip('👑 A Rainha Corajosa',8,8); },
+
   // Tempestade — deslize o dedo para acalmar o mar
   tempestade(t){ const L=7, u=t%L; const calm=u<3.2?0:Math.min(1,(u-3.2)/1.4)*(u<6.4?1:1-(u-6.4)/.6);
     vSky(mix('#3a4660','#8cc8ef',calm),mix('#6a7690','#e7f4f6',calm)); if(calm<.6){ ctx.save(); ctx.globalAlpha=(1-calm)*.9; vCloud(60,30,1.6,.7); vCloud(200,24,1.8,.65); vCloud(290,40,1.3,.7); ctx.restore(); }
@@ -736,6 +748,7 @@ const FILMS=[
   { id:'davi', t:'AT', title:'Davi e Golias', ref:'1 Samuel 17', lesson:'Deus é maior que qualquer gigante: quem confia nele tem coragem.', game:'A Funda de Davi' },
   { id:'jonas', t:'AT', title:'Jonas e o Grande Peixe', ref:'Jonas 1–4', lesson:'Deus dá uma segunda chance e ama todas as pessoas.', game:'Nade, Jonas!' },
   { id:'rute', t:'AT', title:'Rute e Boaz', ref:'Rute 1–4', lesson:'Rute foi leal, Boaz foi bondoso, e Deus transformou a tristeza em alegria.', game:'O Campo de Boaz' },
+  { id:'ester', t:'AT', title:'Ester, a Rainha Corajosa', ref:'Ester 2–8', lesson:'Ester ficou com medo, mas orou e fez o que era certo. Deus tinha um plano.', game:'A Rainha Corajosa' },
   { id:'natal', t:'NT', title:'O Nascimento de Jesus', ref:'Lucas 2 · Mateus 2', lesson:'Jesus é o maior presente de Deus para o mundo, porque Deus ama você.', game:'A Estrela de Belém' },
   { id:'tempestade', t:'NT', title:'Jesus Acalma a Tempestade', ref:'Marcos 4', lesson:'Jesus tem poder sobre tudo: quando temos medo, podemos chamar por Ele.', game:'Silêncio, Mar!' },
   { id:'ovelha', t:'NT', title:'A Ovelha Perdida', ref:'Lucas 15', lesson:'Para Deus, você é muito importante. Ele nunca desiste de você.', game:'Ache a Ovelhinha!' },
@@ -748,7 +761,7 @@ const GAMES=[
   { id:'quiz', name:'Quiz bíblico', desc:'Perguntas sobre os filmes, com narração.' },
   { id:'arca', name:'Minha Arca', desc:'Troque moedinhas por animais e enfeites.', href:'arca.html', noStars:true },
 ];
-const SOON=[['Daniel na Cova dos Leões','Daniel 6','leao',1],['Moisés e o Mar Aberto','Êxodo 14','mar'],['Ester, a Rainha Corajosa','Ester 4–7','ester']];
+const SOON=[['Daniel na Cova dos Leões','Daniel 6','leao',1],['Moisés e o Mar Aberto','Êxodo 14','mar']];
 const starTxt=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 const TRI='<svg aria-hidden="true"><use href="#tri"/></svg>';
 
@@ -779,7 +792,7 @@ function soonScene(kind){ vSky('#f3dfb8','#fbf3e3'); vHills(120,'#cdbf94'); vGro
   else if(kind==='ester'){ ctx.fillStyle='#c9a46a'; ctx.fillRect(60,60,200,110); ctx.fillStyle='#e8c46a'; for(let i=0;i<5;i++) ctx.fillRect(76+i*40,70,16,100); person('maria',160,178,{pose:'pray',s:.55}); }
   else { ctx.fillStyle='#6a4a2a'; ctx.fillRect(196,70,14,100); ell(204,66,46,34,'#6aa653'); person('povo1',202,104,{pose:'sit',s:.4}); person('jesus',110,178,{pose:'point',s:.5}); } }
 for(const [name,ref,kind,next] of SOON){ const el=document.createElement('article'); el.className='card'+(next?' next':'');
-  el.innerHTML=next? `<div class="thumb"><canvas></canvas></div><div class="body"><span class="nx">Próxima história</span><h3>${name}</h3><div class="meta">${ref} · chega em janeiro</div></div>` : `<div class="thumb"><canvas></canvas></div><div class="body"><h3>${name}</h3><div class="meta">${ref}</div></div>`; $('soon').appendChild(el);
+  el.innerHTML=next? `<div class="thumb"><canvas></canvas></div><div class="body"><span class="nx">Próxima história</span><h3>${name}</h3><div class="meta">${ref} · chega em janeiro</div></div>` : `<div class="thumb"><canvas></canvas></div><div class="body"><h3>${name}</h3><div class="meta">${ref} · em breve</div></div>`; $('soon').appendChild(el);
   const c=el.querySelector('canvas'); requestAnimationFrame(()=>{ const r=c.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,1.6); c.width=Math.round(r.width*dpr); c.height=Math.round(r.height*dpr); ctx=c.getContext('2d'); const k=Math.max(c.width/VW,c.height/VH); ctx.setTransform(k,0,0,k,(c.width-VW*k)/2,(c.height-VH*k)/2); G=1; try{ soonScene(kind); }catch(e){} }); }
 
 // palco: filme em destaque (o primeiro ainda não assistido) e troca sozinho
