@@ -11,6 +11,7 @@ pesca noite:5:.56:.54:600 joelhos:5:auto:0:720
 ester oracao:6:.5:.6:440 cetro:7:auto:0:720
 # moises: capturado com a tela do filme em pé (VW=900 VH=1000)
 moises coluna:1.5:.5:.46:560 chao_seco:5:.5:.44:560
+jose tunica:3:auto:0:720 abraco:5:auto:0:720
 natal estabulo:5:.5:.45:700 anjos_ceu:5:auto:0:720
 tempestade acorda:5:auto:0:720 tempestade_dorme:5:.45:.62:500
 ovelha ombros:5:auto:0:720 falta:5:auto:0:720

@@ -81,3 +81,21 @@ if __name__ == '__main__':
         open(f, 'w', encoding='utf-8').write(s)
         print('ok', f, '(sobrou conflito!)' if '<<<<<<<' in s else '')
 
+
+def junta_pdfs(caminho, ramo):  # gerar-pdfs.js: fica a versão de cá + os acentos novos do outro ramo
+    o = subprocess.check_output(['git', 'show', 'HEAD:' + caminho]).decode(); t = subprocess.check_output(['git', 'show', ramo + ':' + caminho]).decode()
+    m = re.search(r"LEAO:'LEÃO'(.*?) \}, DADOS\.ACENTO\);", t).group(1)
+    for k, v in re.findall(r"(\w+):'([^']*)'", m):
+        if k + ':' not in o and 'ACENTO.' + k not in o: o = re.sub(r"(LEAO:'LEÃO'[^}]*?) \}, DADOS\.ACENTO\);", lambda x: x.group(1) + ", %s:'%s' }, DADOS.ACENTO);" % (k, v), o, count=1)
+    for linha in re.findall(r"^(?:ACENTO\.\w+ = .*|Object\.assign\(ACENTO, .*)$", t, re.M):
+        if linha not in o: o = o.replace('\n/* ---------- caça-palavras', '\n' + linha + '\n\n/* ---------- caça-palavras', 1) if False else re.sub(r"(const ACENTO = [^\n]*\n)", lambda x: x.group(1) + linha + '\n', o, count=1)
+    open(caminho, 'w', encoding='utf-8').write(o); print('ok', caminho)
+
+def junta_robo(caminho, ramo, nome):  # robô da Mesa do outro ramo, inteiro, antes de ROBOS
+    o = subprocess.check_output(['git', 'show', 'HEAD:' + caminho]).decode(); t = subprocess.check_output(['git', 'show', ramo + ':' + caminho]).decode()
+    i = t.index('async function %s(J)' % nome); s = t.rfind('\n}\n', 0, i) + 3; e = t.index('\n}\n', i) + 3
+    o = o.replace('const ROBOS = {', t[s:e].lstrip('\n') + '\nconst ROBOS = {', 1)
+    c = re.search(r'//   ' + nome + r' <-[^\n]*\n', t)
+    if c: o = o.replace('// Cada robô recebe', c.group(0) + '// Cada robô recebe', 1)
+    o = re.sub(r'(const ROBOS = \{\n  [^\n]*?),\n', lambda m: m.group(1) + ', ' + nome + ',\n', o, count=1)
+    open(caminho, 'w', encoding='utf-8').write(o); print('ok', caminho)
