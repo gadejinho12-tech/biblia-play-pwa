@@ -141,9 +141,9 @@ SC.josue_povo = t=>{ LIGHT.dx=-1; LIGHT.rim='#ffe8b8'; LIGHT.rimA=.6; const ep=W
 SC.marcha = t=>{ LIGHT.dx=1; LIGHT.rim='#ffe0b0'; LIGHT.rimA=.6; const ep=W<700, fx=lerp(-60,700,ss(0,11,t));
   if(ep){ cam.x=fx-200; cam.y=-150; cam.z=zc(1.05,260); } else { cam.x=fx-300; cam.y=-160; cam.z=zc(1.0,520); }
   fundoDeserto(1);
-  layer(1,()=>{ chao(); palmeira(-900,-10,1); cidade(200,-30,1.15,{}); palmeira(820,-6,1.1); cortejo(fx,10,{});
-    // silêncio: "shhh" sobre o povo
-    for(let i=0;i<3;i++){ const k=((G*.4+i/3)%1), sx=fx-i*330-60, sy=-130-k*50; ctx.save(); ctx.globalAlpha=Math.sin(k*Math.PI)*.8; ctx.font='800 22px "Baloo 2", Nunito, sans-serif'; ctx.textAlign='center'; ctx.fillStyle='#ffffff'; ctx.strokeStyle='rgba(43,58,85,.45)'; ctx.lineWidth=4; ctx.strokeText('shhh…',sx,sy); ctx.fillText('shhh…',sx,sy); ctx.restore(); } }); };
+  layer(1,()=>{ chao(); palmeira(-900,-10,1); cidade(200,-30,1.15,{}); palmeira(820,-6,1.1); cortejo(fx,10,{soa:true});
+    // o povo marcha calado ("shhh" só sobre o povo); os sacerdotes vão tocando as trombetas (Josué 6:9-10)
+    for(let i=0;i<3;i++){ const k=((G*.4+i/3)%1), sx=fx-i*110-760, sy=-130-k*50; ctx.save(); ctx.globalAlpha=Math.sin(k*Math.PI)*.8; ctx.font='800 22px "Baloo 2", Nunito, sans-serif'; ctx.textAlign='center'; ctx.fillStyle='#ffffff'; ctx.strokeStyle='rgba(43,58,85,.45)'; ctx.lineWidth=4; ctx.strokeText('shhh…',sx,sy); ctx.fillText('shhh…',sx,sy); ctx.restore(); } }); };
 // dias contados no alto da tela (n acesos de tot)
 function contador(n,tot,cor,rot){ const u=Math.max(1,.6*720/innerHeight), vis=Math.min(W,720*innerWidth/innerHeight), gap=Math.min(46*u,(vis-40)/tot), y=innerHeight<=520? (MODE==='game'? H*.86 : H*.8) : H*.16; // celular deitado: a legenda fica em cima
   for(let i=0;i<tot;i++){ const x=W/2+(i-(tot-1)/2)*gap, on=i<n; ell(x,y,15*u,15*u,on? cor : 'rgba(255,255,255,.55)'); if(on){ glow(x,y,30*u,'#fff4cc',.5); ctx.save(); ctx.font='800 '+Math.round(17*u)+'px "Baloo 2", Nunito, sans-serif'; ctx.textAlign='center'; ctx.fillStyle='#5a3a10'; ctx.fillText(String(i+1),x,y+6*u); ctx.restore(); } }
@@ -212,7 +212,7 @@ const SCRIPT=[
   {sc:'plano', vis:2, ...DEUS('Depois, os sacerdotes tocam as trombetas, e todo o povo dá um grito bem forte. As muralhas vão cair! (Josué 6:5)')},
   {sc:'josue_povo', ...JOS('Vamos fazer tudo do jeitinho que Deus mandou!')},
   {card:2},
-  {sc:'marcha', ...N('Todo dia, o povo marchava em volta da cidade, em silêncio. Na frente iam os sacerdotes com as trombetas. (Josué 6:8-10)')},
+  {sc:'marcha', ...N('Todo dia, o povo marchava em volta da cidade, sem falar nada. Os sacerdotes iam tocando as trombetas, na frente da arca de Deus. (Josué 6:8-13)')},
   {sc:'dias', ...MEN('Primeiro dia… segundo… terceiro… quarto, quinto, sexto! (Josué 6:14)')},
   {sc:'sete_voltas', ...N('No sétimo dia, eles deram uma volta, duas, três… até sete voltas! (Josué 6:15)')},
   {card:3},

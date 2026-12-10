@@ -25,8 +25,8 @@
 
 ## Capítulo 4 · Uma família abençoada
 13. **Narradora:** Rute voltou para casa com a cesta cheinha, e Noemi ficou muito feliz! (Rute 2:17-20)
-14. **Narradora:** Depois, Boaz e Rute se casaram, e Deus deu a eles um filhinho chamado Obede. (Rute 4:13)
-15. **Noemi:** Deus não se esqueceu de mim! Agora eu tenho um netinho! (Rute 4:14-16)
+14. **Narradora:** Depois, Boaz e Rute se casaram, e Deus deu a eles um filhinho chamado Obede. (Rute 4:13, 17)
+15. **Noemi:** Deus não se esqueceu de mim! Agora eu tenho um netinho! (Rute 4:16-17)
 16. **Narradora (resumo):** E sabe quem veio dessa família? O rei Davi... e, muito tempo depois, Jesus! (Rute 4:17; Mateus 1:5)
 
 ## Tela de resumo

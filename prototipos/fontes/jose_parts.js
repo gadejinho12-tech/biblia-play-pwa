@@ -253,8 +253,8 @@ const SCRIPT=[
   {sc:'tunica', ...JM('Obrigado, papai! Olha quantas cores!')},
   {sc:'ciume', ...N('Os irmãos ficaram com ciúme de José. (Gênesis 37:4)')},
   {card:1},
-  {sc:'campo', ...IRM('Lá vem o José com aquela túnica! (Gênesis 37:18-19)')},
-  {sc:'buraco', ...N('Os irmãos colocaram José num buraco seco, e depois deixaram uns viajantes levarem José para o Egito, bem longe de casa. (Gênesis 37:24, 28)')},
+  {sc:'campo', ...IRM('Lá vem o José, o sonhador! (Gênesis 37:19)')},
+  {sc:'buraco', ...N('Os irmãos colocaram José num buraco seco, e depois venderam José para uns viajantes, que o levaram para o Egito. (Gênesis 37:24, 28)')},
   {sc:'deus_com', ...N('Mas Deus estava com José, mesmo longe de casa. (Gênesis 39:2)')},
   {card:2},
   {sc:'sonho', ...N('Um dia, o faraó, o rei do Egito, teve um sonho estranho: sete vacas gordas e sete vacas magrinhas. (Gênesis 41:1-4)')},
@@ -263,7 +263,7 @@ const SCRIPT=[
   {card:3},
   {sc:'chegam', ...N('Veio a fome, e os irmãos de José foram ao Egito comprar comida. Eles não reconheceram José! (Gênesis 42:6-8)')},
   {sc:'revela', ...JE('Sou eu, José, o irmão de vocês! Não fiquem tristes. Deus me mandou na frente para salvar a vida de muita gente. (Gênesis 45:4-5)')},
-  {summary:true, sc:'abraco', ...N('José abraçou os irmãos e chorou de alegria. Ele perdoou todos, e a família ficou junta de novo. (Gênesis 45:14-15)')},
+  {summary:true, sc:'abraco', ...N('José abraçou os irmãos e chorou de alegria. Ele perdoou todos. Depois, o papai Jacó também veio, e a família ficou junta de novo! (Gênesis 45:14-15; 46:29; 50:19-21)')},
 ];
 //@@MOOD
 const MOOD={ abertura:[[60,64,67,72],[65,69,72,76],[67,71,74,79],[72,76,79,84]], canaa:[[60,64,67],[65,69,72],[62,65,69],[67,71,74]],

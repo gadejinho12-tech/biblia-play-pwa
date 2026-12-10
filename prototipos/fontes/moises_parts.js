@@ -181,7 +181,7 @@ const N=(t)=>({who:'Narrador',text:t}), MOI=t=>({who:'Moisés',text:t,talk:'mois
 const SCRIPT=[
   {intro:true, sc:'abertura', who:'', text:'', dur:6.6},
   {card:0},
-  {sc:'egito', ...N('O povo de Deus vivia no Egito e trabalhava muito, sem descanso. Deus chamou Moisés para levar o povo para uma terra nova. (Êxodo 13:17-18)')},
+  {sc:'egito', ...N('O povo de Deus vivia no Egito e trabalhava muito, sem descanso. Deus chamou Moisés para levar o povo para uma terra nova. (Êxodo 1:13-14; 3:10)')},
   {sc:'coluna', ...N('De dia, Deus ia na frente numa coluna de nuvem. De noite, numa coluna de fogo, para iluminar o caminho. (Êxodo 13:21)')},
   {sc:'menina', ...MEN('Olha, mamãe! A nuvem de Deus está mostrando o caminho! (Êxodo 13:22)')},
   {card:1},
@@ -190,7 +190,7 @@ const SCRIPT=[
   {sc:'moises_fala', ...MOI('Não tenham medo! Fiquem firmes e vejam o que Deus vai fazer hoje. Deus vai lutar por vocês! (Êxodo 14:13-14)')},
   {card:2},
   {sc:'deus_fala', ...DEUS('Moisés, levante o seu cajado e estenda a mão sobre o mar. (Êxodo 14:16)')},
-  {sc:'mar_abre', ...N('Moisés estendeu a mão, e Deus mandou um vento forte a noite inteira. O mar se abriu em dois, como duas paredes de água! (Êxodo 14:21)')},
+  {sc:'mar_abre', ...N('Moisés levantou o cajado e estendeu a mão sobre o mar. E Deus mandou um vento forte a noite inteira, e o mar se abriu em dois! (Êxodo 14:16, 21-22)')},
   {sc:'chao_seco', ...N('E o chão no meio do mar ficou sequinho! (Êxodo 14:22)')},
   {card:3},
   {sc:'travessia', ...N('O povo atravessou pelo meio do mar, no chão seco: os papais, as mamães, as crianças e até os bichinhos! (Êxodo 14:22)')},

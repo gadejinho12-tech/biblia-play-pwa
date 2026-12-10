@@ -57,7 +57,7 @@ entre('<div class="screen" id="gwin" hidden>', '<div class="screen" id="summary"
     <h1>Samuel ouviu a voz de Deus! 👂</h1>
     <div class="stars" id="gStars">⭐⭐⭐</div>
     <p id="gRes"></p>
-    <div class="verse"><q>Fala, Senhor, pois o teu servo está ouvindo.</q><span>1 Samuel 3:10</span></div>
+    <div class="verse"><q>Fala, Senhor, pois o teu servo está ouvindo.</q><span>1 Samuel 3:9-10</span></div>
     <div class="row"><button class="go" id="gAgain">↻ Jogar de novo</button><button class="ghost" id="gFilm">🎬 Ver o filme</button><a class="ghost" href="index.html">📚 Estante</a></div>
   </div>
 </div>
@@ -72,7 +72,7 @@ entre('<div class="screen" id="summary" hidden>', '\n<script>', '''<div class="s
       <li><span class="ic">🌙</span><div><b>Deus fala com as crianças</b>Deus chamou o menino Samuel pelo nome.</div></li>
       <li><span class="ic">👂</span><div><b>Ouvir a Deus</b>A gente pode dizer, como Samuel: “Fala, Senhor, estou ouvindo!”</div></li>
     </ul>
-    <div class="verse"><q>Fala, Senhor, pois o teu servo está ouvindo.</q><span>1 Samuel 3:10</span></div>
+    <div class="verse"><q>Fala, Senhor, pois o teu servo está ouvindo.</q><span>1 Samuel 3:9-10</span></div>
     <div class="talk"><b>Para conversar em família</b>Como a gente pode ouvir a Deus? (orando, lendo a Bíblia, ouvindo os pais…)</div>
     <div class="row"><button class="go" id="toGame">🎁 Agora é sua vez: jogar!</button><button class="ghost" id="again">↻ Assistir de novo</button><a class="ghost" href="index.html">📚 Estante</a></div>
   </div>
