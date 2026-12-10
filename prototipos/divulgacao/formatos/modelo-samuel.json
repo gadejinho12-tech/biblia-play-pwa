@@ -1,0 +1,74 @@
+{
+ "nome": "modelo-samuel",
+ "filme": "samuel",
+ "selo": "💡 Você sabia?",
+ "musica": "caixinha",
+ "fimCartao": "<b>Pais:</b> o filme completo e o jogo do Samuel estão no Clubinho do Reino",
+ "falas": [
+  {
+   "t": "Um menino ouviu alguém chamar o nome dele, no meio da noite… e era Deus!",
+   "topo": "Um menino ouviu alguém chamar o nome dele, no meio da noite… e era <em>Deus!</em> 🌙",
+   "semLegenda": true,
+   "cena": [
+    11,
+    1.5
+   ],
+   "humor": "susto",
+   "pausa": 0.35,
+   "zoom": 1.5,
+   "foco": "70% 62%"
+  },
+  {
+   "t": "O menino Samuel achou que era o sacerdote Eli, e correu até ele. Três vezes!",
+   "leg": [
+    "O menino Samuel achou que era Eli,",
+    "e correu até ele. <em>Três vezes!</em>"
+   ],
+   "cena": [
+    13,
+    2.0
+   ],
+   "ref": "1 Samuel 3:8",
+   "pausa": 0.3,
+   "zoom": 1.4,
+   "foco": "40% 62%"
+  },
+  {
+   "t": "Então Eli ensinou: diga “Fala, Senhor, pois o teu servo está ouvindo”.",
+   "leg": [
+    "Então Eli ensinou: diga “Fala, Senhor,",
+    "pois o teu servo <em>está ouvindo</em>”."
+   ],
+   "cena": [
+    15,
+    2.0
+   ],
+   "ref": "1 Samuel 3:9",
+   "pausa": 0.3,
+   "zoom": 1.35,
+   "foco": "35% 55%"
+  },
+  {
+   "t": "E Samuel respondeu assim! Deus fala com as crianças também.",
+   "leg": [
+    "E Samuel respondeu assim!",
+    "Deus fala com as <em>crianças</em> também."
+   ],
+   "cena": [
+    18,
+    2.0
+   ],
+   "ref": "1 Samuel 3:10",
+   "humor": "feliz",
+   "pausa": 0.45,
+   "zoom": 1.4,
+   "foco": "55% 62%"
+  },
+  {
+   "t": "Papai e mamãe: o filme completo e o jogo do Samuel estão no Clubinho do Reino!",
+   "fim": true,
+   "pais": true
+  }
+ ],
+ "fim_min": 3.0
+}

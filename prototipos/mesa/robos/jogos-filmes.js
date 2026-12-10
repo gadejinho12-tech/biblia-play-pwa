@@ -4,6 +4,15 @@
 //   natal/jonas/tempestade <- prototipos/pente-fino/teste-jogos-ab.js
 //   ovelha/paes/zaqueu <- prototipos/pente-fino/teste-jogos-ovelha-paes-zaqueu.js
 //   rute <- prototipos/pente-fino/teste-jogos-rute.js
+//   pesca <- novo (mesmo jeito da rute/daniel: __alvos())
+//   filho <- novo (mesmo jeito da rute: __alvos())
+//   ester <- novo (mesmo jeito da rute: __alvos())
+//   moises <- novo (mesmo jeito da rute: __alvos())
+//   samaritano <- novo (mesmo jeito da rute: __alvos())
+//   criancas <- novo: o jogo expõe __alvos() (toques e arrastos da fase atual)
+//   jose <- novo (mesmo jeito da rute/daniel: __alvos())
+//   jerico <- novo (mesmo jeito da rute/daniel: __alvos())
+//   samuel <- novo (mesmo jeito da rute: __alvos())
 // Cada robô recebe J = { p, T, cdp, toque, vw, vh, alvo(fase, nome, {x,y,r}), nota(texto, 'vermelho'|'amarelo'), foto(nome), dentro(q,m) }.
 // Um filme novo precisa de um robô novo aqui (o resto da mesa já pega o filme sozinho).
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -130,6 +139,22 @@ async function rute(J) {
   return true;
 }
 
+// ---------- pesca: o jogo expõe __alvos(). Fase 1: arrasta a rede do barco até a água (3 vezes);
+// fase 2: toca nos peixes que boiam; fase 3: arrasta os 10 peixes para os barcos.
+async function pesca(J) {
+  const { p, T } = J; const NOME = ['rede', 'peixe', 'peixe da rede'];
+  await p.evaluate(() => { window.__alvosC = () => { const a = __alvos(), k = innerHeight / 720; return { tap: (a.tap || []).map(([x, y]) => __v2c(x, y)), drag: (a.drag || []).map(([p, q]) => [__v2c(p[0], p[1]), __v2c(q[0], q[1])]), rCss: a.r * k }; }; });
+  for (let f = 1; f <= 3; f++) { await esperaFase(p, f); await J.foto('fase' + f); let ok = false; const t0 = Date.now();
+    while (Date.now() - t0 < 90000) { const st = await p.evaluate(() => ({ ph: GS.phase, fin: GS.finished })); if (st.ph !== f || st.fin) { ok = true; break; }
+      const a = await p.evaluate(() => __alvosC());
+      for (const q of a.tap) J.alvo(f, NOME[f - 1], { ...q, r: a.rCss }); for (const [q, r] of a.drag) { J.alvo(f, NOME[f - 1] + ' (arrastar)', { ...q, r: a.rCss }); J.alvo(f, 'destino', { ...r, r: null }); }
+      if (a.tap.length) { const q = a.tap[0]; await T.tap(q.x, q.y); }
+      else if (a.drag.length) { const [q, r] = a.drag[0]; await T.drag([q, r], 0, 14); } else await sleep(250);
+      await sleep(180); }
+    if (!ok) { J.nota('A fase ' + f + ' não terminou', 'vermelho'); return false; } }
+  return true;
+}
+
 // ---------- criacao (cnd-teste-criacao.js): arrasta cada criação para o lugar certo
 async function criacao(J) {
   const { p, T } = J; let ok = true;
@@ -217,8 +242,136 @@ async function noe(J) {
   return ok && await p.evaluate(() => !document.getElementById('gwin').hidden);
 }
 
+// ---------- filho: o jogo expõe __alvos() (igual à Rute). Fase 1: toca em cada porquinho solto;
+// fase 2: arrasta o filho pelo caminho, de curva em curva, até a casa; fase 3: arrasta roupa, anel, sandálias e comida.
+async function filho(J) {
+  const { p, T } = J; const NOME = ['porquinho', 'filho', 'item da festa'];
+  await p.evaluate(() => { window.__alvosC = () => { const a = __alvos(), k = innerHeight / 720; return { tap: (a.tap || []).map(([x, y]) => __v2c(x, y)), drag: (a.drag || []).map(([p, q]) => [__v2c(p[0], p[1]), __v2c(q[0], q[1])]), rCss: a.r * k }; }; });
+  for (let f = 1; f <= 3; f++) { await esperaFase(p, f); await J.foto('fase' + f); let ok = false; const t0 = Date.now();
+    while (Date.now() - t0 < 90000) { const st = await p.evaluate(() => ({ ph: GS.phase, fin: GS.finished })); if (st.ph !== f || st.fin) { ok = true; break; }
+      const a = await p.evaluate(() => __alvosC());
+      for (const q of a.tap) J.alvo(f, NOME[f - 1], { ...q, r: a.rCss }); for (const [q, r] of a.drag) { J.alvo(f, NOME[f - 1] + ' (arrastar)', { ...q, r: a.rCss }); J.alvo(f, 'destino', { ...r, r: null }); }
+      if (a.tap.length) { const q = a.tap[0]; await T.tap(q.x, q.y); }
+      else if (a.drag.length) { const [q, r] = a.drag[0]; await T.drag([q, r], 0, 14); } else await sleep(250);
+      await sleep(180); }
+    if (!ok) { J.nota('A fase ' + f + ' não terminou', 'vermelho'); return false; } }
+  return true;
+}
+
+// ---------- ester: o jogo expõe __alvos() (igual à Rute). Fase 1: arrasta coroa, manto e colar até Ester;
+// fase 2: toca nas portas na ordem das cores (depois que elas acendem); fase 3: jogo da memória (toca os pares).
+async function ester(J) {
+  const { p, T } = J; const NOME = ['roupa de rainha', 'porta', 'carta'];
+  await p.evaluate(() => { window.__alvosC = () => { const a = __alvos(), k = innerHeight / 720; return { tap: (a.tap || []).map(([x, y]) => __v2c(x, y)), drag: (a.drag || []).map(([p, q]) => [__v2c(p[0], p[1]), __v2c(q[0], q[1])]), rCss: a.r * k }; }; });
+  for (let f = 1; f <= 3; f++) { await esperaFase(p, f); await J.foto('fase' + f); let ok = false; const t0 = Date.now();
+    while (Date.now() - t0 < 90000) { const st = await p.evaluate(() => ({ ph: GS.phase, fin: GS.finished })); if (st.ph !== f || st.fin) { ok = true; break; }
+      const a = await p.evaluate(() => __alvosC());
+      for (const q of a.tap) J.alvo(f, NOME[f - 1], { ...q, r: a.rCss }); for (const [q, r] of a.drag) { J.alvo(f, NOME[f - 1] + ' (arrastar)', { ...q, r: a.rCss }); J.alvo(f, 'destino', { ...r, r: null }); }
+      if (a.tap.length) { const q = a.tap[0]; await T.tap(q.x, q.y); }
+      else if (a.drag.length) { const [q, r] = a.drag[0]; await T.drag([q, r], 0, 14); } else await sleep(250);
+      await sleep(180); }
+    if (!ok) { J.nota('A fase ' + f + ' não terminou', 'vermelho'); return false; } }
+  return true;
+}
+
+// ---------- moises: o jogo expõe __alvos() (igual à Rute). Fase 1: arrasta o povo até o oásis onde a nuvem parou;
+// fase 2: desliza o dedo de cima para baixo no meio do mar (3 vezes); fase 3: toca em cada pessoa/bichinho que espera na margem.
+async function moises(J) {
+  const { p, T } = J; const NOME = ['povo', 'mar (deslizar)', 'quem espera na margem'];
+  await p.evaluate(() => { window.__alvosC = () => { const a = __alvos(), k = innerHeight / 720; return { tap: (a.tap || []).map(([x, y]) => __v2c(x, y)), drag: (a.drag || []).map(([p, q]) => [__v2c(p[0], p[1]), __v2c(q[0], q[1])]), rCss: a.r * k }; }; });
+  for (let f = 1; f <= 3; f++) { await esperaFase(p, f); await J.foto('fase' + f); let ok = false; const t0 = Date.now();
+    while (Date.now() - t0 < 90000) { const st = await p.evaluate(() => ({ ph: GS.phase, fin: GS.finished })); if (st.ph !== f || st.fin) { ok = true; break; }
+      const a = await p.evaluate(() => __alvosC());
+      for (const q of a.tap) J.alvo(f, NOME[f - 1], { ...q, r: a.rCss }); for (const [q, r] of a.drag) { J.alvo(f, NOME[f - 1] + ' (arrastar)', { ...q, r: a.rCss }); J.alvo(f, 'destino', { ...r, r: null }); }
+      if (a.tap.length) { const q = a.tap[0]; await T.tap(q.x, q.y); }
+      else if (a.drag.length) { const [q, r] = a.drag[0]; await T.drag([q, r], 0, 14); } else await sleep(250);
+      await sleep(180); }
+    if (!ok) { J.nota('A fase ' + f + ' não terminou', 'vermelho'); return false; } }
+  return true;
+}
+
+// ---------- samaritano: o jogo expõe __alvos() (igual à Rute). Fase 1: arrasta a água/pano/curativo até cada dodói;
+// fase 2: toca para o burrinho pular quando chega a pedrinha (se ninguém toca, ele espera); fase 3: toca nos 4 itens do quarto e nas 2 moedas.
+async function samaritano(J) {
+  const { p, T } = J; const NOME = ['água/pano/curativo', 'burrinho', 'quarto e moedas'];
+  await p.evaluate(() => { window.__alvosC = () => { const a = __alvos(), k = innerHeight / 720; return { tap: (a.tap || []).map(([x, y]) => __v2c(x, y)), drag: (a.drag || []).map(([p, q]) => [__v2c(p[0], p[1]), __v2c(q[0], q[1])]), rCss: a.r * k }; }; });
+  for (let f = 1; f <= 3; f++) { await esperaFase(p, f); await J.foto('fase' + f); let ok = false; const t0 = Date.now();
+    while (Date.now() - t0 < 90000) { const st = await p.evaluate(() => ({ ph: GS.phase, fin: GS.finished })); if (st.ph !== f || st.fin) { ok = true; break; }
+      const a = await p.evaluate(() => __alvosC());
+      for (const q of a.tap) J.alvo(f, NOME[f - 1], { ...q, r: a.rCss }); for (const [q, r] of a.drag) { J.alvo(f, NOME[f - 1] + ' (arrastar)', { ...q, r: a.rCss }); J.alvo(f, 'destino', { ...r, r: null }); }
+      if (a.tap.length) { const q = a.tap[0]; await T.tap(q.x, q.y); }
+      else if (a.drag.length) { const [q, r] = a.drag[0]; await T.drag([q, r], 0, 14); } else await sleep(250);
+      await sleep(180); }
+    if (!ok) { J.nota('A fase ' + f + ' não terminou', 'vermelho'); return false; } }
+  return true;
+}
+
+// ---------- jogos que expõem __alvos() = { tap:[[x,y]], drag:[[[x,y],[x,y]]], r } na tela virtual: toca o 1º alvo ou faz o 1º arrasto
+function roboAlvos(NOME) {
+  return async J => { const { p, T } = J;
+    await p.evaluate(() => { window.__alvosC = () => { const a = __alvos(), k = innerHeight / 720; return { tap: (a.tap || []).map(([x, y]) => __v2c(x, y)), drag: (a.drag || []).map(([p, q]) => [__v2c(p[0], p[1]), __v2c(q[0], q[1])]), rCss: a.r * k }; }; });
+    for (let f = 1; f <= 3; f++) { await esperaFase(p, f); await J.foto('fase' + f); let ok = false; const t0 = Date.now();
+      while (Date.now() - t0 < 90000) { const st = await p.evaluate(() => ({ ph: GS.phase, fin: GS.finished })); if (st.ph !== f || st.fin) { ok = true; break; }
+        const a = await p.evaluate(() => __alvosC());
+        for (const q of a.tap) J.alvo(f, NOME[f - 1], { ...q, r: a.rCss }); for (const [q, r] of a.drag) { J.alvo(f, NOME[f - 1] + ' (arrastar)', { ...q, r: a.rCss }); J.alvo(f, 'destino', { ...r, r: null }); }
+        if (a.tap.length) { const q = a.tap[0]; await T.tap(q.x, q.y); }
+        else if (a.drag.length) { const [q, r] = a.drag[0]; await T.drag([q, r], 0, 14); } else await sleep(250);
+        await sleep(180); }
+      if (!ok) { J.nota('A fase ' + f + ' não terminou', 'vermelho'); return false; } }
+    return true; };
+}
+
+// ---------- jose: o jogo expõe __alvos(). Fase 1: toca numa cor e depois nas faixas da túnica;
+// fase 2: arrasta os feixes de trigo para o celeiro; fase 3: toca nos 11 irmãos escondidos no mercado.
+async function jose(J) {
+  const { p, T } = J; const NOME = ['cor / faixa da túnica', 'feixe de trigo', 'irmão escondido'];
+  await p.evaluate(() => { window.__alvosC = () => { const a = __alvos(), k = innerHeight / 720; return { tap: (a.tap || []).map(([x, y]) => __v2c(x, y)), drag: (a.drag || []).map(([p, q]) => [__v2c(p[0], p[1]), __v2c(q[0], q[1])]), rCss: a.r * k }; }; });
+  for (let f = 1; f <= 3; f++) { await esperaFase(p, f); await J.foto('fase' + f); let ok = false; const t0 = Date.now();
+    while (Date.now() - t0 < 90000) { const st = await p.evaluate(() => ({ ph: GS.phase, fin: GS.finished })); if (st.ph !== f || st.fin) { ok = true; break; }
+      const a = await p.evaluate(() => __alvosC());
+      for (const q of a.tap) J.alvo(f, NOME[f - 1], { ...q, r: a.rCss }); for (const [q, r] of a.drag) { J.alvo(f, NOME[f - 1] + ' (arrastar)', { ...q, r: a.rCss }); J.alvo(f, 'destino', { ...r, r: null }); }
+      if (a.tap.length) { const q = a.tap[0]; await T.tap(q.x, q.y); }
+      else if (a.drag.length) { const [q, r] = a.drag[0]; await T.drag([q, r], 0, 14); } else await sleep(250);
+      await sleep(180); }
+    if (!ok) { J.nota('A fase ' + f + ' não terminou', 'vermelho'); return false; } }
+  return true;
+}
+
+// ---------- jerico: o jogo expõe __alvos(). Fase 1: arrasta o povo em volta da cidade (7 voltas);
+// fase 2: toca na trombeta que brilha (7); fase 3: toca no botão do grito até a barra encher.
+async function jerico(J) {
+  const { p, T } = J; const NOME = ['povo', 'trombeta', 'botão do grito'];
+  await p.evaluate(() => { window.__alvosC = () => { const a = __alvos(), k = innerHeight / 720; return { tap: (a.tap || []).map(([x, y]) => __v2c(x, y)), drag: (a.drag || []).map(([p, q]) => [__v2c(p[0], p[1]), __v2c(q[0], q[1])]), rCss: a.r * k }; }; });
+  for (let f = 1; f <= 3; f++) { await esperaFase(p, f); await J.foto('fase' + f); let ok = false; const t0 = Date.now();
+    while (Date.now() - t0 < 90000) { const st = await p.evaluate(() => ({ ph: GS.phase, fin: GS.finished })); if (st.ph !== f || st.fin) { ok = true; break; }
+      const a = await p.evaluate(() => __alvosC());
+      for (const q of a.tap) J.alvo(f, NOME[f - 1], { ...q, r: a.rCss }); for (const [q, r] of a.drag) { J.alvo(f, NOME[f - 1] + ' (arrastar)', { ...q, r: a.rCss }); J.alvo(f, 'destino', { ...r, r: null }); }
+      if (a.tap.length) { const q = a.tap[0]; await T.tap(q.x, q.y); }
+      else if (a.drag.length) { const [q, r] = a.drag[0]; await T.drag([q, r], 0, 14); } else await sleep(250);
+      await sleep(180); }
+    if (!ok) { J.nota('A fase ' + f + ' não terminou', 'vermelho'); return false; } }
+  return true;
+}
+
+// ---------- samuel: o jogo expõe __alvos() (igual à Rute). Fase 1: toca os pontinhos da túnica na ordem;
+// fase 2: arrasta o jarro de azeite até cada lamparina; fase 3: toca no Samuel quando Deus chama e no botão "Fala, Senhor!".
+async function samuel(J) {
+  const { p, T } = J; const NOME = ['pontinho', 'lamparina', 'Samuel'];
+  await p.evaluate(() => { window.__alvosC = () => { const a = __alvos(), k = innerHeight / 720; return { tap: (a.tap || []).map(([x, y]) => __v2c(x, y)), drag: (a.drag || []).map(([p, q]) => [__v2c(p[0], p[1]), __v2c(q[0], q[1])]), rCss: a.r * k }; }; });
+  for (let f = 1; f <= 3; f++) { await esperaFase(p, f); await J.foto('fase' + f); let ok = false; const t0 = Date.now();
+    while (Date.now() - t0 < 120000) { const st = await p.evaluate(() => ({ ph: GS.phase, fin: GS.finished })); if (st.ph !== f || st.fin) { ok = true; break; }
+      const a = await p.evaluate(() => __alvosC());
+      for (const q of a.tap) J.alvo(f, NOME[f - 1], { ...q, r: a.rCss }); for (const [q, r] of a.drag) { J.alvo(f, NOME[f - 1] + ' (arrastar)', { ...q, r: a.rCss }); J.alvo(f, 'destino', { ...r, r: null }); }
+      if (a.tap.length) { const q = a.tap[0]; await T.tap(q.x, q.y); }
+      else if (a.drag.length) { const [q, r] = a.drag[0]; await T.drag([q, r], 0, 14); } else await sleep(250);
+      await sleep(180); }
+    if (!ok) { J.nota('A fase ' + f + ' não terminou', 'vermelho'); return false; } }
+  return true;
+}
+
 const ROBOS = {
-  criacao, noe, davi, rute,
+  criacao, noe, davi, rute, pesca, filho, ester, moises, samaritano, jose, jerico, samuel,
+  criancas: roboAlvos(['criança escondida', 'criancinha', 'botão do rostinho']),
   natal: roboLaco(AB.natal), jonas: roboLaco(AB.jonas), tempestade: roboLaco(AB.tempestade),
   ovelha: roboFases(FASES.ovelha), paes: roboFases(FASES.paes), zaqueu: roboFases(FASES.zaqueu),
 };

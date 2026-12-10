@@ -4,11 +4,24 @@
 #   altura = altura do recorte em unidades do filme (720 = tela toda; com auto, é o mínimo)
 criacao jardim:5:auto:0:720 descanso:5:auto:0:720
 noe arcoiris:4:.5:.5:720 pomba:5:.5:.55:600
+# jerico: capturado com a tela do filme em pé (VW=900 VH=1000), como o daniel
+jerico caem:1.0:.7:.5:300 festa:5:.42:.5:320
 davi golias:5:.58:.55:620 pasto:5:auto:0:720
 jonas porto:5:auto:0:720 tempestade_j:5:auto:0:720
 rute conversa:5:auto:0:720 casa:5:auto:0:720
+pesca noite:5:.56:.54:600 joelhos:5:auto:0:720
+ester oracao:6:.5:.6:440 cetro:7:auto:0:720
+# moises: capturado com a tela do filme em pé (VW=900 VH=1000)
+moises coluna:1.5:.5:.46:560 chao_seco:5:.5:.44:560
+jose tunica:3:auto:0:720 abraco:5:auto:0:720
+samuel tunica:8:auto:0:720 ouvindo:2:auto:0:720
 natal estabulo:5:.5:.45:700 anjos_ceu:5:auto:0:720
 tempestade acorda:5:auto:0:720 tempestade_dorme:5:.45:.62:500
 ovelha ombros:5:auto:0:720 falta:5:auto:0:720
+# filho: capturado com a tela do filme em pé (OW=1600 OH=1950); os porquinhos com recorte manual para o filho caber
+filho porcos:5:.3:.6:560 abraco:5:auto:0:720
 paes agradece:5:auto:0:720 sobras:5:auto:0:720
 zaqueu sobe:5:.5:.5:720 chama:5:auto:0:720
+# samaritano: recorte à mão (a câmera do filme anda nessas cenas)
+samaritano cuida:5:.4:.62:520 curativo:8.2:.33:.62:480
+criancas colo:5:auto:0:720 festa:5:auto:0:720
