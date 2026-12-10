@@ -874,7 +874,7 @@ const HREF=(id,h)=>LOCK(id)? 'assinar.html?de='+id : (h||id+'.html');
 if(BC.ON){ $('acct').hidden=false; if(BC.isSub()){ $('acct').href='entrar.html'; $('acct').innerHTML='👤<span class="lbl"> Minha conta</span>'; } }
 for(const f of FILMS){ const seen=!!get('bp_'+f.id+'_visto'), st=+(get('bp_'+f.id+'_estrelas')||0), lk=LOCK(f.id);
   const el=document.createElement('article'); el.className='card'+(lk?' locked':'');
-  el.innerHTML=`<a class="thumb" href="${HREF(f.id)}" aria-label="${lk?'Assinar para assistir':'Assistir'} ${f.title}"><canvas></canvas><span class="badge ${lk?'lock':(seen?'ok':'')}">${lk?'🔒 Assinantes':(seen?'✓ Assistido':'Novo')}</span><span class="playo">${TRI}</span></a>
+  el.innerHTML=`<a class="thumb" href="${HREF(f.id)}" aria-label="${lk?'Assinar para assistir':'Assistir'} ${f.title}"><canvas></canvas><span class="badge ${lk?'lock':(seen?'ok':'')}">${lk?'🔒 Assinantes':(f.id==='natal'&&BC.ON&&!BC.isSub()?'🎁 Grátis no Natal':(seen?'✓ Assistido':'Novo'))}</span><span class="playo">${TRI}</span></a>
     <div class="body"><h3>${f.title}</h3><div class="meta">${f.ref} · 2 min · 4 capítulos</div>
       <div class="game-line"><span>🎮 ${f.game}<br><span class="st" style="color:${st?'var(--ouro)':'var(--tinta2)'}">${st?starTxt(st):(seen?'Jogo liberado!':'Assista para liberar')}</span></span>
       <a class="mini" href="${HREF(f.id,f.id+'.html#jogo')}" ${seen&&!lk?'':'aria-disabled="true" tabindex="-1"'}>Jogar</a></div></div>`;
