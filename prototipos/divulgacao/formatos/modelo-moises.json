@@ -34,16 +34,16 @@
    "foco": "50% 62%"
   },
   {
-   "t": "Moisés estendeu a mão, e Deus mandou um vento forte. O mar se abriu!",
+   "t": "Moisés levantou o cajado sobre o mar, e Deus mandou um vento forte. O mar se abriu!",
    "leg": [
-    "Moisés estendeu a mão, e Deus",
+    "Moisés levantou o cajado sobre o mar, e Deus",
     "mandou um vento forte. <em>O mar se abriu!</em>"
    ],
    "cena": [
     11,
     2.0
    ],
-   "ref": "Êxodo 14:21",
+   "ref": "Êxodo 14:16, 21",
    "pausa": 0.3,
    "zoom": 1.2,
    "foco": "48% 55%",

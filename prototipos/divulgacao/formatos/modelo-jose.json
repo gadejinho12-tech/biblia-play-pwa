@@ -49,16 +49,16 @@
    "foco": "50% 60%"
   },
   {
-   "t": "Quando os irmãos chegaram, José perdoou todos!",
+   "t": "Depois, José contou quem era e perdoou todos os irmãos!",
    "leg": [
-    "Quando os irmãos chegaram,",
-    "José <em>perdoou todos!</em>"
+    "Depois, José contou quem era",
+    "e <em>perdoou todos os irmãos!</em>"
    ],
    "cena": [
     16,
     5.0
    ],
-   "ref": "Gênesis 45:15",
+   "ref": "Gênesis 45:4-15",
    "humor": "feliz",
    "pausa": 0.3,
    "zoom": 1.3,
