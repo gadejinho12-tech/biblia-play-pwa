@@ -6,40 +6,61 @@
  "fimCartao": "<b>Pais:</b> o filme completo e o jogo estão no Clubinho do Reino 👉 link na bio",
  "falas": [
   {
-   "t": "Dois homens passaram direto… mas o terceiro parou!",
-   "topo": "Dois homens passaram <em>direto</em>… mas o terceiro <em>parou</em>! 💛",
+   "t": "Só um, de três, parou para ajudar?!",
+   "topo": "Só um, de três, <em>parou para ajudar?!</em> 💛",
    "semLegenda": true,
-   "cena": [8, 2.0],
+   "cena": [
+    8,
+    2.0
+   ],
    "humor": "susto",
    "pausa": 0.35,
    "zoom": 1.3,
    "foco": "50% 62%"
   },
   {
-   "t": "Jesus contou: um homem ficou machucado na estrada.",
-   "leg": ["Jesus contou: um homem ficou", "<em>machucado</em> na estrada."],
-   "cena": [7, 1.5],
+   "t": "É verdade! Jesus contou: um homem ficou machucado na estrada.",
+   "leg": [
+    "É verdade! Jesus contou: um homem ficou",
+    "<em>machucado</em> na estrada."
+   ],
+   "cena": [
+    7,
+    1.5
+   ],
    "ref": "Lucas 10:30",
    "pausa": 0.3,
    "zoom": 1.25,
    "foco": "50% 60%"
   },
   {
-   "t": "Um samaritano parou, cuidou dele e levou até uma hospedaria!",
-   "leg": ["Um samaritano <em>parou</em>, cuidou dele", "e levou até uma hospedaria!"],
-   "cena": [11, 2.0],
-   "ref": "Lucas 10:33-34",
+   "t": "Dois passaram direto… mas um samaritano parou e cuidou dele!",
+   "leg": [
+    "Dois passaram direto… mas um samaritano",
+    "<em>parou e cuidou dele!</em>"
+   ],
+   "cena": [
+    11,
+    2.0
+   ],
+   "ref": "Lucas 10:31-34",
    "pausa": 0.3,
    "zoom": 1.3,
    "foco": "45% 62%"
   },
   {
    "t": "E Jesus disse: vá e faça o mesmo!",
-   "leg": ["E Jesus disse:", "<em>vá e faça o mesmo!</em>"],
-   "cena": [17, 2.0],
+   "leg": [
+    "E Jesus disse:",
+    "<em>vá e faça o mesmo!</em>"
+   ],
+   "cena": [
+    17,
+    2.0
+   ],
    "ref": "Lucas 10:37",
    "humor": "feliz",
-   "pausa": 0.45,
+   "pausa": 0.3,
    "zoom": 1.3,
    "foco": "45% 62%"
   },
@@ -49,5 +70,6 @@
    "pais": true
   }
  ],
- "fim_min": 3.0
+ "fim_min": 3.0,
+ "fim_cauda": 0.6
 }

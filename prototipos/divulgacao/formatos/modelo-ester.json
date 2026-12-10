@@ -6,28 +6,43 @@
  "fimCartao": "<b>Pais:</b> o filme completo e o jogo estão no Clubinho do Reino 👉 link na bio",
  "falas": [
   {
-   "t": "Você sabia que ninguém podia falar com o rei sem ser chamado… e Ester foi mesmo assim?",
-   "topo": "Ninguém podia falar com o <em>rei</em> sem ser chamado… e Ester foi mesmo assim?! 👑",
+   "t": "Uma rainha arriscou tudo pelo seu povo?!",
+   "topo": "Uma rainha <em>arriscou tudo</em> pelo seu povo?! 👑",
    "semLegenda": true,
-   "cena": [8, 1.0],
+   "cena": [
+    8,
+    1.0
+   ],
    "humor": "susto",
    "pausa": 0.35,
    "zoom": 1.3,
    "foco": "50% 60%"
   },
   {
-   "t": "Ester orou, e foi até o rei, com o coração batendo forte.",
-   "leg": ["Ester orou, e foi até o rei,", "com o <em>coração batendo forte</em>."],
-   "cena": [11, 3.0],
-   "ref": "Ester 5:1",
+   "t": "É verdade! Ninguém podia ir até o rei sem ser chamado… e Ester foi mesmo assim!",
+   "leg": [
+    "É verdade! Ninguém podia ir até o rei sem ser chamado…",
+    "e Ester <em>foi mesmo assim!</em>"
+   ],
+   "cena": [
+    11,
+    3.0
+   ],
+   "ref": "Ester 4:11; 5:1",
    "pausa": 0.3,
    "zoom": 1.35,
    "foco": "45% 62%"
   },
   {
    "t": "E o rei estendeu o seu cetro de ouro!",
-   "leg": ["E o rei estendeu", "o seu <em>cetro de ouro</em>!"],
-   "cena": [12, 5.5],
+   "leg": [
+    "E o rei estendeu",
+    "o seu <em>cetro de ouro</em>!"
+   ],
+   "cena": [
+    12,
+    5.5
+   ],
    "ref": "Ester 5:2",
    "pausa": 0.3,
    "zoom": 1.35,
@@ -35,11 +50,17 @@
   },
   {
    "t": "Deus usou a coragem de Ester para salvar o seu povo!",
-   "leg": ["Deus usou a coragem de Ester", "para <em>salvar o seu povo!</em>"],
-   "cena": [17, 2.0],
+   "leg": [
+    "Deus usou a coragem de Ester",
+    "para <em>salvar o seu povo!</em>"
+   ],
+   "cena": [
+    17,
+    2.0
+   ],
    "ref": "Ester 8:16-17",
    "humor": "feliz",
-   "pausa": 0.45,
+   "pausa": 0.3,
    "zoom": 1.3,
    "foco": "50% 62%"
   },
@@ -49,5 +70,6 @@
    "pais": true
   }
  ],
- "fim_min": 3.0
+ "fim_min": 3.0,
+ "fim_cauda": 0.6
 }

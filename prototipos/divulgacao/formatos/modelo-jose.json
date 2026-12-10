@@ -6,28 +6,28 @@
  "fimCartao": "<b>Pais:</b> o filme completo e o jogo estão no Clubinho do Reino 👉 link na bio",
  "falas": [
   {
-   "t": "Os irmãos fizeram mal a José… e ele perdoou todos!",
-   "topo": "Os irmãos fizeram mal a José… e ele <em>perdoou todos!</em> 💛",
+   "t": "Vendido pelos próprios irmãos?!",
+   "topo": "Vendido pelos <em>próprios irmãos?!</em> 😮",
    "semLegenda": true,
-   "cena": [4, 3.0],
+   "cena": [
+    4,
+    3.0
+   ],
    "humor": "susto",
    "pausa": 0.35,
    "zoom": 1.3,
    "foco": "55% 60%"
   },
   {
-   "t": "O pai de José deu para ele uma túnica de muitas cores.",
-   "leg": ["O pai de José deu para ele", "uma <em>túnica de muitas cores</em>."],
-   "cena": [3, 2.5],
-   "ref": "Gênesis 37:3",
-   "pausa": 0.3,
-   "zoom": 1.35,
-   "foco": "50% 60%"
-  },
-  {
-   "t": "Os irmãos ficaram com ciúme, e José foi levado para longe, até o Egito.",
-   "leg": ["Os irmãos ficaram com ciúme, e José", "foi levado <em>para longe, até o Egito</em>."],
-   "cena": [7, 6.5],
+   "t": "É verdade! Os irmãos ficaram com ciúme, e José foi levado para o Egito.",
+   "leg": [
+    "É verdade! Os irmãos ficaram com ciúme,",
+    "e José foi levado <em>para o Egito</em>."
+   ],
+   "cena": [
+    7,
+    6.5
+   ],
    "ref": "Gênesis 37:28",
    "pausa": 0.3,
    "zoom": 1.3,
@@ -35,20 +35,32 @@
   },
   {
    "t": "Mas Deus estava com José, e ele cuidou da comida de todo o Egito!",
-   "leg": ["Mas <em>Deus estava com José</em>, e ele", "cuidou da comida de todo o Egito!"],
-   "cena": [12, 3.5],
+   "leg": [
+    "Mas <em>Deus estava com José</em>, e ele",
+    "cuidou da comida de todo o Egito!"
+   ],
+   "cena": [
+    12,
+    3.5
+   ],
    "ref": "Gênesis 39:2; 41:41",
    "pausa": 0.3,
    "zoom": 1.3,
    "foco": "50% 60%"
   },
   {
-   "t": "Quando os irmãos chegaram, José perdoou todos, e a família ficou junta de novo!",
-   "leg": ["Quando os irmãos chegaram, José perdoou todos,", "e a <em>família ficou junta de novo!</em>"],
-   "cena": [16, 5.0],
-   "ref": "Gênesis 45:15",
+   "t": "Depois, José contou quem era e perdoou todos os irmãos!",
+   "leg": [
+    "Depois, José contou quem era",
+    "e <em>perdoou todos os irmãos!</em>"
+   ],
+   "cena": [
+    16,
+    5.0
+   ],
+   "ref": "Gênesis 45:4-15",
    "humor": "feliz",
-   "pausa": 0.45,
+   "pausa": 0.3,
    "zoom": 1.3,
    "foco": "50% 62%"
   },
@@ -58,5 +70,6 @@
    "pais": true
   }
  ],
- "fim_min": 3.0
+ "fim_min": 3.0,
+ "fim_cauda": 0.6
 }
