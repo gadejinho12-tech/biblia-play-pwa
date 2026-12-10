@@ -19,7 +19,7 @@ module.exports = [
     labirinto:['espiga', 'as espigas do campo'],
     palavras:['RUTE','BOAZ','NOEMI','CAMPO','ESPIGAS','CEVADA','BELEM','FAMILIA','BONDADE','DAVI'] },
   { id:'daniel', titulo:'Daniel na Cova dos Leões', ref:'Daniel 6',
-    legendas:['Daniel abria a janela e orava a Deus, três vezes por dia. (Daniel 6:10)', 'Deus mandou o seu anjo e fechou a boca dos leões. (Daniel 6:22)', 'O rei ficou muito feliz: o Deus de Daniel é o Deus vivo! (Daniel 6:23-26)'],
+    legendas:['Daniel orava a Deus, três vezes por dia, com a janela aberta para Jerusalém. (Daniel 6:10)', 'Deus mandou o seu anjo e fechou a boca dos leões. (Daniel 6:22)', 'O rei ficou muito feliz: o Deus de Daniel é o Deus vivo! (Daniel 6:23-26)'],
     labirinto:['leao', 'a cova dos leões', 'Ajude o rei a chegar à cova', 'rei', 'no rei'],
     palavras:['DANIEL','LEAO','ANJO','REI','ORAR','JANELA'],
     perguntas:[['Quantas vezes por dia Daniel orava?', 'Três vezes', 'Uma vez', 'Nenhuma vez'],

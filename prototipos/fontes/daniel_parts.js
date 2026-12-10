@@ -155,7 +155,7 @@ SC.lei = t=>{ LIGHT.dx=1; LIGHT.rim='#fff1c8'; LIGHT.rimA=.6; setCam([0,-130,zc(
 SC.janela = t=>{ LIGHT.dx=1; LIGHT.rim='#fff1c8'; LIGHT.rimA=.65; const ep=W<700; const v8=SCRIPT[P.idx] && SCRIPT[P.idx].talk==='daniel';
   if(ep) setCam([40,-170,zc(1.2,210)],[40,-170,zc(1.3,200)],t/8); else setCam([0,-175,zc(1.25,300)],[20,-170,zc(1.45,250)],t/8); quartoDaniel();
   const hora= v8? .9 : clamp(t/Math.max(6,SCRIPT[P.idx].dur-1),0,1)*.9+.05;
-  const jx=ep? 95 : 120, jw=ep? 150 : 180; layer(1,()=>{ janelaCena(jx,-135,jw,150,hora,ss(0,1,t)); if(!v8 && t<1.3){ /* abre a janela */ }
+  const jx=ep? 95 : 120, jw=ep? 150 : 180; layer(1,()=>{ janelaCena(jx,-135,jw,150,hora,1); /* a janela já ficava aberta, para o lado de Jerusalém (Daniel 6:10) */
     godRays(150,-320,460,.16+.06*Math.sin(G),G,'#fff0c0');
     const ora=v8 || t>2.2; person('daniel',ep? -50 : -20,2,{pose: ora? 'pray' : 'walk',dir:1});
     if(v8) coracoes(10,-150,3); else if(ora) brilhos(0,-120,40,3);
@@ -208,14 +208,14 @@ const N=(t)=>({who:'Narrador',text:t}), DAN=t=>({who:'Daniel',text:t,talk:'danie
 const SCRIPT=[
   {intro:true, sc:'abertura', who:'', text:'', dur:6.6},
   {card:0},
-  {sc:'palacio', ...N('Daniel morava num reino bem grande, a Babilônia. Ele amava a Deus e trabalhava para o rei Dario. (Daniel 6:1-2)')},
+  {sc:'palacio', ...N('Daniel morava na cidade da Babilônia. Ele amava a Deus e trabalhava para o rei Dario, rei dos medos e persas. (Daniel 5:31; 6:1-2)')},
   {sc:'trono', ...REI('Daniel é honesto e trabalha muito bem. Vou colocá-lo para cuidar de todo o meu reino! (Daniel 6:3)')},
   {sc:'inveja', ...N('Mas alguns conselheiros ficaram com inveja e começaram a procurar um erro em Daniel. Não acharam nenhum! (Daniel 6:4)')},
   {sc:'cochicho', ...CON('Já sabemos: Daniel ora ao Deus dele todos os dias. Vamos usar isso! (Daniel 6:5)')},
   {card:1},
   {sc:'pedido', ...CON('Ó rei, faça uma lei: durante trinta dias, ninguém pode orar a nenhum deus, só pedir coisas ao rei! (Daniel 6:7)')},
   {sc:'lei', ...N('O rei não percebeu a armadilha e assinou a lei. (Daniel 6:9)')},
-  {sc:'janela', ...N('Daniel soube da lei, foi para casa, abriu a janela e fez o que fazia sempre: ajoelhou e orou a Deus, três vezes por dia. (Daniel 6:10)')},
+  {sc:'janela', ...N('Daniel soube da lei e foi para o seu quarto, onde a janela ficava aberta para Jerusalém. E fez o que fazia sempre: ajoelhou e orou a Deus, três vezes por dia. (Daniel 6:10)')},
   {sc:'janela', ...DAN('Obrigado, meu Deus, por cuidar de mim. Eu confio no Senhor!')},
   {card:2},
   {sc:'contam', ...N('Os conselheiros viram Daniel orando e correram contar ao rei. O rei ficou muito triste, porque gostava de Daniel. (Daniel 6:11-14)')},
@@ -237,22 +237,22 @@ const MOOD={ abertura:[[60,64,67,72],[65,69,72,76],[67,71,74,79],[72,76,79,84]],
 //@@GAME
 /* ================= JOGO DE RECOMPENSA: A Cova dos Leões (3 fases, cada uma de um jeito) =================
    Fase 1 · A janela de Daniel: o sol passa pelo céu (manhã, meio-dia, tardinha). Quando ele chega, a criança toca na
-            janela para abri-la, e Daniel ajoelha para orar. O sol espera a criança: não tem pressa.
-   Fase 2 · Leões dormindo: arraste a luz do anjo até cada um dos 5 leões que bocejam; ele fecha a boca, deita e dorme.
+            janela (sempre aberta para Jerusalém), e Daniel ajoelha para orar. O sol espera a criança: não tem pressa.
+   Fase 2 · Boca fechada: arraste a luz do anjo até cada um dos 5 leões que bocejam; ele fecha a boca e deita quietinho.
    Fase 3 · A história em ordem: arraste os 4 quadrinhos misturados para os lugares do 1 ao 4.
    Ninguém perde: errar só faz repetir. Tudo em coordenadas da tela (W x H virtuais); se a tela girar, reencaixa. */
 let MODE='film';
 const GS={};
 const NPH=[
   { name:'Fase 1 · A janela de Daniel', voice:['r1','Agora é a sua vez! Fase um: quando o sol chegar, toque na janela, para Daniel orar.'] },
-  { name:'Fase 2 · Leões dormindo', voice:['r2','Fase dois: os leões estão bocejando! Arraste a luz do anjo até cada leão, para ele dormir.'] },
+  { name:'Fase 2 · Boca fechada', voice:['r2','Fase dois: os leões estão bocejando! Arraste a luz do anjo até cada leão, para fechar a boca dele!'] },
   { name:'Fase 3 · A história em ordem', voice:['r3','Fase três: coloque os quadrinhos da história em ordem, do um ao quatro!'] },
 ];
 const U=()=>Math.max(1,.6*720/innerHeight); // alvos com pelo menos ~44px de verdade, mesmo em tela baixa
 const PARADAS=[.14,.5,.86];
 function gameReset(){ GS.badBy=[0,0,0]; loadPhase(1); }
 function loadPhase(n){ Object.assign(GS,{ phase:n, banner:2.8, finished:false, finT:0, ended:false, lw:W, cool:GS.cool||0, fimFala:3.2,
-    sol:.02, parada:0, estado:'anda', espera:(REC_DUR.r1||5)+.4, aberta:0, oraT:0, n1:0, toqueJanela:0,
+    sol:.02, parada:0, estado:'anda', espera:(REC_DUR.r1||5)+.4, aberta:1, oraT:0, n1:0, toqueJanela:0,
     leoes:[], luz:{x:0,y:0}, n2:0, drag:null,
     pecas:[], n3:0 });
   cam.x=0; cam.y=-150; cam.z=1;
@@ -314,7 +314,7 @@ cv.addEventListener('pointermove',e=>{ if(MODE!=='game'||!GS.drag) return; const
 const fimToque=()=>{ if(MODE!=='game') return; const g=GS, d=g.drag; if(!d) return; g.drag=null; const u=U();
   if(d.luz){ let alvo=-1, bd=95*u; g.leoes.forEach((l,i)=>{ const [x,y]=alvoLeao(i); const dd=Math.hypot(g.luz.x-x,g.luz.y-y); if(dd<bd){ bd=dd; alvo=i; } });
     if(alvo<0) return; const l=g.leoes[alvo];
-    if(l.ok){ l.wob=.4; g.badBy[1]+=.34; pluck(55,.06); gsay('r7','Esse leão já está dormindo. Leve a luz para outro leão!'); return; }
+    if(l.ok){ l.wob=.4; g.badBy[1]+=.34; pluck(55,.06); gsay('r7','Esse leão já está de boca fechada. Leve a luz para outro leão!'); return; }
     l.ok=true; g.n2++; hud(); [79,76,72].forEach((m,i)=>pluck(m,.06,i*.14)); luzEmCasa();
     if(g.n2>=5) finishPhase(); else if(g.n2===2) gsay('o4','Muito bem!'); else if(g.n2===4) gsay('r15','Falta só um leão!'); }
   if(d.p){ const p=d.p, L=quadLayout(); let alvo=-1, bd=L.P*.6; for(let i=0;i<4;i++){ const [x,y]=L.slot[i]; const dd=Math.hypot(p.x-x,p.y-y); if(dd<bd){ bd=dd; alvo=i; } }
@@ -324,7 +324,7 @@ const fimToque=()=>{ if(MODE!=='game') return; const g=GS, d=g.drag; if(!d) retu
 addEventListener('pointerup',fimToque); addEventListener('pointercancel',fimToque); // pointercancel (o navegador tomou o toque) conta como soltar
 function finishPhase(){ const g=GS; g.finished=true; g.finT=0; [72,76,79,84].forEach((m,i)=>pluck(m,.08,i*.12));
   if(g.phase===1){ gsay('r10','Três orações! Daniel conversou com Deus o dia todo.',true); g.fimFala=Math.max(3.2,(REC_DUR.r10||3)+.8); }
-  else if(g.phase===2){ gsay('r11','Todos os leões dormiram! Deus cuidou de Daniel.',true); g.fimFala=Math.max(3.2,(REC_DUR.r11||2.5)+.8); }
+  else if(g.phase===2){ gsay('r11','Todos os leões ficaram de boca fechada! Deus cuidou de Daniel.',true); g.fimFala=Math.max(3.2,(REC_DUR.r11||2.5)+.8); }
   else gsay('r9','O Deus de Daniel é o Deus vivo!',true); }
 function gameUpdate(dt){ const g=GS; if(g.lw!==W){ g.lw=W; g.drag=null; if(g.phase===2) luzEmCasa(); if(g.phase===3) pecasEmCasa(); } /* a tela girou: reencaixa */
   if(g.cool>0) g.cool-=dt; if(gsubT>0){ gsubT-=dt; if(gsubT<=0) subEl.classList.remove('on'); } if(g.banner>0) g.banner-=dt;
@@ -335,7 +335,7 @@ function gameUpdate(dt){ const g=GS; if(g.lw!==W){ g.lw=W; g.drag=null; if(g.pha
     if(g.estado==='anda' && g.banner<1.2){ if(g.espera>0) g.espera-=dt; else { const alvo=PARADAS[g.parada]; g.sol=Math.min(alvo,g.sol+dt*.15); if(g.sol>=alvo){ g.estado='espera'; pluck(84,.05); pluck(88,.04,.12);
         if(g.parada===0) gsay('r4','Bom dia! O sol chegou. Toque na janela!',true); else if(g.parada===1) gsay('r16','Meio-dia! Toque na janela de novo.',true); else gsay('r17','De tardinha! Toque na janela mais uma vez.',true); } } }
     if(g.estado==='ora'){ g.oraT+=dt; g.aberta=Math.min(1,g.aberta+dt*2.5); if(g.oraT>3.2){ g.estado='fecha'; } }
-    if(g.estado==='fecha'){ g.aberta=Math.max(0,g.aberta-dt*2.5); if(g.aberta<=0){ g.parada++; if(g.parada>=3){ if(!g.finished) finishPhase(); } else { g.estado='anda'; g.espera=1.2; } } } }
+    if(g.estado==='fecha'){ g.parada++; if(g.parada>=3){ g.estado='fim'; if(!g.finished) finishPhase(); } else { g.estado='anda'; g.espera=1.2; } } }
   if(g.phase===2){ for(const l of g.leoes){ if(l.ok) l.d=Math.min(1,l.d+dt*.9); if(l.wob>0) l.wob-=dt; }
     if(!g.drag){ const [x,y]=luzCasa(); g.luz.x=lerp(g.luz.x,x,.2); g.luz.y=lerp(g.luz.y,y,.2); } }
   if(g.phase===3){ const L=quadLayout(); for(const p of g.pecas){ if(p.wob>0) p.wob-=dt; const arr=g.drag && g.drag.p===p; const [hx,hy]=p.ok? L.slot[p.i] : L.home[p.home];
