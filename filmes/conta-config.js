@@ -19,8 +19,8 @@ window.BP_CONTA = {
   PRECO_ANUAL_MES: 'R$ 12,49',
 
   // O que é grátis (o resto pede assinatura)
-  // Grátis por um período (horário de Brasília). Presente de Natal: o filme do Nascimento de Jesus (e o jogo) de 21 a 27/12.
-  GRATIS_PERIODO: { natal: ['2026-12-21T00:00:00-03:00', '2026-12-28T00:00:00-03:00'] },
+  // Grátis por um período (horário de Brasília). Presente de Natal: o filme do Nascimento de Jesus (e o jogo) de 15 a 27/12 (junto com a estreia do Especial de Natal no YouTube).
+  GRATIS_PERIODO: { natal: ['2026-12-15T00:00:00-03:00', '2026-12-28T00:00:00-03:00'] },
 
   GRATIS: ['criacao', 'ajudante', 'pais', 'marca', 'assinar', 'entrar', 'index', 'privacidade', 'termos'],  // isca: só o filme (e o jogo) da Criação
 };
