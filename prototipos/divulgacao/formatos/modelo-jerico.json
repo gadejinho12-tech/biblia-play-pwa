@@ -6,8 +6,8 @@
  "fimCartao": "<b>Pais:</b> o filme completo e o jogo estão no Clubinho do Reino 👉 link na bio",
  "falas": [
   {
-   "t": "Você sabia que uma muralha enorme caiu… com um grito?",
-   "topo": "Você sabia que uma <em>muralha enorme</em> caiu… com um grito? 🎺",
+   "t": "Uma muralha enorme caiu com um grito?!",
+   "topo": "Uma <em>muralha enorme</em> caiu com um grito?! 🎺",
    "semLegenda": true,
    "cena": [
     2,
@@ -19,10 +19,10 @@
    "foco": "55% 55%"
   },
   {
-   "t": "Deus mandou o povo marchar em volta da cidade de Jericó durante sete dias.",
+   "t": "É verdade! O povo marchou em volta de Jericó durante sete dias.",
    "leg": [
-    "Deus mandou o povo marchar em volta",
-    "da cidade de Jericó durante <em>sete dias</em>."
+    "É verdade! O povo marchou em volta",
+    "de Jericó durante <em>sete dias</em>."
    ],
    "cena": [
     9,
@@ -34,9 +34,9 @@
    "foco": "50% 58%"
   },
   {
-   "t": "No sétimo dia, os sacerdotes tocaram as trombetas e o povo gritou bem forte…",
+   "t": "No sétimo dia, tocaram as trombetas e o povo gritou bem forte…",
    "leg": [
-    "No sétimo dia, os sacerdotes tocaram as trombetas",
+    "No sétimo dia, tocaram as trombetas",
     "e o povo <em>gritou bem forte</em>…"
    ],
    "cena": [
@@ -60,7 +60,7 @@
    ],
    "ref": "Josué 6:20",
    "humor": "feliz",
-   "pausa": 0.45,
+   "pausa": 0.3,
    "zoom": 1.25,
    "foco": "55% 60%"
   },
@@ -70,5 +70,6 @@
    "pais": true
   }
  ],
- "fim_min": 3.0
+ "fim_min": 3.0,
+ "fim_cauda": 0.6
 }

@@ -6,8 +6,8 @@
  "fimCartao": "<b>Pais:</b> o filme completo e o jogo estão no Clubinho do Reino 👉 link na bio",
  "falas": [
   {
-   "t": "Você sabia que o mar se abriu e o chão ficou sequinho?",
-   "topo": "Você sabia que o <em>mar se abriu</em> e o chão ficou sequinho?! 🌊",
+   "t": "Um mar enorme se abriu no meio?!",
+   "topo": "Um <em>mar enorme</em> se abriu no meio?! 🌊",
    "semLegenda": true,
    "cena": [
     12,
@@ -19,9 +19,9 @@
    "foco": "50% 55%"
   },
   {
-   "t": "O povo de Deus estava na beira do mar, e o faraó vinha atrás.",
+   "t": "É verdade! O povo de Deus estava na beira do mar, e o faraó vinha atrás.",
    "leg": [
-    "O povo de Deus estava na <em>beira do mar</em>,",
+    "É verdade! O povo de Deus estava na <em>beira do mar</em>,",
     "e o faraó vinha atrás."
    ],
    "cena": [
@@ -51,10 +51,10 @@
    "jsFim": "SC.mar_abre=window.__ma;"
   },
   {
-   "t": "E todo mundo atravessou no chão sequinho, até os bichinhos!",
+   "t": "E todo mundo atravessou no chão sequinho!",
    "leg": [
-    "E todo mundo atravessou no <em>chão sequinho</em>,",
-    "até os bichinhos!"
+    "E todo mundo atravessou",
+    "no <em>chão sequinho</em>!"
    ],
    "cena": [
     14,
@@ -62,7 +62,7 @@
    ],
    "ref": "Êxodo 14:22",
    "humor": "feliz",
-   "pausa": 0.45,
+   "pausa": 0.3,
    "zoom": 1.25,
    "foco": "50% 55%"
   },
@@ -72,5 +72,6 @@
    "pais": true
   }
  ],
- "fim_min": 3.0
+ "fim_min": 3.0,
+ "fim_cauda": 0.6
 }

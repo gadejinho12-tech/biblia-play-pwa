@@ -6,38 +6,38 @@
  "fimCartao": "<b>Pais:</b> o filme completo e o jogo estão no Clubinho do Reino 👉 link na bio",
  "falas": [
   {
-   "t": "Os discípulos disseram: agora não… mas Jesus disse: deixem as crianças virem!",
-   "topo": "Os discípulos disseram <em>“agora não”</em>… mas Jesus disse: “deixem as crianças virem!” 💛",
+   "t": "Jesus, ocupado demais para as crianças?!",
+   "topo": "Jesus, ocupado demais <em>para as crianças?!</em> 🤔",
    "semLegenda": true,
-   "cena": [
-    7,
-    3.0
-   ],
-   "humor": "susto",
-   "pausa": 0.35,
-   "zoom": 1.25,
-   "foco": "50% 60%"
-  },
-  {
-   "t": "É verdade! As mamães levaram as crianças para Jesus abençoar.",
-   "leg": [
-    "É verdade! As mamães levaram as crianças",
-    "para Jesus <em>abençoar</em>."
-   ],
    "cena": [
     3,
     2.5
    ],
-   "ref": "Marcos 10:13",
-   "pausa": 0.3,
+   "humor": "susto",
+   "pausa": 0.35,
    "zoom": 1.25,
    "foco": "50% 62%"
   },
   {
-   "t": "Jesus ficou chateado com os discípulos, e chamou as crianças para perto dele.",
+   "t": "Os discípulos acharam que sim, e disseram: agora não!",
    "leg": [
-    "Jesus ficou chateado com os discípulos,",
-    "e chamou as crianças <em>para perto dele</em>."
+    "Os discípulos acharam que sim,",
+    "e disseram: <em>“agora não!”</em>"
+   ],
+   "cena": [
+    7,
+    3.0
+   ],
+   "ref": "Marcos 10:13",
+   "pausa": 0.3,
+   "zoom": 1.25,
+   "foco": "50% 60%"
+  },
+  {
+   "t": "Mas Jesus disse: deixem as crianças virem a mim!",
+   "leg": [
+    "Mas Jesus disse: deixem",
+    "as <em>crianças virem a mim!</em>"
    ],
    "cena": [
     11,
@@ -49,10 +49,10 @@
    "foco": "55% 62%"
   },
   {
-   "t": "Ele pegou as crianças no colo, e abençoou cada uma delas!",
+   "t": "E pegou as crianças no colo, e abençoou cada uma!",
    "leg": [
-    "Ele pegou as crianças no <em>colo</em>,",
-    "e abençoou cada uma delas!"
+    "E pegou as crianças no <em>colo</em>,",
+    "e abençoou cada uma!"
    ],
    "cena": [
     14,
@@ -60,7 +60,7 @@
    ],
    "ref": "Marcos 10:16",
    "humor": "feliz",
-   "pausa": 0.45,
+   "pausa": 0.3,
    "zoom": 1.3,
    "foco": "50% 62%"
   },
@@ -70,5 +70,6 @@
    "pais": true
   }
  ],
- "fim_min": 3.0
+ "fim_min": 3.0,
+ "fim_cauda": 0.6
 }
