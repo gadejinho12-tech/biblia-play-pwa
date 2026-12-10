@@ -266,7 +266,7 @@
    "s": "davi",
    "q": "Por que Davi não usou a armadura do rei?",
    "a": [
-    "Era grande e pesada demais",
+    "Ele não estava acostumado com ela",
     "Era feia",
     "Estava quebrada"
    ],
@@ -417,14 +417,14 @@
   },
   {
    "s": "noe",
-   "q": "Quantos de cada animal Noé levou para a arca?",
+   "q": "Quem fechou a porta da arca?",
    "a": [
-    "Um casal: macho e fêmea",
-    "Só os filhotes",
-    "Somente os grandes",
-    "Nenhum, só pessoas"
+    "O próprio Deus",
+    "Noé",
+    "Um vizinho",
+    "Ninguém fechou"
    ],
-   "ref": "Gênesis 6:19-20"
+   "ref": "Gênesis 7:16"
   },
   {
    "s": "noe",

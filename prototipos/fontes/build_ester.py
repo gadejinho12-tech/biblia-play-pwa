@@ -44,7 +44,7 @@ entre('<div class="screen" id="cover">', '<div id="ghud"', '''<div class="screen
   <div class="page cover">
     <div class="eyebrow">Clubinho do Reino · Filmes</div>
     <h1>Ester, a Rainha Corajosa</h1>
-    <p>Ester ficou com medo, mas orou e foi falar com o rei para salvar o seu povo. Deus tinha um plano! Com narração, para assistir em família.</p>
+    <p>Ester ficou com medo, mas jejuou, orou e foi falar com o rei para salvar o seu povo. Deus tinha um plano! Com narração, para assistir em família.</p>
     <button class="go" id="play">▶ Assistir o filme</button>
     <div class="row" style="margin-top:12px"><a class="ghost" href="index.html">📚 Voltar à estante</a></div>
     <div class="meta">Cerca de 2 minutos · 4 capítulos · Ester 2–8<br>Depois do filme: o jogo <b>A Rainha Corajosa</b>, com 3 fases diferentes 🎁</div>
@@ -71,7 +71,7 @@ entre('<div class="screen" id="summary" hidden>', '\n<script>', '''<div class="s
     <h3>O que aprendemos com Ester</h3>
     <ul>
       <li><span class="ic">💪</span><div><b>Coragem</b>Ester ficou com medo, mas fez o que era certo.</div></li>
-      <li><span class="ic">🙏</span><div><b>Orar antes</b>Ester e seu povo oraram antes de ela falar com o rei.</div></li>
+      <li><span class="ic">🙏</span><div><b>Jejuar e orar</b>Ester e seu povo jejuaram e oraram antes de ela falar com o rei.</div></li>
       <li><span class="ic">👑</span><div><b>Deus tem um plano</b>Deus colocou Ester no lugar certo, na hora certa.</div></li>
     </ul>
     <div class="verse"><q>Quem sabe você chegou até aqui para um momento como este?</q><span>Ester 4:14</span></div>

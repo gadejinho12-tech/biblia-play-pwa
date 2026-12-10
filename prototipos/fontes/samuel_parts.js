@@ -193,11 +193,11 @@ const SCRIPT=[
   {card:0},
   {sc:'oracao_ana', ...N('Ana queria muito ter um bebê. Ela foi à casa de Deus e orou, com o coração cheio. (1 Samuel 1:10-11)')},
   {sc:'oracao_ana', ...ANA('Senhor, se me deres um filhinho, ele vai servir a ti a vida inteira. (1 Samuel 1:11)')},
-  {sc:'bebe', ...N('Deus ouviu Ana! Nasceu um menino, e ela deu o nome de Samuel, que quer dizer "Deus ouviu". (1 Samuel 1:20)')},
+  {sc:'bebe', ...N('Deus ouviu Ana! Nasceu um menino! Ana deu o nome de Samuel e disse: "Eu pedi ao Senhor, e Ele me deu!" (1 Samuel 1:20)')},
   {card:1},
   {sc:'chegada', ...N('Quando Samuel cresceu um pouquinho, Ana levou o filho para morar na casa de Deus e ajudar o sacerdote Eli. (1 Samuel 1:24-28)')},
   {sc:'tunica', ...N('Todo ano, Ana fazia uma túnica nova para Samuel e levava para ele. (1 Samuel 2:19)')},
-  {sc:'ajudante', ...ELI('Samuel, você é um bom ajudante. Vá dormir, já é noite. (1 Samuel 3:1)')},
+  {sc:'ajudante', ...ELI('Samuel, você é um bom ajudante. Vá dormir, já é noite. (veja 1 Samuel 3:1)')},
   {card:2},
   {sc:'noite', ...N('De noite, a lamparina de Deus ainda estava acesa. Samuel estava deitado, quando ouviu: (1 Samuel 3:3-4)')},
   {sc:'chamado', ...DEUS('Samuel! (1 Samuel 3:4)')},
@@ -207,7 +207,7 @@ const SCRIPT=[
   {sc:'conselho', ...ELI('Se chamar de novo, diga: "Fala, Senhor, pois o teu servo está ouvindo." (1 Samuel 3:9)')},
   {card:3},
   {sc:'chamado2', ...DEUS('Samuel! Samuel! (1 Samuel 3:10)')},
-  {sc:'ouvindo', ...SAM('Fala, Senhor, pois o teu servo está ouvindo! (1 Samuel 3:10)')},
+  {sc:'ouvindo', ...SAM('Fala, Senhor, pois o teu servo está ouvindo! (1 Samuel 3:9-10)')},
   {summary:true, sc:'cresceu', ...N('Samuel cresceu, e Deus estava com ele. Ele sempre ouvia a voz de Deus e contava ao povo o que Deus dizia. (1 Samuel 3:19-20)')},
 ];
 //@@MOOD
@@ -221,7 +221,7 @@ const MOOD={ abertura:[[57,60,64,69],[53,57,60,65],[55,59,62,67],[60,64,67,72]],
 /* ================= JOGO DE RECOMPENSA: Fala, Senhor! (3 fases, cada uma de um jeito) =================
    Fase 1 · A túnica de Samuel: toque nos pontinhos, na ordem (ou passe o dedo), para costurar a túnica. (Ligar pontos.)
    Fase 2 · As lamparinas: arraste o óleo até as 5 lamparinas apagadas, e elas acendem. (Arrastar.)
-   Fase 3 · Quem chamou?: ouve-se "Samuel!"; toque no Samuel para ele levantar e responder; na 3ª vez, toque em "Fala, Senhor!". (Ouvir e responder.)
+   Fase 3 · Quem chamou?: ouve-se "Samuel!"; toque no Samuel para ele levantar e responder; na 4ª vez, toque em "Fala, Senhor!". (Ouvir e responder.)
    Sem relógio e ninguém perde: errar só faz repetir. Tudo em coordenadas da tela (W x H virtuais); se a tela girar, reencaixa. */
 let MODE='film';
 const GS={};
@@ -242,7 +242,7 @@ function loadPhase(n){ Object.assign(GS,{ phase:n, banner:2.8, finished:false, f
   if(n===2){ GS.lamps=[0,1,2,3,4].map(i=>({i,acesa:0,wob:0})); [GS.jx,GS.jy]=jarroCasa(); }
   if(n===3){ GS.est='espera'; GS.estT=-(REC_DUR.r3||5)-.4; }
   $('gAn').textContent=NPH[n-1].name.split(' · ')[0]; hud(); gsay(NPH[n-1].voice[0],NPH[n-1].voice[1],true); }
-function hud(){ const g=GS, n=g.phase; $('gGol').textContent = n===1? ('🧵 '+(g.feitos-1)+' / '+(NP-1)) : (n===2? ('🪔 '+g.n2+' / 5') : ('👂 '+g.n3+' / 3')); }
+function hud(){ const g=GS, n=g.phase; $('gGol').textContent = n===1? ('🧵 '+(g.feitos-1)+' / '+(NP-1)) : (n===2? ('🪔 '+g.n2+' / 5') : ('👂 '+g.n3+' / 4')); }
 let gsubT=0;
 function gsay(key,text,force,who){ if(!force && GS.cool>0) return; GS.cool=5; speak({rec:key,text}); whoEl.textContent=who||'Narradora'; txtEl.textContent=text; subEl.classList.add('on'); gsubT=Math.max(2.2,(REC_DUR[key]||2)+.6); }
 // falas gravadas do próprio filme (Deus, Samuel e Eli), tocadas no jogo
@@ -278,17 +278,17 @@ function samPos(){ const Q=quarto(), k=ease(clamp(GS.sk,0,1)), ax=Q.eli[0]+(ep()
 function samCentro(){ const Q=quarto(); return [Q.mat[0]+6*Q.ms, Q.mat[1]-26*Q.ms]; }
 const RS=()=>Math.max(64,RMIN()*1.4);
 function botao(){ const [v0,v1,vw]=vis(); const h=Math.max(84,RMIN()*2.2), w=Math.min(vw*.8,Math.max(330,h*3.8)); return { x:W/2, y:H*(ep()? .17 : (deitado()? .3 : .28)), w, h }; }
-function novaRodada(){ const g=GS; g.rodada++; g.est='chama'; g.estT=0; g.durE=Math.max(1.8,falaFilme(g.rodada<3? 'v08' : 'v13')+.6); }
+function novaRodada(){ const g=GS; g.rodada++; g.est='chama'; g.estT=0; g.durE=Math.max(1.8,falaFilme(g.rodada<4? 'v08' : 'v13')+.6); }
 function p3Update(dt){ const g=GS; g.estT+=dt;
   if(g.est==='espera'){ if(g.estT>0 && g.banner<=0) novaRodada(); }
-  else if(g.est==='chama'){ if(g.estT>g.durE){ g.estT=0; if(g.rodada<3){ g.est='acorda'; if(g.rodada===1) gsay('q1','Quem chamou? Toque no Samuel!',true); } else { g.est='botao'; gsay('q2','Agora é com você: toque no botão Fala, Senhor!',true); } } }
+  else if(g.est==='chama'){ if(g.estT>g.durE){ g.estT=0; if(g.rodada<4){ g.est='acorda'; if(g.rodada===1) gsay('q1','Quem chamou? Toque no Samuel!',true); } else { g.est='botao'; gsay('q2','Agora é com você: toque no botão Fala, Senhor!',true); } } }
   else if(g.est==='corre'){ g.sk=Math.min(1,g.sk+dt/1.8); if(g.sk>=1){ g.est='samfala'; g.estT=0; g.durE=falaFilme('v09')+.3; } }
   else if(g.est==='samfala'){ if(g.estT>g.durE){ g.est='elifala'; g.estT=0; g.durE=falaFilme('v10')+.3; } }
-  else if(g.est==='elifala'){ if(g.estT>g.durE){ g.estT=0; if(g.rodada===2){ g.est='conselho'; g.durE=falaFilme('v12')+.4; } else g.est='volta'; } }
+  else if(g.est==='elifala'){ if(g.estT>g.durE){ g.estT=0; if(g.rodada===3){ g.est='conselho'; g.durE=falaFilme('v12')+.4; } else g.est='volta'; } }
   else if(g.est==='conselho'){ if(g.estT>g.durE){ g.est='volta'; g.estT=0; } }
   else if(g.est==='volta'){ g.sk=Math.max(0,g.sk-dt/1.8); if(g.sk<=0){ g.n3++; hud(); g.est='dorme'; g.estT=0; pluck(76,.05); } }
   else if(g.est==='dorme'){ if(g.estT>1.6) novaRodada(); }
-  else if(g.est==='responde'){ if(g.estT>g.durE){ g.n3=3; hud(); finishPhase(); } } }
+  else if(g.est==='responde'){ if(g.estT>g.durE){ g.n3=4; hud(); finishPhase(); } } }
 
 function alvosJogo(){ const g=GS; // (para os testes) onde tocar/arrastar agora, em coordenadas da tela virtual
   if(g.phase===1){ if(g.finished || g.feitos>=NP) return { tap:[], r:RP() }; return { tap:[pontoXY(g.feitos)], r:RP() }; }
@@ -386,7 +386,7 @@ function desenhaFase3(){ const g=GS, Q=quarto(); LIGHT.dx=-1; LIGHT.rim='#ffd890
   if(!fora && !eliAcordado) samuelZzz(Q.eli[0]-20*Q.es,Q.eli[1]-80*Q.es,.6);
   // a voz que chama (para quem não ouve bem: a palavra aparece também)
   if(g.est==='chama'){ const k=Math.min(1,g.estT*2), sx=Q.lamp[0], sy=Q.lamp[1]-170*Q.ls; glow(sx,sy,240,'#fff4c8',.35*k); samuelOndas(sx,sy,Q.mat[0],Q.mat[1]-30*Q.ms,k);
-    samuelGrito(g.rodada<3? 'Samuel!' : 'Samuel! Samuel!',W/2,H*(deitado()? .4 : (ep()? .17 : .22)),ep()? 40 : 54,k); }
+    samuelGrito(g.rodada<4? 'Samuel!' : 'Samuel! Samuel!',W/2,H*(deitado()? .4 : (ep()? .17 : .22)),ep()? 40 : 54,k); }
   if(g.est==='acorda'){ const [cx,cy]=samCentro(), R=RS(); ctx.save(); ctx.globalAlpha=.5+.3*Math.sin(G*5); ctx.strokeStyle='#fff7d0'; ctx.lineWidth=5; ctx.setLineDash([12,10]); ctx.beginPath(); ctx.arc(cx,cy,R*(1+.06*Math.sin(G*5)),0,7); ctx.stroke(); ctx.restore(); interrog(cx-30*Q.ms,cy-46*Q.ms,1,1); }
   if(g.est==='botao'){ const b=botao(), pul=1+.04*Math.sin(G*5); ctx.save(); ctx.translate(b.x,b.y); ctx.scale(pul,pul); glow(0,0,b.w*.7,'#fff0c0',.35); ctx.fillStyle=vgrad(-b.h/2,b.h/2,[[0,'#f6cf6a'],[1,'#d89a30']]); rr(-b.w/2,-b.h/2,b.w,b.h,b.h/2); ctx.fill(); ctx.strokeStyle='#fff7d0'; ctx.lineWidth=4; rr(-b.w/2+3,-b.h/2+3,b.w-6,b.h-6,b.h/2-3); ctx.stroke();
     ctx.font='800 '+Math.round(b.h*.42)+'px "Baloo 2", Nunito, sans-serif'; ctx.textAlign='center'; ctx.fillStyle='#ffffff'; ctx.strokeStyle='rgba(90,50,10,.4)'; ctx.lineWidth=5; ctx.strokeText('👂 Fala, Senhor!',0,b.h*.15); ctx.fillText('👂 Fala, Senhor!',0,b.h*.15); ctx.restore(); }

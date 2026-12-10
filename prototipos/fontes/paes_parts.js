@@ -70,7 +70,7 @@ const SCRIPT=[
   {sc:'menino', ...JES('Mandem todo mundo sentar na grama. (João 6:10)')},
   {sc:'sentar', ...N('Havia muita grama verde naquele lugar. E todos se sentaram: eram uns cinco mil homens, fora as mulheres e as crianças.')},
   {card:2},
-  {sc:'agradece', ...N('Jesus pegou os pães, olhou para o céu e agradeceu a Deus. (João 6:11)')},
+  {sc:'agradece', ...N('Jesus pegou os pães, olhou para o céu e agradeceu a Deus. (João 6:11; Marcos 6:41)')},
   {sc:'reparte', ...N('Depois, Ele repartiu os pães e os peixes. Os discípulos entregavam... e a comida não acabava!')},
   {sc:'satisfeitos', ...N('Todos comeram, comeram... até ficarem satisfeitos.')},
   {card:3},

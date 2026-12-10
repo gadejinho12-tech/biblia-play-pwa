@@ -174,13 +174,13 @@ const SCRIPT=[
   {sc:'conselho', ...MAR('Ester, só você pode ajudar. Fale com o rei! Quem sabe Deus colocou você no palácio justamente para um momento como este! (Ester 4:14)')},
   {sc:'portas', ...EST('Mas ninguém pode entrar para falar com o rei sem ser chamado… (Ester 4:11)')},
   {card:2},
-  {sc:'oracao', ...EST('Vamos orar por três dias. Depois eu vou falar com o rei, mesmo com medo. (Ester 4:16)')},
+  {sc:'oracao', ...EST('Vamos jejuar e orar por três dias, sem comer nem beber. Depois eu vou falar com o rei, mesmo com medo. (Ester 4:16)')},
   {sc:'corredor', ...N('No terceiro dia, Ester vestiu sua roupa de rainha e foi até o rei, com o coração batendo forte. (Ester 5:1)')},
   {sc:'cetro', ...N('O rei olhou para Ester… e estendeu o seu cetro de ouro. Ela podia se aproximar! (Ester 5:2)')},
   {sc:'cetro', ...REI('O que você deseja, rainha Ester? (Ester 5:3)')},
   {card:3},
   {sc:'banquete', ...EST('Ó rei, um homem mau quer fazer mal ao meu povo. Por favor, salve a minha família! (Ester 7:3-4)')},
-  {sc:'banquete', ...REI('Ninguém vai fazer mal ao seu povo. Eu vou proteger vocês! (Ester 8:7-8)')},
+  {sc:'banquete', ...REI('Escrevam uma nova lei em meu nome, para o seu povo poder se defender! (Ester 8:8-11)')},
   {summary:true, sc:'festa', ...N('O povo de Ester ficou salvo, e todos fizeram uma grande festa de alegria, agradecendo a Deus. (Ester 8:16-17)')},
 ];
 //@@MOOD

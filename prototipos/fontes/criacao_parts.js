@@ -97,7 +97,7 @@ const CH=[ 'No princípio', 'Um mundo cheio de cores', 'Peixes, aves e animais',
 const N=(t)=>({who:'Narrador',text:t}), DEUS=t=>({who:'Deus',text:t});
 const SCRIPT=[
   {card:0},
-  {sc:'escuro', ...N('No comecinho de tudo, não existia nada. Só escuridão... e silêncio. Mas Deus já estava lá! E o Espírito de Deus pairava sobre as águas. (Gênesis 1:1-2)')},
+  {sc:'escuro', ...N('No comecinho de tudo, Deus criou o céu e a terra. Tudo era escuro... e silencioso. E o Espírito de Deus pairava sobre as águas. (Gênesis 1:1-2)')},
   {sc:'luz', ...DEUS('Haja luz! (Gênesis 1:3)')},
   {sc:'luz', ...N('E a luz apareceu! Que lindo! Deus viu que a luz era boa. Ele separou a luz da escuridão. A luz, Ele chamou de dia. E a escuridão, de noite. Esse foi o primeiro dia.')},
   {sc:'ceu', ...N('No segundo dia, Deus abriu o céu, bem lá no alto. Um céu azulzinho, por cima das águas. (Gênesis 1:6-8)')},

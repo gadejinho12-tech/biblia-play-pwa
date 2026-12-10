@@ -127,8 +127,8 @@ const SCRIPT=[
   {sc:'proposito', ...N('E Boaz pediu, baixinho, aos trabalhadores: deixem cair umas espigas a mais, de propósito, para ela pegar! (Rute 2:16)')},
   {card:3},
   {sc:'casa', ...N('Rute voltou para casa com a cesta cheinha, e Noemi ficou muito feliz! (Rute 2:17-20)')},
-  {sc:'familia', ...N('Depois, Boaz e Rute se casaram, e Deus deu a eles um filhinho chamado Obede. (Rute 4:13)')},
-  {sc:'neto', ...NOE('Deus não se esqueceu de mim! Agora eu tenho um netinho! (Rute 4:14-16)')},
+  {sc:'familia', ...N('Depois, Boaz e Rute se casaram, e Deus deu a eles um filhinho chamado Obede. (Rute 4:13, 17)')},
+  {sc:'neto', ...NOE('Deus não se esqueceu de mim! Agora eu tenho um netinho! (Rute 4:16-17)')},
   {summary:true, sc:'estrela', ...N('E sabe quem veio dessa família? O rei Davi... e, muito tempo depois, Jesus! (Rute 4:17; Mateus 1:5)')},
 ];
 //@@MOOD

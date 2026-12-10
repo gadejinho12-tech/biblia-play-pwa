@@ -45,8 +45,8 @@ function sombra(x,y,s,ph,a,leva){ if(a<=0) return; ctx.save(); ctx.globalAlpha=a
 function trouxa(x,y,s){ ctx.save(); ctx.translate(x,y); ctx.scale(s,s); shade(0,-12,16,13,'#c9a46a','#8a6a3a'); ctx.strokeStyle='#6b4423'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(-6,-24); ctx.lineTo(0,-20); ctx.lineTo(6,-24); ctx.stroke(); ctx.restore(); }
 // objetos do cuidado
 function jarro(x,y,s,rot){ ctx.save(); ctx.translate(x,y); ctx.rotate(rot||0); ctx.scale(s,s); softShadow(0,2,18,.2); shade(0,-16,15,16,'#d88a5a','#a85e32'); ctx.fillStyle='#c0743e'; rr(-7,-40,14,12,4); ctx.fill(); ell(0,-40,9,3,'#8a4a22');
-  ctx.strokeStyle='#a85e32'; ctx.lineWidth=3.5; ctx.beginPath(); ctx.arc(13,-22,7,-1.3,1.3); ctx.stroke(); ell(-4,-22,3,7,'rgba(255,255,255,.25)'); ell(0,-14,10,2.2,'rgba(90,150,210,.55)'); ctx.restore(); }
-function gotas(x0,y0,x1,y1,a){ if(a<=0) return; for(let i=0;i<4;i++){ const k=((G*1.6+i/4)%1); ctx.save(); ctx.globalAlpha=a*(1-k*.4); ell(lerp(x0,x1,k),lerp(y0,y1,k)+k*k*6,2.6,3.6,'#7ec0f0'); ctx.restore(); } }
+  ctx.strokeStyle='#a85e32'; ctx.lineWidth=3.5; ctx.beginPath(); ctx.arc(13,-22,7,-1.3,1.3); ctx.stroke(); ell(-4,-22,3,7,'rgba(255,255,255,.25)'); ell(0,-14,10,2.2,'rgba(214,170,40,.6)'); ctx.restore(); }
+function gotas(x0,y0,x1,y1,a){ if(a<=0) return; for(let i=0;i<4;i++){ const k=((G*1.6+i/4)%1); ctx.save(); ctx.globalAlpha=a*(1-k*.4); ell(lerp(x0,x1,k),lerp(y0,y1,k)+k*k*6,2.6,3.6,'#e2b93a'); ctx.restore(); } }
 function pano(x,y,s){ ctx.save(); ctx.translate(x,y); ctx.scale(s,s); softShadow(0,2,22,.2); ctx.fillStyle='#fbf6ea'; rr(-20,-22,40,22,5); ctx.fill(); ctx.strokeStyle='#d8cdb4'; ctx.lineWidth=2; for(let k=0;k<3;k++){ ctx.beginPath(); ctx.moveTo(-16,-16+k*6); ctx.lineTo(16,-16+k*6); ctx.stroke(); } ctx.fillStyle='#7aaed8'; ctx.fillRect(-20,-6,40,3); ctx.restore(); }
 function curativoRolo(x,y,s){ ctx.save(); ctx.translate(x,y); ctx.scale(s,s); softShadow(0,2,22,.2); ctx.save(); ctx.rotate(-.35); ctx.fillStyle='#f6d8b4'; rr(-22,-8,44,16,8); ctx.fill(); ctx.fillStyle='#fffdf6'; rr(-8,-7,16,14,3); ctx.fill(); ctx.fillStyle='rgba(200,160,120,.5)'; for(const dx of [-16,-12,12,16]) ell(dx,0,1.2,1.2,'rgba(200,160,120,.6)'); ctx.restore(); ctx.restore(); }
 function moeda(x,y,r,a){ ctx.save(); ctx.globalAlpha=a==null?1:a; glow(x,y,r*2.2,'#fff0b0',.35); shade(x,y,r,r,'#ffe27a','#d8a42a'); ell(x,y,r*.68,r*.68,'rgba(255,255,255,.18)'); ctx.strokeStyle='#c08a1e'; ctx.lineWidth=Math.max(1.5,r*.1); ctx.beginPath(); ctx.arc(x,y,r*.68,0,7); ctx.stroke(); ell(x-r*.3,y-r*.35,r*.2,r*.12,'rgba(255,255,255,.7)'); ctx.restore(); }
@@ -154,7 +154,7 @@ const N=(t)=>({who:'Narrador',text:t}), JES=t=>({who:'Jesus',text:t,talk:'jesus'
 const SCRIPT=[
   {intro:true, sc:'abertura', who:'', text:'', dur:6.6},
   {card:0},
-  {sc:'ensina', ...N('Um dia, um professor perguntou a Jesus: (Lucas 10:25)')},
+  {sc:'ensina', ...N('Um dia, um professor da lei perguntou a Jesus: (Lucas 10:25)')},
   {sc:'pergunta', ...PRO('Mestre, a lei diz para amar o próximo. Mas quem é o meu próximo? (Lucas 10:27-29)')},
   {sc:'ensina', ...JES('Vou contar uma história. (Lucas 10:30)')},
   {card:1},
@@ -179,7 +179,7 @@ const MOOD={ abertura:[[60,64,67,72],[65,69,72,76],[67,71,74,79],[72,76,79,84]],
   faca_mesmo:[[60,64,67,72],[65,69,72,77],[67,71,74,79],[72,76,79,84]], obra:[[60,64,67],[65,69,72],[67,71,74],[60,64,67]] };
 //@@GAME
 /* ================= JOGO DE RECOMPENSA: O Bom Samaritano (3 fases, cada uma de um jeito) =================
-   Fase 1 · Curativos: o viajante tem 3 dodóis; cada um mostra num balãozinho o que precisa (água, pano ou curativo).
+   Fase 1 · Curativos: o viajante tem 3 dodóis; cada um mostra num balãozinho o que precisa (azeite, pano ou curativo).
             A criança arrasta a coisa certa até o dodói, e ele vira estrelinha.
    Fase 2 · O burrinho: o burrinho leva o viajante pela estrada; toque para ele pular as pedrinhas. Se ninguém tocar,
             ele para na frente da pedrinha e espera: não tem pressa.
@@ -189,7 +189,7 @@ const MOOD={ abertura:[[60,64,67,72],[65,69,72,76],[67,71,74,79],[72,76,79,84]],
 let MODE='film';
 const GS={};
 const NPH=[
-  { name:'Fase 1 · Curativos', voice:['r1','Agora é a sua vez! Fase um: arraste a água, o pano e o curativo até cada dodói do viajante. Olhe o desenho no balãozinho!'] },
+  { name:'Fase 1 · Curativos', voice:['r1','Agora é a sua vez! Fase um: arraste o azeite, o pano e o curativo até cada dodói do viajante. Olhe o desenho no balãozinho!'] },
   { name:'Fase 2 · O burrinho', voice:['r2','Fase dois: o burrinho vai levar o viajante. Quando chegar uma pedrinha, toque para o burrinho pular!'] },
   { name:'Fase 3 · A hospedaria', voice:['r3','Fase três: vamos arrumar o quarto! Toque na cama, no travesseiro, na sopa e na lamparina.'] },
 ];
