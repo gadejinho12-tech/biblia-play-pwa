@@ -8,7 +8,8 @@
   const cache = () => { try{ return JSON.parse(localStorage.getItem(KEY) || 'null'); }catch(e){ return null; } };
   const setCache = o => { try{ o ? localStorage.setItem(KEY, JSON.stringify(o)) : localStorage.removeItem(KEY); }catch(e){} };
   const pageId = () => (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
-  const isFree = id => !ON || (C.GRATIS || []).includes(id);
+  const noPeriodo = id => { const per = (C.GRATIS_PERIODO || {})[id]; if(!per) return false; const t = Date.now(); return t >= Date.parse(per[0]) && t < Date.parse(per[1]); };
+  const isFree = id => !ON || (C.GRATIS || []).includes(id) || noPeriodo(id);
   // assinante = o servidor confirmou nos últimos 7 dias (funciona sem internet nesse período)
   const isSub = () => { if(!ON) return true; const c = cache(); return !!(c && c.ativo && Date.now() < (c.ate || 0)); };
   let sbP = null;
