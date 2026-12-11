@@ -1,0 +1,87 @@
+{
+ "titulo": "Boa noite, Papai do Céu",
+ "subtitulo": "para cantar antes de dormir",
+ "audio": "audio/boa-noite-papai-do-ceu.mp3",
+ "cena": "noite",
+ "clima": "oracao",
+ "bpm": 70,
+ "escurecerFim": true,
+ "lili": {"imagem": "normal", "dormeEm": 28.6},
+ "legendaY": 1690,
+ "letra": [
+  {"ini": 7.2, "fim": 11.5, "texto": "A lua acendeu lá no céu,"},
+  {"ini": 13.8, "fim": 18.3, "texto": "as estrelas vieram brilhar."},
+  {"ini": 21.2, "fim": 25.9, "texto": "Eu deito na minha caminha,"},
+  {"ini": 28.0, "fim": 33.3, "texto": "fecho os olhos para orar."},
+  {"ini": 35.3, "fim": 39.5, "texto": "Boa noite, Papai do Céu,", "destaque": true},
+  {"ini": 39.5, "fim": 42.6, "texto": "obrigado por este dia!"},
+  {"ini": 43.2, "fim": 46.4, "texto": "Cuida da mamãe, cuida do papai,"},
+  {"ini": 46.4, "fim": 49.4, "texto": "de toda a minha família."},
+  {"ini": 49.8, "fim": 53.4, "texto": "Boa noite, Papai do Céu,", "destaque": true},
+  {"ini": 53.4, "fim": 57.6, "texto": "eu já posso dormir em paz:"},
+  {"ini": 57.6, "fim": 61.1, "texto": "o Senhor não dorme, vigia a noite,"},
+  {"ini": 61.1, "fim": 65.8, "texto": "e cuida de mim demais."},
+  {"ini": 68.0, "fim": 72.6, "texto": "Se eu tiver medo do escuro,"},
+  {"ini": 74.3, "fim": 79.8, "texto": "eu lembro que o Senhor está aqui."},
+  {"ini": 81.5, "fim": 87.2, "texto": "Teus anjinhos guardam o meu quarto,"},
+  {"ini": 89.3, "fim": 94.2, "texto": "então eu já posso dormir."},
+  {"ini": 96.5, "fim": 100.4, "texto": "Boa noite, Papai do Céu,", "destaque": true},
+  {"ini": 100.4, "fim": 103.6, "texto": "obrigado por este dia!"},
+  {"ini": 104.3, "fim": 107.3, "texto": "Cuida da mamãe, cuida do papai,"},
+  {"ini": 107.3, "fim": 112.2, "texto": "de toda a minha família."},
+  {"ini": 116.5, "fim": 118.6, "texto": "Amém...", "destaque": true},
+  {"ini": 118.6, "fim": 120.8, "texto": "boa noite..."},
+  {"ini": 120.8, "fim": 123.6, "texto": "bééé..."}
+ ],
+ "poses": [
+  {"ini": 0, "fim": 21, "pose": "lookup"},
+  {"ini": 21, "fim": 28, "pose": "stand"},
+  {"ini": 28, "fim": 66.5, "pose": "pray"},
+  {"ini": 66.5, "fim": 89.3, "pose": "stand"},
+  {"ini": 89.3, "fim": 95.5, "pose": "sleep"},
+  {"ini": 95.5, "fim": 113.5, "pose": "pray"},
+  {"ini": 113.5, "fim": 999, "pose": "sleep"}
+ ],
+ "takes": [
+  {
+   "ini": 0,
+   "fim": 35.0,
+   "elenco": [
+    {"id": "esposa", "x": 105, "y": 1395, "escala": 2.7, "fase": 0},
+    {"id": "noe", "x": 975, "y": 1395, "escala": 2.7, "fase": 1.2},
+    {"id": "filho", "x": 215, "y": 1500, "escala": 2.7, "fase": 0.5},
+    {"id": "crianca", "x": 865, "y": 1500, "escala": 2.7, "fase": 1.9}
+   ]
+  },
+  {
+   "ini": 35.0,
+   "fim": 66.5,
+   "elenco": [
+    {"id": "maria", "x": 105, "y": 1395, "escala": 2.7, "fase": 0.3},
+    {"id": "jose", "x": 975, "y": 1395, "escala": 2.7, "fase": 1.5},
+    {"id": "crianca", "x": 215, "y": 1500, "escala": 2.7, "fase": 0},
+    {"id": "davi", "x": 865, "y": 1500, "escala": 2.9, "fase": 2.2}
+   ]
+  },
+  {
+   "ini": 66.5,
+   "fim": 95.5,
+   "elenco": [
+    {"id": "anjo", "x": 150, "y": 930, "escala": 2.4, "fase": 0.4, "pose": "open"},
+    {"id": "anjo", "x": 930, "y": 930, "escala": 2.4, "fase": 2.0, "pose": "open"},
+    {"id": "crianca", "x": 215, "y": 1500, "escala": 2.7, "fase": 0.8},
+    {"id": "filho", "x": 865, "y": 1500, "escala": 2.7, "fase": 1.4}
+   ]
+  },
+  {
+   "ini": 95.5,
+   "fim": null,
+   "elenco": [
+    {"id": "esposa", "x": 95, "y": 1390, "escala": 2.5, "fase": 0},
+    {"id": "noe", "x": 985, "y": 1390, "escala": 2.5, "fase": 1.2},
+    {"id": "filho", "x": 205, "y": 1500, "escala": 2.6, "fase": 0.5},
+    {"id": "crianca", "x": 875, "y": 1500, "escala": 2.6, "fase": 1.9}
+   ]
+  }
+ ]
+}
