@@ -63,7 +63,7 @@
     const erro = q.get('error') || h.get('error') || q.get('error_code') || h.get('error_code');
     if(!erro) return;
     const desc = (q.get('error_description') || h.get('error_description') || '') + ' ' + (q.get('error_code') || h.get('error_code') || '');
-    const msg = /expired|state|timeout|vencid/i.test(desc) ? 'O login demorou demais e não foi concluído. É só tentar de novo.'
+    const msg = /expired|state|timeout|vencid/i.test(desc) ? 'O login demorou demais e expirou. Toque em Entrar de novo.'
               : /access_denied|cancel/i.test(desc + erro) ? 'O login foi cancelado. Quando quiser, é só tentar de novo.'
               : 'Não conseguimos concluir o login. Tente de novo.';
     try{

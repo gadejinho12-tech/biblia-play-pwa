@@ -21,7 +21,7 @@ await p.evaluate(()=>{
  document.head.appendChild(st);
  const d=document.createElement('div');d.id='rl';d.innerHTML=`<div class="marca"><img src="icons/icon-192.png">Clubinho <b style="color:#FF8A3D">do Reino</b></div><div class="tit">💡 Você sabia?</div>
  <div class="box"><p>O bom pastor deixou <em>99 ovelhas</em> para procurar <em>uma só</em> que estava perdida!</p><small>Lucas 15:4</small><img class="lili" src="lili.svg"></div>
- <div class="fim"><div><img src="lili-festa.svg"><h1>Clubinho<br><b>do Reino</b></h1><p>Histórias da Bíblia em desenho animado e joguinhos para crianças de 3 a 7 anos</p><span class="cta">▶ Comece grátis</span></div></div>`;document.body.appendChild(d);
+ <div class="fim"><div><img src="lili-festa.svg"><h1>Clubinho<br><b>do Reino</b></h1><p>Histórias da Bíblia em desenho animado e joguinhos para crianças a partir de 2 anos</p><span class="cta">▶ Comece grátis</span></div></div>`;document.body.appendChild(d);
  document.getElementById('play').click(); setTimeout(()=>{try{stopVoice()}catch(e){}},50);
  window.vai=(sc)=>{const i=SCRIPT.findIndex(l=>l.sc===sc); P.scT=0; enterLine(i); setTimeout(()=>{try{stopVoice()}catch(e){}},30);};
  vai('contagem');

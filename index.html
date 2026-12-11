@@ -27,6 +27,8 @@
 <script>
 // O app antigo (Bíblia Play) ficava neste endereço: desliga o service worker velho (o do Clubinho fica em /filmes/).
 try{ if('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>{ if(!r.scope.includes('/filmes/')) r.unregister(); })); }catch(e){}
+// Erro de login do Google/Supabase que caiu aqui (ex.: ?error=access_denied&error_code=bad_oauth_state): leva para a tela Entrar, que explica e deixa tentar de novo.
+try{ if(/[?&#]error(_code)?=/.test(location.search+location.hash)) location.replace('filmes/entrar.html'+location.search+location.hash); }catch(e){}
 </script>
 <style>
 /* Página de vendas — "manhã de sol no Clubinho": céu, sol, grama e a ovelhinha Lili.

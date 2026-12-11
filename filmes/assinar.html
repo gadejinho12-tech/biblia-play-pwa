@@ -98,8 +98,8 @@ input:focus{border-color:var(--ouro);outline:none}
 </div></section>
 <main class="gut"><div class="in">
   <div class="plans">
-    <div class="plan best"><span class="tag">Mais escolhido · 2 meses grátis</span><h2>Anual</h2><div class="price" id="pAnual">R$ 149,90<small> /ano</small></div><p class="note" id="pAnualMes">À vista (Pix, cartão 1x ou boleto), ou até 12x no cartão com juros. Equivale a R$ 12,49 por mês.</p><a class="btn play" id="bAnual" href="#">Assinar o anual</a></div>
-    <div class="plan"><span class="tag">Flexível</span><h2>Mensal</h2><div class="price" id="pMensal">R$ 14,90<small> /mês</small></div><p class="note">Renova todo mês no cartão ou pelo Pix Automático. Cancele quando quiser.</p><a class="btn dark" id="bMensal" href="#">Assinar o mensal</a></div>
+    <div class="plan best"><span class="tag">Mais escolhido · 2 meses grátis</span><h2>Anual</h2><div class="price" id="pAnual">R$ 149,90<small> /ano</small></div><p class="note" id="pAnualMes">À vista (Pix, cartão 1x ou boleto), ou até 12x no cartão com juros. Equivale a R$ 12,49 por mês.</p><a class="btn play" id="bAnual" href="https://pay.kiwify.com.br/5AaelZx" target="_blank" rel="noopener">Assinar o anual</a></div>
+    <div class="plan"><span class="tag">Flexível</span><h2>Mensal</h2><div class="price" id="pMensal">R$ 14,90<small> /mês</small></div><p class="note">Renova todo mês no cartão ou pelo Pix Automático. Cancele quando quiser.</p><a class="btn dark" id="bMensal" href="https://pay.kiwify.com.br/vMYkAzH" target="_blank" rel="noopener">Assinar o mensal</a></div>
   </div>
   <p class="soon" id="soon" hidden>Os pagamentos abrem em breve. Por enquanto, tudo está liberado para experimentar!</p>
   <section class="incl"><h3>O que vem na assinatura</h3><ul>
@@ -116,7 +116,8 @@ if(de) $('lockmsg').hidden=false;
 $('pMensal').firstChild.textContent=C.PRECO_MENSAL||'R$ 14,90'; $('pAnual').firstChild.textContent=(C.PRECO_ANUAL||'R$ 149,90').replace(',00','');
 $('pAnualMes').textContent='À vista no Pix, boleto ou cartão 1x (sai por '+(C.PRECO_ANUAL_MES||'R$ 12,49')+' por mês). Ou em até 12x de R$ 15,50 no cartão, com os juros do parcelamento.';
 if(de) $('bEntrar').href='entrar.html?de='+encodeURIComponent(de);
-for(const [b,u] of [['bMensal',C.KIWIFY_MENSAL],['bAnual',C.KIWIFY_ANUAL]]){ if(u){ $(b).href=u; $(b).target='_blank'; $(b).rel='noopener'; } else { $(b).removeAttribute('href'); $(b).setAttribute('aria-disabled','true'); $(b).style.opacity=.55; $('soon').hidden=false; } }
+// os links reais já estão no HTML; a configuração só troca (ou desliga, se vier vazia). Sem configuração, ficam os do HTML.
+if(window.BP_CONTA) for(const [b,u] of [['bMensal',C.KIWIFY_MENSAL],['bAnual',C.KIWIFY_ANUAL]]){ if(u){ $(b).href=u; $(b).target='_blank'; $(b).rel='noopener'; } else { $(b).removeAttribute('href'); $(b).setAttribute('aria-disabled','true'); $(b).style.opacity=.55; $('soon').hidden=false; } }
 // já é assinante? volta para onde estava
 if(window.BPConta && BPConta.ON) BPConta.refresh().then(o=>{ if(o&&o.ativo) location.replace((de||'index')+'.html'); }).catch(()=>{});
 </script>

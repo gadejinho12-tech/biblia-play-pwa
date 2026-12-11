@@ -1,7 +1,7 @@
 # Rute e Boaz — roteiro para aprovação
 
 **Base bíblica:** Rute 1 a 4 (e Mateus 1:5).
-**Duração:** cerca de 2 minutos · 4 capítulos · para 3 a 7 anos.
+**Duração:** cerca de 2 minutos · 4 capítulos · para crianças a partir de 2 anos.
 **Vozes:** Narradora (Francisca) · Rute (Thalita) · Noemi (Thalita, mais grave) · Boaz (Antônio) · Trabalhador (Brian).
 **Abertura:** câmera de longe chegando nos campos dourados, com o título "Os campos de Belém".
 
