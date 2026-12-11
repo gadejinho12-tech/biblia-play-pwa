@@ -8,7 +8,7 @@ a máquina não ouve o áudio, não julga a fidelidade bíblica e não sabe se u
 - [ ] Roteiro escrito em `prototipos/roteiros/` e **aprovado pelo dono** antes de produzir.
 - [ ] **Fidelidade bíblica**: cada cena confere com o texto da Bíblia; nada inventado no lugar da Palavra.
 - [ ] Versículos com referência (livro capítulo:versículo) nas falas-chave e no resumo. 🤖 (resumo)
-- [ ] Linguagem para 3 a 7 anos: frases curtas, sem medo desnecessário.
+- [ ] Linguagem para crianças pequenas (a partir de 2 anos): frases curtas, sem medo desnecessário.
 
 ## 2. Vozes (só pt-BR)
 - [ ] Narradora: **Francisca** (`pt-BR-FranciscaNeural`). 🤖
