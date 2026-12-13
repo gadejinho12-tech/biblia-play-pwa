@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap">
 <script src="conta-config.js"></script><script src="conta.js"></script>
+<script src="musicas-dados.js"></script>
 <style>
 /* Layout: "noite de histórias" — barra fixa com a marca; palco noturno (filme em destaque rodando ao vivo);
    prateleiras de cartões vivos (rolam de lado no celular, grade no computador); faixa para a família; rodapé. */
@@ -127,6 +128,12 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(30px,5vw,48px);p
 .soon .card.next{background:var(--cartao);box-shadow:0 0 0 3px var(--estrela),0 14px 30px rgba(70,45,20,.16)}
 .soon .card.next .thumb canvas{filter:none}
 .soon .card.next .thumb::after{content:"Chega em janeiro";background:var(--coral);color:#fff}
+/* Cante com a Lili: capa do vídeo (em pé) recortada no cartão; "em breve" com a Lili no céu */
+.songs .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 57%;display:block}
+.songs .thumb.sono{background:linear-gradient(#BDE9FF,#E9F8FF)} .songs .thumb.sono.noite{background:linear-gradient(#2B3A55,#3A4C6E)}
+.songs .thumb.sono img{inset:8% 0 auto;margin:auto;width:auto;height:78%;object-fit:contain}
+.songs .thumb.sono::after{content:"Em breve";position:absolute;right:10px;bottom:10px;font:900 12px var(--body);letter-spacing:.1em;text-transform:uppercase;background:#fff;color:var(--noite);padding:6px 10px;border-radius:999px;box-shadow:0 2px 0 #0002}
+.songs .card.breve{background:#F7F3E8}
 .nx{justify-self:start;font:900 11px var(--body);letter-spacing:.12em;text-transform:uppercase;background:var(--estrela);color:var(--noite3);padding:4px 9px;border-radius:999px}
 
 /* família */
@@ -288,11 +295,12 @@ function bpAddCoins(n,why){ n=Math.round(n); if(!(n>0)) return; try{ localStorag
 
 <div class="gut"><div class="in">
   <nav class="quick" aria-label="Seções">
-    <a href="#at">📜 Antigo Testamento</a><a href="#nt">✝️ Novo Testamento</a><a href="#jogos">🎲 Jogos</a><a href="arca.html">🚢 Minha Arca</a><a href="bonus.html">🖍️ Para imprimir</a><a href="#familia">👨‍👩‍👧 Para a família</a>
+    <a href="#at">📜 Antigo Testamento</a><a href="#nt">✝️ Novo Testamento</a><a href="#musicas">🎵 Cante com a Lili</a><a href="#jogos">🎲 Jogos</a><a href="arca.html">🚢 Minha Arca</a><a href="bonus.html">🖍️ Para imprimir</a><a href="#familia">👨‍👩‍👧 Para a família</a>
   </nav>
   <main>
     <section id="at"><div class="rail-h"><h2>Antigo Testamento</h2><small>Assista e ganhe o jogo da história</small></div><div class="rail four" data-t="AT"></div></section>
     <section id="nt"><div class="rail-h"><h2>Novo Testamento</h2><small>A vida de Jesus</small></div><div class="rail four" data-t="NT"></div></section>
+    <section id="musicas" class="songs"><div class="rail-h"><h2>🎵 Cante com a Lili</h2><small>Músicas para cantar e dançar junto · abertas para todos</small></div><div class="rail four" id="songs"></div></section>
     <section id="jogos"><div class="rail-h"><h2>Jogos clássicos</h2><small>Para brincar a qualquer hora</small></div><div class="rail four" id="games"></div></section>
     <section class="soon"><div class="rail-h"><h2>Chegando por aí</h2><small>Novas histórias todo mês</small></div><div class="rail" id="soon"></div></section>
 
@@ -885,6 +893,15 @@ for(const g of GAMES){ const st=+(get('bp_'+g.id+'_estrelas')||0), lk=LOCK(g.id)
   el.innerHTML=`<a class="thumb" href="${HREF(g.id,g.href)}" aria-label="Jogar ${g.name}"><canvas></canvas>${lk?'<span class="badge lock">🔒 Assinantes</span>':''}<span class="playo">${TRI}</span></a>
     <div class="body"><h3>${g.name}</h3><div class="meta">${g.desc}</div>${g.noStars?'':`<div class="game-line"><span class="st" style="color:${st?'var(--ouro)':'var(--tinta2)'}">${st?starTxt(st):'Ainda não jogado'}</span><a class="mini" href="${HREF(g.id)}">Jogar</a></div>`}</div>`;
   $('games').appendChild(el); vitrine(el.querySelector('canvas'),g.id); }
+
+// Cante com a Lili: abertas para todos (não passam pelo LOCK); as que ainda não chegaram ficam "em breve"
+for(const m of (window.BP_MUSICAS||[])){ const el=document.createElement('article'); el.className='card'+(m.disponivel?'':' breve');
+  el.innerHTML=m.disponivel
+    ? `<a class="thumb" href="musicas.html?m=${m.id}" aria-label="Cantar ${m.titulo}"><img src="${m.capa}" alt="" loading="lazy" width="720" height="1280"><span class="badge ok">🎵 Para todos</span><span class="playo">${TRI}</span></a>
+       <div class="body"><h3>${m.titulo}</h3><div class="meta">${m.ref}${m.duracao?' · '+m.duracao:''}</div></div>`
+    : `<div class="thumb sono${m.cena==='noite'?' noite':''}"><img src="${m.cena==='noite'?'lili-noite.svg':'lili.svg'}" alt=""></div>
+       <div class="body"><h3>${m.titulo}</h3><div class="meta">${m.ref} · em breve</div></div>`;
+  $('songs').appendChild(el); }
 
 // "em breve": uma cena parada, desenhada uma vez
 function soonScene(kind){ vSky('#f3dfb8','#fbf3e3'); vHills(120,'#cdbf94'); vGround(156,'#bfae7c','#a8956a');
