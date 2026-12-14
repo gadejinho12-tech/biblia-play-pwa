@@ -50,6 +50,33 @@ body{font-family:'Baloo 2',Nunito,sans-serif;color:var(--tinta);position:relativ
 #fim .pais{display:none;margin:18px 44px 0;background:#fff;border-radius:30px;padding:18px 24px 12px;font:800 38px/1.12 'Baloo 2';box-shadow:0 8px 0 #CFE6F2}
 #fim .pais b{color:var(--lar-tx)}
 #fim.p-pais .pais{display:block}#fim.p-pais p.desc{display:none}#fim.p-pais h1{font-size:84px}#fim.p-pais #liliFim{width:260px}
+/* tema "pais" (vídeos para os pais, 19h30): creme e dourado, sem a Lili, narradora adulta, filme maior */
+body.t-pais{background:#FFF4DF}
+.t-pais .fundo{background:linear-gradient(#FFF6E4 0%,#FCEBCB 55%,#F6DCAB 100%)}
+.t-pais .sol{background:#F4C267;box-shadow:0 0 0 28px #F4C26733,0 0 0 60px #F4C26718}
+.t-pais .nv,.t-pais .morro,.t-pais .morro2,.t-pais #lili{display:none}
+.t-pais .marca{box-shadow:0 3px 0 #EBD3A4}
+.t-pais .selo{background:#E2A232;box-shadow:0 5px 0 #B47A16}
+.t-pais #moldura{height:866px;box-shadow:0 14px 0 #EBD3A4,0 20px 40px rgba(90,61,18,.22)}
+.t-pais #topo{box-shadow:0 10px 0 #EBD3A4,0 18px 30px rgba(90,61,18,.18)}
+.t-pais #topo em{color:#C2780C}
+.t-pais .leg{bottom:206px}
+.t-pais .leg span{background:rgba(58,40,20,.86);font-size:40px}
+.t-pais .leg span em{color:#FFD47E}
+.t-pais .ref{background:rgba(255,248,232,.95);color:#5A3D12;font-size:26px}
+.ref.grande{right:auto;left:50%;top:22px;transform:translateX(-50%);font-size:40px;padding:8px 28px 4px;border:4px solid #E2A232;box-shadow:0 6px 0 #B47A16;white-space:nowrap}
+.rodape{display:none;position:absolute;left:0;right:0;top:1150px;text-align:center;font:900 25px Nunito;color:#6B4E1E}
+.rodape b{color:var(--lar-tx)}
+.t-pais .rodape{display:block}
+.iconeFim{display:none;width:170px;height:170px;border-radius:40px;margin:0 auto;box-shadow:0 10px 0 #EBD3A4,0 18px 30px rgba(90,61,18,.2)}
+.t-pais #fim{background:linear-gradient(#FFF6E4,#FBE6BE 70%,#F4D49C)}
+.t-pais #fim .raio{background:repeating-conic-gradient(#ffffff66 0 10deg,#ffffff00 10deg 20deg)}
+.t-pais #fim .caixa{top:290px}
+.t-pais #liliFim{display:none}.t-pais .iconeFim{display:block}
+.t-pais #fim h1{font-size:92px;margin-top:22px}
+.t-pais #fim .pais{font-size:50px;line-height:1.05;margin-top:26px;box-shadow:0 8px 0 #EBD3A4;padding:22px 24px 14px}
+.t-pais #fim .pais b{color:#C2780C}
+.t-pais #fim .pais small{display:block;font:900 28px Nunito;color:#6B4E1E;margin-top:8px}
 </style></head><body>
 <div class="fundo"></div><div class="sol"></div>
 <div class="nv" style="width:110px;left:300px;top:110px"></div><div class="nv" style="width:90px;left:560px;top:190px"></div>
@@ -61,7 +88,8 @@ body{font-family:'Baloo 2',Nunito,sans-serif;color:var(--tinta);position:relativ
 <div id="cartaz"><div></div></div>
 <div class="leg"><span id="leg" style="opacity:0"></span></div>
 <div class="lili" id="lili"></div>
-<div id="fim"><div class="raio"></div><div class="caixa"><div class="lili" id="liliFim" style="position:relative"></div>
+<div class="rodape">Histórias da Bíblia para crianças · <b>clubinhodoreino.com.br</b></div>
+<div id="fim"><div class="raio"></div><div class="caixa"><div class="lili" id="liliFim" style="position:relative"></div><img class="iconeFim" src="../../../filmes/icons/icon-512.png" alt="">
   <h1>Clubinho<br><b>do Reino</b></h1>
   <p class="desc">Histórias da Bíblia em desenho animado e joguinhos para crianças de 3&nbsp;a&nbsp;7&nbsp;anos</p>
   <div class="pais"><b>Pais:</b> o filme completo e o jogo do Jonas estão no Clubinho do Reino</div>
@@ -88,7 +116,7 @@ $('lili').innerHTML=liliSVG(); $('liliFim').innerHTML=liliSVG();
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), eo=x=>1-Math.pow(1-clamp(x,0,1),3), back=x=>{x=clamp(x,0,1);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
 let D=null, SH=[], FIM=null;
 window.iniciar=(d,cenas)=>{ D=d; SH=cenas; FIM=d.falas.find(f=>f.fim);
-  $('selo').textContent=d.selo||''; if(FIM&&FIM.pais) $('fim').classList.add('p-pais');
+  $('selo').textContent=d.selo||''; if(d.tema) document.body.classList.add('t-'+d.tema); if(FIM&&FIM.pais) $('fim').classList.add('p-pais');
   if(d.fimCartao) $('fim').querySelector('.pais').innerHTML=d.fimCartao; };
 function poeLili(el,t,b,humor){
   el.classList.toggle('h-feliz',humor==='feliz'); el.classList.toggle('h-susto',humor==='susto');
@@ -112,7 +140,7 @@ window.render=async(t)=>{
   const z=(f.zoom||1.12)*(1+.035*lt/Math.max(1,sh.dur)) * (k>0? 1+.07*(1-eo(lt/.35)) : 1);
   img.style.transformOrigin=(f.foco||'50% 45%'); img.style.transform=`scale(${z.toFixed(4)})`;
   $('flash').style.opacity=k>0? (.45*(1-clamp(lt/.22,0,1))).toFixed(3):0;
-  const rf=$('ref'); rf.textContent=f.ref||''; const tpFim=F[0].topo? (F[0].topoAte||(F[0].ini+F[0].dur+.25))+.25 : 0; rf.style.opacity=f.ref? Math.min(clamp((lt-.3)/.25,0,1),clamp((t-tpFim)/.25,0,1)):0;
+  const rf=$('ref'); rf.textContent=f.ref||''; rf.classList.toggle('grande',!!f.refDestaque); const tpFim=F[0].topo? (F[0].topoAte||(F[0].ini+F[0].dur+.25))+.25 : 0; rf.style.opacity=f.ref? Math.min(clamp((lt-.3)/.25,0,1),clamp((t-tpFim)/.25,0,1)):0;
   // gancho
   const f0=F[0], tp=$('topo'); if(f0.topo){ tp.innerHTML=f0.topo; const fimT=f0.topoAte||(f0.ini+f0.dur+.25);
     const a= t<fimT? 1 : 1-clamp((t-fimT)/.25,0,1); const s= t<.3? .92+.08*back(t/.3) : 1; tp.style.opacity=a; tp.style.transform=`scale(${s}) translateY(${t>=fimT? -(1-a)*30:0}px)`; }

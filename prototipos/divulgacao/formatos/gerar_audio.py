@@ -7,9 +7,13 @@ AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.abspath(os.pat
 sys.path.insert(0, os.path.join(RAIZ, 'prototipos', 'fontes'))
 from gerar_vozes_edge import gera, duracao
 LILI = ('pt-BR-ThalitaMultilingualNeural', '-4%', '+0Hz', {'fator': 1.16})
+# "voz" no roteiro: lili (padrão, vídeos para as crianças) ou pais (narradora adulta, calma, velocidade normal)
+VOZES = {'lili': LILI, 'pais': ('pt-BR-FranciscaNeural', '+0%', '+0Hz', None)}
 SR = 48000
 nome = sys.argv[1]; d = json.load(open(os.path.join(AQUI, nome + '.json'), encoding='utf-8'))
 tmp = os.path.join(AQUI, 'tmp', nome); os.makedirs(tmp, exist_ok=True)
+VOZ = VOZES[d.get('voz', 'lili')]
+chave = lambda t: t if VOZ is LILI else VOZ[0] + VOZ[1] + '|' + t  # cache da fala (a da Lili continua só o texto)
 
 def le(arq):
     return np.frombuffer(subprocess.check_output(['ffmpeg', '-v', 'error', '-i', arq, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-']), dtype=np.float32)
@@ -24,8 +28,8 @@ t = 0.12; partes = []
 for i, f in enumerate(d['falas']):
     arq = os.path.join(tmp, '%02d.mp3' % i)
     if f.get('rec'): rec_do_filme(f['rec'], arq)
-    elif not os.path.exists(arq) or open(arq + '.txt', encoding='utf-8').read() != f['t'] if os.path.exists(arq + '.txt') else True:
-        gera(f['t'], LILI, arq); open(arq + '.txt', 'w', encoding='utf-8').write(f['t'])
+    elif not os.path.exists(arq) or open(arq + '.txt', encoding='utf-8').read() != chave(f['t']) if os.path.exists(arq + '.txt') else True:
+        gera(f['t'], VOZ, arq); open(arq + '.txt', 'w', encoding='utf-8').write(chave(f['t']))
     a = le(arq)
     # corta silêncio do começo/fim (deixa o ritmo mais esperto)
     nz = np.where(np.abs(a) > 0.01)[0]; a = a[max(0, nz[0] - int(.03 * SR)): nz[-1] + int(.08 * SR)]
@@ -52,6 +56,7 @@ def caixinha(t0, t1, vol):  # a melodia de caixinha de música da Lili (mesma id
     return out / (np.abs(out).max() or 1) * vol
 
 MOOD = {'tempestade_j': [[45, 52, 57, 60], [41, 48, 53, 57], [43, 50, 55, 58], [40, 47, 52, 56]],
+        'calmo': [[60, 64, 67, 71], [57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 65]],
         'mergulho': [[57, 60, 64], [53, 57, 60], [60, 64, 67], [55, 59, 62]], 'peixe': [[50, 57, 62], [48, 55, 60], [46, 53, 58], [45, 52, 57]]}
 def pads(t0, t1, humor, vol):  # acordes suaves como os do filme
     out = np.zeros(N, np.float32); tt = t0; n = 0
@@ -65,6 +70,9 @@ def pads(t0, t1, humor, vol):  # acordes suaves como os do filme
 mus = np.zeros(N, np.float32)
 if d['musica'] == 'caixinha':
     mus += caixinha(0, total, 0.085)
+elif d['musica'] == 'suave':  # vídeos para os pais: acordes calmos o tempo todo, caixinha bem baixinha no cartão final
+    mus += pads(0, total, 'calmo', 0.06)
+    mus += caixinha(fim['ini'] - .3, total, 0.045) * np.clip((np.arange(N) / SR - (fim['ini'] - .3)) / .5, 0, 1)
 else:  # trecho do filme: acordes de cada cena + chuva na tempestade, caixinha no cartão final
     fl = d['falas']
     for i, f in enumerate(fl):

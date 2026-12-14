@@ -1,0 +1,83 @@
+{
+ "nome": "pais-fiel-a-biblia",
+ "filme": "moises",
+ "tema": "pais",
+ "voz": "pais",
+ "selo": "💛 Para os pais",
+ "musica": "suave",
+ "captura": [
+  720,
+  928
+ ],
+ "fimCartao": "Assista <b>A Criação</b> grátis<small>o link está na bio 👆</small>",
+ "falas": [
+  {
+   "t": "Como saber se o desenho é fiel à Bíblia?",
+   "topo": "Como saber se o desenho é <em>fiel à Bíblia?</em> 📖",
+   "semLegenda": true,
+   "cena": [
+    12,
+    1.0
+   ],
+   "pausa": 0.4,
+   "zoom": 1.25,
+   "foco": "50% 62%"
+  },
+  {
+   "t": "No Clubinho, cada cena mostra a referência na tela.",
+   "leg": [
+    "No Clubinho, cada cena mostra",
+    "<em>a referência na tela</em>."
+   ],
+   "cena": [
+    6,
+    2.0
+   ],
+   "ref": "Êxodo 14:9-10",
+   "refDestaque": true,
+   "pausa": 0.4,
+   "zoom": 1.3,
+   "foco": "50% 64%"
+  },
+  {
+   "t": "Moisés levantou o cajado e estendeu a mão sobre o mar. Êxodo 14.",
+   "leg": [
+    "Moisés levantou o cajado e",
+    "estendeu a mão sobre o mar. <em>Êxodo 14.</em>"
+   ],
+   "cena": [
+    11,
+    2.0
+   ],
+   "ref": "Êxodo 14:16, 21",
+   "refDestaque": true,
+   "pausa": 0.45,
+   "zoom": 1.2,
+   "foco": "48% 62%",
+   "js": "window.__ma=SC.mar_abre; SC.mar_abre=t=>{ const l=SCRIPT[P.idx], d=l.dur; l.dur=7.5; window.__ma(t); l.dur=d; };",
+   "jsFim": "SC.mar_abre=window.__ma;"
+  },
+  {
+   "t": "Assim, você confere junto com seu filho.",
+   "leg": [
+    "Assim, você <em>confere junto</em>",
+    "com seu filho."
+   ],
+   "cena": [
+    14,
+    2.0
+   ],
+   "ref": "Êxodo 14:22",
+   "pausa": 0.45,
+   "zoom": 1.25,
+   "foco": "50% 62%"
+  },
+  {
+   "t": "Assista A Criação grátis. O link está na bio.",
+   "fim": true,
+   "pais": true
+  }
+ ],
+ "fim_min": 3.4,
+ "fim_cauda": 0.9
+}
