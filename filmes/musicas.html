@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="conta-config.js"></script><script src="conta.js"></script>
+<title>Cante com a Lili · músicas cristãs para crianças · Clubinho do Reino</title>
+<meta name="description" content="Músicas da Lili para cantar e dançar junto: canções cristãs com versículo da Bíblia, para crianças a partir de 2 anos. Abertas para todos.">
+<link rel="canonical" href="https://clubinhodoreino.com.br/filmes/musicas.html">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#4FB8EE">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap">
+<script src="musicas-dados.js"></script>
+<style>
+/* Cante com a Lili: o vídeo da música em pé (9:16), numa moldura de celular no meio do céu;
+   ao lado (ou embaixo, no celular) o título, uma linha para os pais e botões grandes; depois as outras músicas. */
+:root{ --tinta:#2B3A55; --tinta2:#5B6A86; --papel:#FFFDF6; --ceu:#4FB8EE; --sol:#FFC93C; --grama:#62BD45; --laranja:#FF8A3D;
+  --display:'Baloo 2', Nunito, system-ui, sans-serif; --body:'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif; color-scheme:light; }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:600 16px/1.5 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ceu);outline-offset:3px;border-radius:8px}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.in{max-width:1080px;margin:0 auto}
+.bar{position:sticky;top:0;z-index:10;padding-top:env(safe-area-inset-top,0px)}
+.bar .in{display:flex;align-items:center;gap:12px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;margin-right:auto;min-width:0}
+.brand svg{width:40px;height:40px;flex:none}
+.word{white-space:nowrap}
+@media (max-width:400px){ .bar .word{display:none} }
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:0;border-radius:999px;padding:8px 14px;font:800 15px var(--body);text-decoration:none;white-space:nowrap}
+
+/* palco: céu, sol e grama, com o vídeo no meio */
+.palco{background:linear-gradient(#BDE9FF,#E9F8FF 78%);position:relative;overflow:hidden}
+.palco::before{content:"";position:absolute;right:6%;top:18px;width:84px;height:84px;border-radius:50%;background:var(--sol);box-shadow:0 0 0 14px #FFC93C33,0 0 0 30px #FFC93C1a;pointer-events:none}
+.palco::after{content:"";position:absolute;left:-4%;right:-4%;bottom:-1px;height:44px;background:var(--grama);border-radius:50% 50% 0 0 / 100% 100% 0 0}
+.palco .in{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,5vw,56px);align-items:center;padding-block:18px 78px}
+@media (max-width:760px){ .palco .in{grid-template-columns:minmax(0,1fr);justify-items:center;gap:18px;padding-block:12px 70px} }
+
+/* moldura do vídeo (9:16): cabe na altura da tela no computador e na largura no celular */
+.moldura{position:relative;width:clamp(220px,calc((100svh - 150px) * 9 / 16),360px);aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:#cfe9f7;
+  box-shadow:0 0 0 7px #fff,0 10px 0 7px #D8E9F3,0 26px 50px rgba(79,184,238,.35)}
+@media (max-width:760px){ .moldura{width:min(100%,340px,calc((100svh - 190px) * 9 / 16))} }
+.moldura video,.moldura img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#cfe9f7}
+.grande{position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;border:0;border-radius:50%;background:var(--laranja);color:#fff;cursor:pointer;display:grid;place-items:center;
+  box-shadow:0 7px 0 #D96A22,0 16px 30px rgba(0,0,0,.25);transition:transform .15s}
+.grande:hover{transform:scale(1.06)} .grande:active{transform:translateY(3px);box-shadow:0 4px 0 #D96A22}
+.grande svg{width:44px;height:44px;margin-left:8px}
+.aviso{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(255,255,255,.96);border-radius:18px;padding:12px 14px;font:800 15px/1.35 var(--body);text-align:center;box-shadow:0 4px 0 #0002}
+.embreve{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;padding:20px;text-align:center;background:linear-gradient(#BDE9FF,#E9F8FF)}
+.embreve.noite{background:linear-gradient(#2B3A55,#3A4C6E);color:#fff}
+.embreve img{width:58%;height:auto;position:static;background:none}
+.embreve b{font:800 26px/1.1 var(--display)}
+
+.texto{display:grid;gap:10px;align-content:center;min-width:0}
+@media (max-width:760px){ .texto{text-align:center;justify-items:center;max-width:520px} }
+.olho{font:800 14px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--laranja)}
+.texto h1{font:800 clamp(34px,6vw,58px)/1 var(--display);margin:0;letter-spacing:-.01em;text-wrap:balance}
+.ref{font:700 18px var(--body);color:var(--tinta2)}
+.pais{margin:0;font-size:18px;line-height:1.5;max-width:42ch}
+.pais b{color:var(--tinta)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+@media (max-width:760px){ .acts{justify-content:center} }
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border:0;border-radius:999px;padding:12px 26px;font:800 20px var(--display);text-decoration:none;cursor:pointer;transition:transform .15s;color:var(--tinta)}
+.btn:hover{transform:translateY(-1px)} .btn:active{transform:translateY(2px)}
+.btn.play{background:var(--laranja);color:#fff;box-shadow:0 6px 0 #D96A22}
+.btn.alt{background:var(--sol);box-shadow:0 6px 0 #E0A21B}
+.btn.branco{background:#fff;box-shadow:0 6px 0 #CFE6F2}
+.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.idade{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--tinta);border-radius:999px;padding:7px 14px;font:800 15px var(--body);box-shadow:0 3px 0 #CFE6F2;justify-self:start}
+@media (max-width:760px){ .idade{justify-self:center} }
+
+/* outras músicas */
+main .in{padding-block:26px 10px}
+.rail-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-bottom:14px}
+.rail-h h2{font:800 clamp(26px,3.8vw,34px)/1.1 var(--display);margin:0}
+.rail-h small{color:var(--tinta2);font:700 14px var(--body)}
+.lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+@media (max-width:520px){ .lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px} }
+.song{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 6px 0 #E8E1CF,0 0 0 2px #F1EAD8;display:grid;transition:transform .2s,box-shadow .2s}
+.song>a,.song.breve{display:grid;grid-template-rows:auto 1fr;color:inherit;text-decoration:none}
+.song:has(a):hover{transform:translateY(-3px);box-shadow:0 9px 0 #E8E1CF,0 0 0 2px var(--sol)}
+.song:has(a:focus-visible){outline:3px solid var(--ceu);outline-offset:3px}
+.song a:focus-visible{outline:none}
+.song .cp{position:relative;aspect-ratio:1;background:#cfe9f7;overflow:hidden}
+.song .cp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%;display:block}
+.song .cp.sono{background:linear-gradient(#BDE9FF,#E9F8FF)} .song .cp.sono.noite{background:linear-gradient(#2B3A55,#3A4C6E)}
+.song .cp.sono img{inset:14% 18% auto;width:64%;height:auto;object-fit:contain}
+.song .tag{position:absolute;left:10px;bottom:10px;font:800 12px var(--body);letter-spacing:.08em;text-transform:uppercase;background:#fff;color:var(--tinta);padding:5px 10px;border-radius:999px;box-shadow:0 2px 0 #0002}
+.song .tag.agora{background:var(--laranja);color:#fff}
+.song .playo{position:absolute;right:10px;bottom:10px;width:46px;height:46px;border-radius:50%;background:var(--laranja);display:grid;place-items:center;box-shadow:0 4px 0 #D96A22}
+.song .playo svg{width:18px;height:18px;margin-left:3px}
+.song .bd{padding:12px 14px 14px;display:grid;gap:2px;align-content:start}
+.song h3{margin:0;font:800 20px/1.1 var(--display);text-wrap:balance}
+.song .mt{font:700 14px var(--body);color:var(--tinta2)}
+.song.breve{background:#F7F3E8}
+@media (max-width:520px){ .song h3{font-size:17px} .song .mt{font-size:13px} .song .bd{padding:10px 10px 12px} }
+.rodape{text-align:center;color:var(--tinta2);font-size:14px;margin:30px 0 40px;display:grid;gap:14px;justify-items:center}
+.rodape a{color:inherit}
+@media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+</style>
+<link rel="stylesheet" href="tema-biblinha.css"><script src="biblinha.js" defer></script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="logo" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="18" fill="#4FB8EE"/>
+    <g transform="translate(-14 -8) scale(.5)">
+      <g stroke="#2B3A55" stroke-width="12" fill="#2B3A55"><circle cx="78" cy="112" r="34"/><circle cx="112" cy="96" r="36"/><circle cx="142" cy="116" r="30"/><circle cx="96" cy="138" r="30"/><circle cx="130" cy="140" r="28"/></g>
+      <g fill="#fff"><circle cx="78" cy="112" r="34"/><circle cx="112" cy="96" r="36"/><circle cx="142" cy="116" r="30"/><circle cx="96" cy="138" r="30"/><circle cx="130" cy="140" r="28"/></g>
+      <ellipse cx="62" cy="92" rx="14" ry="8" transform="rotate(-30 62 92)" fill="#8A5A44" stroke="#2B3A55" stroke-width="5"/>
+      <ellipse cx="124" cy="92" rx="14" ry="8" transform="rotate(30 124 92)" fill="#8A5A44" stroke="#2B3A55" stroke-width="5"/>
+      <ellipse cx="93" cy="104" rx="30" ry="33" fill="#8A5A44" stroke="#2B3A55" stroke-width="6"/>
+      <g fill="#fff" stroke="#2B3A55" stroke-width="5"><circle cx="80" cy="74" r="12"/><circle cx="106" cy="72" r="13"/><circle cx="93" cy="64" r="13"/></g>
+      <g fill="#fff"><circle cx="80" cy="74" r="9.5"/><circle cx="106" cy="72" r="10.5"/><circle cx="93" cy="65" r="10"/></g>
+      <circle cx="82" cy="100" r="6" fill="#2B3A55"/><circle cx="104" cy="100" r="6" fill="#2B3A55"/>
+      <circle cx="84" cy="98" r="2" fill="#fff"/><circle cx="106" cy="98" r="2" fill="#fff"/>
+      <ellipse cx="74" cy="118" rx="7" ry="4.5" fill="#FF9DB0"/><ellipse cx="112" cy="118" rx="7" ry="4.5" fill="#FF9DB0"/>
+      <path d="M84 116 q9 9 18 0" fill="none" stroke="#2B3A55" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <circle cx="51" cy="13" r="9" fill="#FFC93C"/><path d="M48 8.5 L56 13 L48 17.5Z" fill="#2B3A55"/>
+  </symbol>
+  <symbol id="tri" viewBox="0 0 20 20"><path d="M5 3 L17 10 L5 17 Z" fill="#fff"/></symbol>
+</defs></svg>
+<header class="bar gut"><div class="in"><a class="brand" href="index.html"><svg aria-hidden="true"><use href="#logo"/></svg><span class="word"><span>Clubinho <b>do Reino</b></span></span></a><a class="pill" href="index.html">← Estante</a></div></header>
+
+<section class="palco gut" aria-labelledby="titulo"><div class="in">
+  <div class="moldura" id="moldura">
+    <video id="video" controls playsinline preload="metadata" aria-label="Vídeo da música"></video>
+    <button type="button" class="grande" id="grande" aria-label="Tocar a música"><svg aria-hidden="true"><use href="#tri"/></svg></button>
+    <div class="aviso" id="aviso" role="alert" hidden></div>
+    <div class="embreve" id="embreve" hidden><img id="embreveImg" src="lili.svg" alt=""><b>Em breve!</b><span>A Lili está ensaiando esta música.</span></div>
+  </div>
+  <div class="texto">
+    <div class="olho">🎵 Cante com a Lili</div>
+    <h1 id="titulo">Vem pro Clubinho!</h1>
+    <div class="ref" id="ref">A música da Lili</div>
+    <p class="pais" id="pais"><b>Para os pais:</b> <span id="desc"></span></p>
+    <div class="acts">
+      <button type="button" class="btn play" id="tocar">▶️ Tocar</button>
+      <button type="button" class="btn alt" id="denovo">🔁 Do começo</button>
+      <a class="btn branco" href="index.html">← Estante</a>
+    </div>
+    <div class="idade">🧒 Para crianças a partir de 2 anos · aberto para todos</div>
+  </div>
+</div></section>
+
+<main class="gut"><div class="in">
+  <section aria-labelledby="outrasT">
+    <div class="rail-h"><h2 id="outrasT">Músicas da Lili</h2><small>Para cantar e dançar junto</small></div>
+    <ul class="lista" id="lista"></ul>
+  </section>
+  <div class="rodape">
+    <a class="btn play" href="index.html">📚 Voltar para a estante</a>
+    <span><a href="pais.html">Área dos Pais</a> · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos de Uso</a></span>
+  </div>
+</div></main>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const M=(window.BP_MUSICAS||[]);
+  const quer=new URLSearchParams(location.search).get('m');
+  const m=M.find(x=>x.id===quer) || M.find(x=>x.disponivel) || M[0];
+  if(!m) return;
+  const v=$('video'), grande=$('grande'), tocar=$('tocar'), denovo=$('denovo'), aviso=$('aviso');
+
+  document.title=m.titulo+' · Cante com a Lili · Clubinho do Reino';
+  $('titulo').textContent=m.titulo;
+  $('ref').textContent=m.ref+(m.disponivel&&m.duracao?' · '+m.duracao:'');
+  $('desc').textContent=m.descricao;
+
+  if(!m.disponivel){
+    v.remove(); grande.remove(); tocar.hidden=true; denovo.hidden=true;
+    $('embreve').hidden=false; if(m.cena==='noite'){ $('embreve').classList.add('noite'); $('embreveImg').src='lili-noite.svg'; }
+    $('ref').textContent=m.ref+' · em breve';
+  } else {
+    v.poster=m.capa; v.src=m.arquivo; v.setAttribute('aria-label','Vídeo: '+m.titulo);
+    const estado=()=>{ const parado=v.paused||v.ended;
+      grande.hidden=!parado;
+      tocar.textContent=parado?'▶️ Tocar':'⏸️ Pausar';
+      tocar.setAttribute('aria-label',parado?'Tocar a música':'Pausar a música'); };
+    const play=()=>{ aviso.hidden=true; const p=v.play(); if(p&&p.catch) p.catch(()=>{}); };
+    grande.onclick=()=>{ play(); v.focus(); };
+    tocar.onclick=()=>{ if(v.paused||v.ended) play(); else v.pause(); };
+    denovo.onclick=()=>{ v.currentTime=0; play(); };
+    ['play','pause','ended','playing'].forEach(e=>v.addEventListener(e,estado));
+    v.addEventListener('error',()=>{ aviso.textContent=navigator.onLine===false?'📶 Sem internet: as músicas precisam de internet para tocar.':'Não deu para carregar o vídeo agora. Tente de novo daqui a pouco.'; aviso.hidden=false; });
+    estado();
+  }
+
+  // outras músicas
+  const TRI='<svg aria-hidden="true"><use href="#tri"/></svg>';
+  const ul=$('lista');
+  for(const x of M){
+    const li=document.createElement('li'); li.className='song'+(x.disponivel?'':' breve');
+    const atual=x.id===m.id;
+    if(x.disponivel){
+      li.innerHTML=`<a href="musicas.html?m=${x.id}"${atual?' aria-current="page"':''}><div class="cp"><img src="${x.capa}" alt="" loading="lazy" width="720" height="1280">${atual?'<span class="tag agora">Tocando agora</span>':`<span class="playo">${TRI}</span>`}</div>
+        <div class="bd"><h3>${x.titulo}</h3><div class="mt">${x.ref}${x.duracao?' · '+x.duracao:''}</div></div></a>`;
+    } else {
+      li.innerHTML=`<div class="cp sono${x.cena==='noite'?' noite':''}"><img src="${x.cena==='noite'?'lili-noite.svg':'lili.svg'}" alt=""><span class="tag">Em breve</span></div>
+        <div class="bd"><h3>${x.titulo}</h3><div class="mt">${x.ref} · em breve</div></div>`;
+    }
+    ul.appendChild(li);
+  }
+})();
+
+</script>
