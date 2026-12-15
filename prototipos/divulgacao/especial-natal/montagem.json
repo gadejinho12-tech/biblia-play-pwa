@@ -61,5 +61,17 @@
    "quadro_ini": 6891,
    "quadros": 392
   }
+ ],
+ "especial-natal-trecho-gratis": [
+  {
+   "segmento": "v-abertura",
+   "quadro_ini": 0,
+   "quadros": 940
+  },
+  {
+   "segmento": "v-fim-gratis",
+   "quadro_ini": 940,
+   "quadros": 239
+  }
  ]
 }

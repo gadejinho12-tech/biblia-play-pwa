@@ -22,5 +22,5 @@ window.BP_CONTA = {
   // Grátis por um período (horário de Brasília). Presente de Natal: o filme do Nascimento de Jesus (e o jogo) de 15 a 27/12 (junto com a estreia do Especial de Natal no YouTube).
   GRATIS_PERIODO: { natal: ['2026-12-15T00:00:00-03:00', '2026-12-28T00:00:00-03:00'] },
 
-  GRATIS: ['criacao', 'ajudante', 'pais', 'marca', 'assinar', 'entrar', 'index', 'privacidade', 'termos', 'musicas'],  // isca: só o filme (e o jogo) da Criação; as músicas da Lili são abertas para todos (também estão nas redes)
+  GRATIS: ['criacao', 'ajudante', 'pais', 'marca', 'assinar', 'entrar', 'index', 'privacidade', 'termos', 'musicas', 'especial-natal'],  // isca: só o filme (e o jogo) da Criação; as músicas da Lili são abertas para todos (também estão nas redes)
 };

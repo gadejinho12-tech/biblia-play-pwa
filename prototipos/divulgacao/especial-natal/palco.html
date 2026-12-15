@@ -145,7 +145,7 @@ const lerp=(a,b,u)=>a+(b-a)*u, sem=s=>s.replace(/<[^>]+>/g,'');
 let D=null, SH=[], O='h', FIM=null, ESTR=[];
 // posições da Lili: narradora (canto), sozinha (grande no meio), dançando (música)
 const POS={h:{narr:[985,398,272], meio:[455,262,370], danca:[990,372,270]}, v:{narr:[0,900,272], meio:[140,640,440], danca:[480,1046,220]}};
-window.iniciar=(d,cenas,o)=>{ D=d; SH=cenas; O=o; document.body.className=o; FIM=(d.falas||[]).find(f=>f.fim);
+window.iniciar=(d,cenas,o)=>{ D=d; SH=cenas; O=o; document.body.className=o; FIM=(d.falas||[]).find(f=>f.fim); if(FIM&&FIM.cartao) document.querySelector('#fim .pais').innerHTML=FIM.cartao;
   const gorro=false; /* dono decidiu: Lili sem gorro de Natal (09/12) */ $('lili').innerHTML=liliSVG(gorro); $('liliFim').innerHTML=liliSVG(gorro); $('liliTit').innerHTML=liliSVG(gorro);
   $('selo').textContent=d.selo||''; $('selo').style.display=d.selo?'':'none';
   // estrelinhas (sempre as mesmas: semente fixa)

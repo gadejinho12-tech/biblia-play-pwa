@@ -20,6 +20,10 @@
   "especial-natal-corte-musica": [
    "v-refrao",
    "v-fim"
+  ],
+  "especial-natal-trecho-gratis": [
+   "v-abertura",
+   "v-fim-gratis"
   ]
  },
  "segmentos": {
@@ -573,6 +577,18 @@
     {
      "t": "Papai e mamãe: o filme completo do Natal e o jogo estão no Clubinho do Reino!",
      "fim": true
+    }
+   ]
+  },
+  "v-fim-gratis": {
+   "o": "v",
+   "musica": "caixinha",
+   "fim_min": 3.2,
+   "falas": [
+    {
+     "t": "Quer ver o resto? O Especial de Natal completo está grátis no Clubinho do Reino! O link está na bio.",
+     "fim": true,
+     "cartao": "<b>Quer ver o resto?</b> O Especial de Natal completo está <b>grátis</b> no Clubinho do Reino 👆 link na bio"
     }
    ]
   }
