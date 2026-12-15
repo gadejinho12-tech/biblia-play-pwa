@@ -32,7 +32,8 @@ for i, f in enumerate(d['falas']):
     if f.get('fim'): t += 0.25  # respiro antes do cartão final
     f['ini'] = round(t, 3); f['dur'] = round(len(a) / SR, 3); partes.append((t, a, not f.get('rec')))
     t += len(a) / SR + f.get('pausa', 0.3)
-fim = d['falas'][-1]; total = max(fim['ini'] + fim['dur'] + 0.9, fim['ini'] + d.get('fim_min', 2.4)); d['total'] = round(total, 2)
+fim = d['falas'][-1]; CAUDA = d.get('fim_cauda', 0.9)  # silêncio depois da última fala (curto = o loop volta logo para o gancho)
+total = max(fim['ini'] + fim['dur'] + CAUDA, fim['ini'] + d.get('fim_min', 2.4)); d['total'] = round(total, 2)
 N = int(total * SR); voz = np.zeros(N, np.float32); lili = np.zeros(N, np.float32)
 for ini, a, eh_lili in partes:
     k = int(ini * SR); voz[k:k + len(a)] += a[:N - k]
@@ -77,7 +78,7 @@ else:  # trecho do filme: acordes de cada cena + chuva na tempestade, caixinha n
             mus += ru / np.abs(ru).max() * 0.035 * w
     mus += caixinha(fim['ini'] - .3, total, 0.085) * np.clip((np.arange(N) / SR - (fim['ini'] - .3)) / .5, 0, 1)
 mix = voz + mus
-fade = int(.8 * SR); mix[-fade:] *= np.linspace(1, 0, fade); mix[:int(.02 * SR)] *= np.linspace(0, 1, int(.02 * SR))
+fade = int(min(.8, CAUDA) * SR); mix[-fade:] *= np.linspace(1, 0, fade); mix[:int(.02 * SR)] *= np.linspace(0, 1, int(.02 * SR))
 bruto = os.path.join(tmp, 'mix_bruto.wav'); saida = os.path.join(AQUI, 'tmp', nome + '.wav')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', bruto], input=mix.astype(np.float32).tobytes(), check=True)
 # normaliza em duas passadas (~ -16 LUFS, pico -1.5 dB)

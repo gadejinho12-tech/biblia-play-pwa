@@ -8,7 +8,8 @@
   const cache = () => { try{ return JSON.parse(localStorage.getItem(KEY) || 'null'); }catch(e){ return null; } };
   const setCache = o => { try{ o ? localStorage.setItem(KEY, JSON.stringify(o)) : localStorage.removeItem(KEY); }catch(e){} };
   const pageId = () => (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
-  const isFree = id => !ON || (C.GRATIS || []).includes(id);
+  const noPeriodo = id => { const per = (C.GRATIS_PERIODO || {})[id]; if(!per) return false; const t = Date.now(); return t >= Date.parse(per[0]) && t < Date.parse(per[1]); };
+  const isFree = id => !ON || (C.GRATIS || []).includes(id) || noPeriodo(id);
   // assinante = o servidor confirmou nos últimos 7 dias (funciona sem internet nesse período)
   const isSub = () => { if(!ON) return true; const c = cache(); return !!(c && c.ativo && Date.now() < (c.ate || 0)); };
   let sbP = null;
@@ -19,8 +20,15 @@
       const make = () => res(window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY, { auth:{ persistSession:true, storageKey:'bp_sessao' } }));
       if(window.supabase) return make();
       const s = document.createElement('script');
-      s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
-      s.onload = make; s.onerror = () => { sbP = null; rej(new Error('sem internet')); };
+      // primeiro a cópia do próprio site (mais rápida e não depende de outro servidor); se falhar, tenta o CDN
+      s.src = 'vendor/supabase-2.45.4.js';
+      s.onload = make;
+      s.onerror = () => {
+        const s2 = document.createElement('script');
+        s2.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+        s2.onload = make; s2.onerror = () => { sbP = null; window.BP_LOGIN_ERRO = 'motor'; rej(new Error('sem internet')); };
+        document.head.appendChild(s2);
+      };
       document.head.appendChild(s);
     });
     return sbP;
@@ -35,10 +43,10 @@
   async function refresh(){
     const s = await sb(); if(!s) return null;
     const { data:{ session } } = await s.auth.getSession();
-    if(!session){ setCache(null); return null; }
+    if(!session){ window.BP_LOGIN_ERRO = /[?&#](code|access_token)=/.test(location.href) ? 'volta-sem-sessao' : 'sem-sessao'; setCache(null); return null; }
     const email = (session.user.email || '').toLowerCase();
     const { data, error } = await s.from('assinantes').select('status,plano,expira_em').eq('email', email).maybeSingle();
-    if(error) return cache();
+    if(error){ window.BP_LOGIN_ERRO = 'consulta: ' + (error.code || error.message || ''); return cache(); }
     const o = { email, ativo: ativoDe(data), status: data ? data.status : 'sem_assinatura', plano: data && data.plano, expira: data && data.expira_em, ate: Date.now() + OFFLINE_DIAS*864e5 };
     setCache(o); return o;
   }
@@ -78,6 +86,20 @@
 
   window.BPConta = { ON, isFree, isSub, refresh, sendCode, verify, google, logout, cache, pageId, config: C };
   // portão: página paga sem assinatura → página "Assinar" (e volta depois)
-  if(ON && !isFree(pageId()) && !isSub()) location.replace('assinar.html?de=' + encodeURIComponent(pageId()));
-  else if(ON && cache() && navigator.onLine !== false) refresh().catch(()=>{});
+  // Tem login guardado (ou acabou de voltar do Google) mas a página ainda não sabe? Confere antes de trancar.
+  const temSessao = () => { try{ return !!localStorage.getItem('bp_sessao'); }catch(e){ return false; } };
+  const voltaLogin = /[?&#](code|access_token)=/.test(location.href);
+  const assinar = 'assinar.html?de=' + encodeURIComponent(pageId());
+  if(ON && !isFree(pageId()) && !isSub()){
+    if(temSessao() || voltaLogin){
+      document.documentElement.style.visibility = 'hidden';
+      refresh().then(o => { if(o && o.ativo){ document.documentElement.style.visibility = ''; location.reload(); } else location.replace(assinar); })
+               .catch(() => location.replace(assinar));
+    } else location.replace(assinar);
+  }
+  else if(ON && pageId() !== 'entrar' && (cache() || temSessao() || voltaLogin) && navigator.onLine !== false){
+    // atualiza em segundo plano; se a assinatura mudou (ex.: acabou de entrar), recarrega para destrancar os filmes
+    const antes = isSub();
+    refresh().then(o => { if(!!(o && o.ativo) !== antes) location.reload(); }).catch(()=>{});
+  }
 })();

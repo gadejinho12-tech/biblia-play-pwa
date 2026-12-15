@@ -1,0 +1,70 @@
+{
+ "titulo": "Obrigado pela comida",
+ "subtitulo": "para cantar antes de comer",
+ "audio": "audio/obrigado-pela-comida.mp3",
+ "cena": "dia",
+ "clima": "oracao",
+ "bpm": 100,
+ "objetos": ["mesa"],
+ "lili": {"chao": 1390},
+ "letra": [
+  {"ini": 2.0, "fim": 3.65, "texto": "Hora de comer!"},
+  {"ini": 3.7, "fim": 5.7, "texto": "Mãozinhas juntas..."},
+  {"ini": 5.9, "fim": 7.7, "texto": "vamos agradecer!"},
+  {"ini": 9.2, "fim": 12.6, "texto": "Obrigado, Senhor, pela comida,", "destaque": true},
+  {"ini": 13.4, "fim": 15.75, "texto": "pelo arroz, pelo feijão,"},
+  {"ini": 15.75, "fim": 18.4, "texto": "pela fruta, pela água"},
+  {"ini": 18.4, "fim": 20.8, "texto": "e pelo pão de cada dia!"},
+  {"ini": 20.8, "fim": 22.95, "texto": "Abençoa quem cozinhou"},
+  {"ini": 22.95, "fim": 25.7, "texto": "e dá comida a quem não tem."},
+  {"ini": 26.0, "fim": 28.1, "texto": "Amém, amém, amém!", "destaque": true},
+  {"ini": 28.4, "fim": 31.8, "texto": "Obrigado, Senhor, pela comida,", "destaque": true},
+  {"ini": 32.6, "fim": 34.95, "texto": "pelo arroz, pelo feijão,"},
+  {"ini": 34.95, "fim": 37.6, "texto": "pela fruta, pela água"},
+  {"ini": 37.6, "fim": 40.0, "texto": "e pelo pão de cada dia!"},
+  {"ini": 40.0, "fim": 42.15, "texto": "Abençoa quem cozinhou"},
+  {"ini": 42.15, "fim": 44.9, "texto": "e dá comida a quem não tem."},
+  {"ini": 45.2, "fim": 47.3, "texto": "Amém, amém, amém!", "destaque": true},
+  {"ini": 48.1, "fim": 51.3, "texto": "Agora sim: bom apetite!", "destaque": true}
+ ],
+ "poses": [
+  {"ini": 0, "fim": 7.7, "pose": "open"},
+  {"ini": 26.0, "fim": 28.3, "pose": "armsup"},
+  {"ini": 45.2, "fim": 47.6, "pose": "armsup"},
+  {"ini": 47.6, "fim": 999, "pose": "laugh"}
+ ],
+ "takes": [
+  {
+   "ini": 0,
+   "fim": 28.3,
+   "elenco": [
+    {"id": "esposa", "x": 105, "y": 1395, "escala": 2.7, "fase": 0},
+    {"id": "noe", "x": 975, "y": 1395, "escala": 2.7, "fase": 1.2},
+    {"id": "filho", "x": 215, "y": 1500, "escala": 2.7, "fase": 0.5},
+    {"id": "crianca", "x": 865, "y": 1500, "escala": 2.7, "fase": 1.9}
+   ]
+  },
+  {
+   "ini": 28.3,
+   "fim": 47.6,
+   "elenco": [
+    {"id": "maria", "x": 105, "y": 1395, "escala": 2.7, "fase": 0.3},
+    {"id": "jose", "x": 975, "y": 1395, "escala": 2.7, "fase": 1.5},
+    {"id": "crianca", "x": 215, "y": 1500, "escala": 2.7, "fase": 0},
+    {"id": "davi", "x": 865, "y": 1500, "escala": 2.9, "fase": 2.2}
+   ]
+  },
+  {
+   "ini": 47.6,
+   "fim": null,
+   "elenco": [
+    {"id": "esposa", "x": 95, "y": 1390, "escala": 2.5, "fase": 0},
+    {"id": "noe", "x": 985, "y": 1390, "escala": 2.5, "fase": 1.2},
+    {"id": "filho", "x": 205, "y": 1500, "escala": 2.6, "fase": 0.5},
+    {"id": "crianca", "x": 875, "y": 1500, "escala": 2.6, "fase": 1.9},
+    {"id": "maria", "x": 250, "y": 1345, "escala": 2.2, "fase": 2.5},
+    {"id": "jose", "x": 830, "y": 1345, "escala": 2.2, "fase": 0.9}
+   ]
+  }
+ ]
+}

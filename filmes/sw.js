@@ -1,6 +1,6 @@
 // Clubinho do Reino Filmes — funciona sem internet depois do primeiro acesso.
 // IMPORTANTE: ao publicar uma versão nova, aumente a VERSAO para os aparelhos baixarem tudo de novo.
-const VERSAO='filmes-v33';
+const VERSAO='filmes-v48';
 const ARQUIVOS=[
   './',
   './ajudante.html',
@@ -9,21 +9,28 @@ const ARQUIVOS=[
   './bonus.html',
   './bonus/criacao.png',
   './bonus/noe.png',
+  './bonus/jose.png','./bonus/jerico.png',
   './bonus/davi.png',
   './bonus/jonas.png',
   './bonus/rute.png',
+  './bonus/ester.png','./bonus/moises.png','./bonus/samuel.png',
   './bonus/natal.png',
+  './bonus/pesca.png',
   './bonus/tempestade.png',
   './bonus/ovelha.png',
+  './bonus/filho.png',
   './bonus/paes.png',
   './bonus/zaqueu.png',
+  './bonus/samaritano.png','./bonus/criancas.png',
   './cacapalavras.html',
   './conta-config.js',
   './tema-biblinha.css',
   './biblinha.js',
   './lili.svg',
   './lili-festa.svg',
+  './lili-noite.svg',
   './conta.js',
+  './vendor/supabase-2.45.4.js',
   './entrar.html',
   './privacidade.html',
   './termos.html',
@@ -35,18 +42,27 @@ const ARQUIVOS=[
   './capa-noe.jpg',
   './capa-tempestade.jpg',
   './criacao.html',
+  './criancas.html',
   './davi.html',
+  './filho.html','./ester.html',
   './index.html',
+  './jerico.html',
   './jonas.html',
+  './moises.html','./jose.html',
+  './musicas.html',
+  './musicas-dados.js',
+  './musicas/vem-pro-clubinho.jpg', // as capas sim; os vídeos .mp4 NÃO entram aqui (são grandes): tocam pela internet
   './marca.html',
   './memoria.html',
   './natal.html',
   './noe.html',
   './ovelha.html',
   './paes.html',
+  './pesca.html',
   './pais.html',
   './quiz.html',
   './rute.html',
+  './samaritano.html','./samuel.html',
   './tempestade.html',
   './zaqueu.html',
   './manifest.json',
@@ -59,7 +75,9 @@ self.addEventListener('install',e=>{ e.waitUntil(caches.open(VERSAO).then(c=>c.a
 self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSAO).map(k=>caches.delete(k))))); self.clients.claim(); });
 // Páginas (filmes e jogos): busca a versão mais nova na internet; sem internet, usa a cópia guardada.
 // Imagens e ícones: usa a cópia guardada (mais rápido).
+// Vídeos (músicas da Lili): o service worker não mexe; o navegador busca direto, em pedaços (Range), sem guardar.
 self.addEventListener('fetch',e=>{ if(e.request.method!=='GET') return;
+  if(/\.(mp4|webm)$/.test(new URL(e.request.url).pathname)) return;
   const save=r=>{ if(r && (r.ok||r.type==='opaque')){ const cp=r.clone(); caches.open(VERSAO).then(c=>c.put(e.request,cp)); } return r; };
   const page=e.request.mode==='navigate' || /\.(html|js|json)$|\/$/.test(new URL(e.request.url).pathname);
   if(page){ e.respondWith(fetch(e.request,{cache:'no-cache'}).then(save).catch(()=>caches.match(e.request,{ignoreSearch:true}))); return; }

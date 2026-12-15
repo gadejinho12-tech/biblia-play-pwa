@@ -91,7 +91,7 @@ SC.estrelas_n = t=>{ LIGHT.dx=-1; LIGHT.rim='#cfd8ff'; LIGHT.rimA=.6; setCam([0,
 };
 //@@ROTEIRO
 const CH=[ 'Um dia de ensino', 'A grande tempestade', 'Mestre, salva-nos!', 'Quem é este?' ];
-const N=(t)=>({who:'Narrador',text:t}), JES=t=>({who:'Jesus',text:t,talk:'jesus'}), PED=t=>({who:'Pedro',text:t,talk:'pedro'});
+const N=(t)=>({who:'Narrador',text:t}), JES=t=>({who:'Jesus',text:t,talk:'jesus'}), PED=t=>({who:'Pedro',text:t,talk:'pedro'}), DIS=t=>({who:'Discípulos',text:t,talk:'pedro'});
 const SCRIPT=[
   {card:0},
   {sc:'praia_ensino', ...N('Jesus passou o dia inteiro ensinando uma multidão, na beira do mar da Galileia.')},
@@ -102,13 +102,13 @@ const SCRIPT=[
   {sc:'tempestade_n', ...PED('Segurem firme! Tirem a água! O barco vai afundar!')},
   {sc:'tempestade_dorme', ...N('E Jesus? Continuava dormindo, tranquilo, lá na parte de trás do barco.')},
   {card:2},
-  {sc:'acorda', ...PED('Mestre! Acorda! O senhor não se importa que a gente afunde? (Marcos 4:38)')},
+  {sc:'acorda', ...DIS('Mestre! Acorda! O senhor não se importa que a gente afunde? (Marcos 4:38)')},
   {sc:'acorda', ...N('Jesus se levantou, falou com o vento, e disse ao mar:')},
   {sc:'acalma', ...JES('Silêncio! Aquiete-se! (Marcos 4:39)')},
   {sc:'acalma', ...N('E o vento parou. O mar ficou liso como um espelho, e houve uma grande calmaria.')},
   {card:3},
   {sc:'calma_n', ...JES('Por que vocês ficaram com tanto medo? Ainda não confiam em mim? (Marcos 4:40)')},
-  {sc:'estrelas_n', ...PED('Quem é este, que até o vento e o mar lhe obedecem? (Marcos 4:41)')},
+  {sc:'estrelas_n', ...DIS('Quem é este, que até o vento e o mar lhe obedecem? (Marcos 4:41)')},
   {sc:'estrelas_n', ...N('Os discípulos entenderam: com Jesus no barco, não precisavam ter medo de nada.')},
   {summary:true, sc:'estrelas_n', ...N('Hoje aprendemos: Jesus tem poder sobre tudo, e quando temos medo, podemos chamar por Ele.')},
 ];

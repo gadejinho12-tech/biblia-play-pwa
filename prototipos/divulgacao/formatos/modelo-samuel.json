@@ -1,0 +1,75 @@
+{
+ "nome": "modelo-samuel",
+ "filme": "samuel",
+ "selo": "💡 Você sabia?",
+ "musica": "caixinha",
+ "fimCartao": "<b>Pais:</b> o filme completo e o jogo do Samuel estão no Clubinho do Reino",
+ "falas": [
+  {
+   "t": "Alguém chamou o menino no meio da noite?!",
+   "topo": "Alguém chamou o menino <em>de noite?!</em> 🌙",
+   "semLegenda": true,
+   "cena": [
+    11,
+    1.5
+   ],
+   "humor": "susto",
+   "pausa": 0.35,
+   "zoom": 1.5,
+   "foco": "70% 62%"
+  },
+  {
+   "t": "É verdade! Samuel achou que era Eli… e correu três vezes!",
+   "leg": [
+    "É verdade! Samuel achou que era Eli…",
+    "e correu <em>três vezes!</em>"
+   ],
+   "cena": [
+    13,
+    2.0
+   ],
+   "ref": "1 Samuel 3:8",
+   "pausa": 0.3,
+   "zoom": 1.4,
+   "foco": "40% 62%"
+  },
+  {
+   "t": "Eli ensinou: diga “Fala, Senhor, o teu servo está ouvindo”.",
+   "leg": [
+    "Eli ensinou: diga “Fala, Senhor,",
+    "o teu servo <em>está ouvindo</em>”."
+   ],
+   "cena": [
+    15,
+    2.0
+   ],
+   "ref": "1 Samuel 3:9",
+   "pausa": 0.3,
+   "zoom": 1.35,
+   "foco": "35% 55%"
+  },
+  {
+   "t": "Era Deus! E Samuel respondeu assim.",
+   "leg": [
+    "Era <em>Deus!</em>",
+    "E Samuel respondeu assim."
+   ],
+   "cena": [
+    18,
+    2.0
+   ],
+   "ref": "1 Samuel 3:10",
+   "humor": "feliz",
+   "pausa": 0.3,
+   "zoom": 1.4,
+   "foco": "55% 62%"
+  },
+  {
+   "t": "Papai e mamãe: o filme completo e o jogo do Samuel estão no Clubinho do Reino!",
+   "fim": true,
+   "pais": true
+  }
+ ],
+ "fim_min": 3.0,
+ "fim_cauda": 0.6
+}

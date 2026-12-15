@@ -26,7 +26,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .brand svg{width:36px;height:36px}
 .word{font:900 21px/1 var(--display);letter-spacing:-.01em;white-space:nowrap}
 .word i{color:var(--estrela)}
-.pill{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:8px 13px;font:800 14px var(--body);text-decoration:none;cursor:pointer;background:rgba(255,246,224,.1);color:#fff6e0;box-shadow:inset 0 0 0 1.5px rgba(255,246,224,.18)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:8px 13px;min-height:44px;font:800 14px var(--body);text-decoration:none;cursor:pointer;background:rgba(255,246,224,.1);color:#fff6e0;box-shadow:inset 0 0 0 1.5px rgba(255,246,224,.18)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;font:900 16px var(--body);text-decoration:none;cursor:pointer}
 .btn.play{background:linear-gradient(180deg,var(--estrela2),var(--estrela));color:#3a2408;box-shadow:0 5px 0 #b97f22}
 .btn.play:active{transform:translateY(2px);box-shadow:0 3px 0 #b97f22}
@@ -86,6 +86,7 @@ body{background:radial-gradient(120% 90% at 70% 0%,var(--noite2),var(--noite) 60
 </defs></svg>
 <header class="bar gut"><div class="in"><a class="brand" href="index.html"><svg aria-hidden="true"><use href="#logo"/></svg><span class="word"><span>Clubinho <b>do Reino</b></span></span></a><a class="pill" href="index.html">← Estante</a></div></header>
 <main class="gut wrapc">
+  <div class="card tc" id="s0" hidden><img class="lili-oi" src="lili.svg" alt=""><h1 class="tc">Entrando na sua conta…</h1><p class="tc sub">Só um instantinho, já vamos para a estante. 🐑</p></div>
   <form class="card" id="s1">
     <img class="lili-oi" src="lili.svg" alt="">
     <h1 class="tc">Que bom ver você!</h1>
@@ -132,10 +133,13 @@ if(B&&B.ON&&B.config.GOOGLE){ $('gBox').hidden=false; $('codBox').hidden=true; $
   $('gBtn').onclick=async()=>{ if(embutido){ $('mg').className='msg err'; $('mg').textContent='O Google não deixa entrar por dentro do Instagram, TikTok ou WhatsApp. Toque nos três pontinhos e escolha "Abrir no navegador", ou use o código no e-mail aqui embaixo.'; $('codBox').hidden=false; $('codAbre').hidden=true; return; }
     marca(); $('gBtn').disabled=true; $('mg').className='msg'; $('mg').textContent='Abrindo o Google…';
     try{ await B.google(location.href.split('#')[0]); }catch(err){ $('gBtn').disabled=false; $('mg').className='msg err'; $('mg').textContent='Não deu para abrir o Google agora. Tente de novo ou use o código no e-mail.'; } }; }
-const marca=()=>{ try{ sessionStorage.setItem('bp_entrando','1'); }catch(e){} };
+// volta do Google: o endereço chega com ?code= (ou #access_token=). Guardamos isso antes do Supabase limpar o endereço.
+const voltouDoGoogle=/[?&#](code|access_token)=/.test(location.href);
+// marca "estou entrando" por 10 min. Fica no localStorage porque no celular o Google pode voltar em outra aba.
+const marca=()=>{ try{ localStorage.setItem('bp_entrando',String(Date.now())); sessionStorage.setItem('bp_entrando','1'); }catch(e){} };
 function done(o){
   // acabou de entrar e tem assinatura: vai direto para a plataforma (sem a tela "Tudo liberado")
-  let agora=false; try{ agora=sessionStorage.getItem('bp_entrando')==='1'; sessionStorage.removeItem('bp_entrando'); }catch(e){}
+  let agora=voltouDoGoogle; try{ const t=+localStorage.getItem('bp_entrando')||0; if(sessionStorage.getItem('bp_entrando')==='1'||Date.now()-t<6e5) agora=true; sessionStorage.removeItem('bp_entrando'); localStorage.removeItem('bp_entrando'); }catch(e){}
   if(o&&o.ativo&&agora){ location.replace((de||'index')+'.html'); return; }
   show(3); if(o&&o.ativo){ $('t3').textContent='Tudo liberado!'; $('p3').textContent='Assinatura ativa para '+o.email+'.'; $('go').href=(de||'index')+'.html'; $('go').textContent=de?'Continuar de onde parei':'Ir para a estante'; }
   else { $('t3').textContent='Você entrou, mas…'; $('p3').textContent='Não achamos assinatura ativa para '+(o?o.email:'esse e-mail')+'. Se você acabou de pagar, espere 1 minutinho e entre de novo. Se usou outro e-mail na compra, saia e entre com ele.'; $('go').href='assinar.html'; $('go').textContent='Ver os planos'; } }
@@ -148,5 +152,9 @@ $('s2').onsubmit=async e=>{ e.preventDefault(); $('ver').disabled=true; $('m2').
   $('ver').disabled=false; };
 $('back').onclick=()=>show(1);
 $('out').onclick=async()=>{ await B.logout(); show(1); };
-if(B&&B.ON) B.refresh().then(o=>{ if(o) done(o); }).catch(()=>{});
+// voltando do Google: mostra "Entrando…" em vez da tela de login, para ninguém sair antes de terminar
+if(B&&B.ON&&voltouDoGoogle){ $('s1').hidden=true; $('s0').hidden=false;
+  setTimeout(()=>{ if(!$('s0').hidden){ $('s0').hidden=true; show(1); $('mg').className='msg err'; $('mg').textContent='Demorou mais que o normal. Confira a internet e toque em "Entrar com Google" de novo. (código: '+(window.BP_LOGIN_ERRO||'demora')+')'; } },20000); }
+const falhou=()=>{ $('s0').hidden=true; show(1); $('mg').className='msg err'; $('mg').textContent='Não conseguimos terminar o login. Toque em "Entrar com Google" de novo. Se continuar, mande um print para o suporte (código: '+(window.BP_LOGIN_ERRO||'?')+').'; if(B.config.GOOGLE){ $('gBox').hidden=false; } };
+if(B&&B.ON) B.refresh().then(o=>{ $('s0').hidden=true; if(o) done(o); else if(voltouDoGoogle) falhou(); }).catch(()=>{ if(voltouDoGoogle) falhou(); else { $('s0').hidden=true; show(1); } });
 </script>

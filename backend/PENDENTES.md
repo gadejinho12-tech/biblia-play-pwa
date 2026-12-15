@@ -47,6 +47,10 @@ Para cada filme: roteiro e fases aprovados pelo dono → cenas → vozes → jog
 ## Próximas histórias e padrão de produção (04/12)
 - Lista de temas e regras (mesmas vozes, só pt-BR, modelo "Você sabia?" para as redes) em prototipos/roteiros/PROXIMAS-HISTORIAS.md. Ainda não produzir.
 
+## Marca verificada no Google (07/12) — CUIDADOS
+- A tela "Entrar com Google" mostra "Clubinho do Reino" + logo (marca verificada e publicada).
+- NÃO mudar sem avisar o dono (pode derrubar a verificação): endereço e conteúdo de /filmes/privacidade.html (trecho dos dados do Google), página inicial (nome + descrição + link da privacidade), endereço de /filmes/termos.html, registro TXT google-site-verification no DNS, nome/logo/links no Google Cloud, escopos (só nome, e-mail, foto).
+
 ## 2. De graça, quando der
 - [x] Supabase biblia-play reativado (26/11) e webhook da Kiwify testado: funcionou (registro de teste apagado)
 - [ ] Antes de vender: gerar token novo do webhook na Kiwify (o atual apareceu num print) e atualizar o segredo KIWIFY_TOKEN no Supabase

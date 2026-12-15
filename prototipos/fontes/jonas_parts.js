@@ -124,7 +124,7 @@ const SCRIPT=[
   {card:0},
   {sc:'chamado_j', ...N('Jonas era um profeta. Um dia, Deus falou com ele.')},
   {sc:'chamado_j', ...DEUS('Jonas, vá até a grande cidade de Nínive, e avise o povo para deixar o mal. (Jonas 1:2)')},
-  {sc:'chamado_j', ...JON('Nínive? Aquele povo é muito mau! Eu não quero ir... vou fugir para bem longe!')},
+  {sc:'chamado_j', ...JON('Nínive? Eu sei que Deus vai perdoar aquele povo... Eu não quero ir! Vou fugir para bem longe!')},
   {sc:'porto', ...N('Jonas entrou num navio que ia para o lado contrário: para Társis. (Jonas 1:3)')},
   {card:1},
   {sc:'tempestade_j', ...N('Mas Deus mandou um vento muito forte, e uma grande tempestade sacudiu o navio. (Jonas 1:4)')},
@@ -138,7 +138,7 @@ const SCRIPT=[
   {card:3},
   {sc:'praia', ...DEUS('Jonas, vá a Nínive, e entregue a minha mensagem. (Jonas 3:2)')},
   {sc:'ninive', ...N('Dessa vez, Jonas obedeceu. Ele avisou o povo de Nínive, e todos se arrependeram, do rei até as crianças. (Jonas 3:5)')},
-  {sc:'ninive_festa', ...N('E Deus perdoou a cidade inteira, porque Ele ama todas as pessoas. (Jonas 4:11)')},
+  {sc:'ninive_festa', ...N('E Deus perdoou a cidade inteira, porque Ele ama todas as pessoas. (Jonas 3:10; 4:11)')},
   {summary:true, sc:'ninive_festa', ...N('Hoje aprendemos com Jonas: Deus dá uma segunda chance, e ama todas as pessoas.')},
 ];
 let vi=0; SCRIPT.forEach(l=>{ if(l.card==null){ vi++; l.rec='v'+String(vi).padStart(2,'0'); } else l.rec='c'+(l.card+1); });

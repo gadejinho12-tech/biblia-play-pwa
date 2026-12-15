@@ -67,8 +67,27 @@ tr:first-child td{border-top:0}
 .tag.ok{background:#e4f2d8;color:#3f7a2e}
 .danger{color:#fff;background:linear-gradient(180deg,#e08070,#c0503a)}
 .steps{margin:0;padding-left:20px;line-height:1.6;color:var(--ink)}
+.box h3{font:800 17px/1.2 var(--display);margin:4px 0 0}
+/* trava para adultos: a criança não entra sozinha na área dos pais */
+#gate{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;overflow:auto;background:var(--paper);padding:20px 16px}
+#gate .page{max-width:380px;width:100%}
+#gate h2{font:800 clamp(24px,6.4vw,32px)/1.15 var(--display)}
+#gate input{width:100%;max-width:220px;font:800 34px var(--body);text-align:center;color:var(--ink);background:var(--card);border:2px solid rgba(58,44,36,.2);border-radius:14px;padding:10px 12px;-webkit-user-select:text;user-select:text}
+#gate input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#gate .btn{min-height:56px;min-width:140px;font-size:19px}
+#gateMsg{min-height:1.4em;margin:0;color:var(--bad);font-weight:800}
+body.locked .wrap{visibility:hidden}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap"><link rel="stylesheet" href="tema-biblinha.css"><script src="biblinha.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap"><link rel="stylesheet" href="tema-biblinha.css"><script src="biblinha.js" defer></script><script src="conta-config.js"></script><script src="conta.js"></script>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateQ">
+  <form class="page" id="gateForm" autocomplete="off">
+    <div class="eyebrow">Só para adultos</div>
+    <h2 id="gateQ">Para os pais: quanto é <span style="white-space:nowrap">7 × 8?</span></h2>
+    <input id="gateIn" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" aria-label="Resposta" enterkeyhint="done">
+    <p id="gateMsg" aria-live="polite"></p>
+    <div class="row"><button class="btn go" type="submit">Entrar</button><a class="btn ghost" href="index.html">📚 Voltar</a></div>
+  </form>
+</div>
 <div class="wrap">
   <div class="top"><a class="pill" href="index.html">📚 Estante</a><h1>Área dos Pais</h1><span style="width:96px"></span></div>
 
@@ -98,24 +117,33 @@ tr:first-child td{border-top:0}
 
   <section class="box">
     <h2>📲 Instalar no celular</h2>
-    <p>O Clubinho do Reino pode ficar na tela inicial, como um aplicativo, e funciona mesmo sem internet depois de aberto uma vez.</p>
+    <p>O Clubinho do Reino pode ficar na tela inicial do celular ou tablet, como um aplicativo.</p>
     <div class="row" style="justify-content:flex-start"><button class="btn go" id="install" hidden>📲 Instalar agora</button></div>
     <ol class="steps">
       <li><b>Android (Chrome):</b> toque nos 3 pontinhos ⋮ → <b>Instalar app</b> (ou "Adicionar à tela inicial").</li>
-      <li><b>iPhone (Safari):</b> toque em compartilhar ⬆️ → <b>Adicionar à Tela de Início</b>.</li>
+      <li><b>iPhone (Safari):</b> toque em <b>Compartilhar</b> ⬆️ → <b>Adicionar à Tela de Início</b>.</li>
     </ol>
+    <h3>📴 E sem internet?</h3>
+    <p>Abra o Clubinho uma vez com internet (de preferência no Wi-Fi): os filmes e os jogos são guardados no aparelho e depois funcionam mesmo sem internet. Para garantir, abra cada filme uma vez com internet antes de uma viagem.</p>
+    <p>O login e a assinatura precisam de internet de vez em quando: o aparelho confirma a assinatura e ela continua valendo sem internet por até 7 dias.</p>
+  </section>
+
+  <section class="box" id="contaBox">
+    <h2>👤 Sua conta</h2>
+    <p id="contaTxt">Você não entrou na conta neste aparelho.</p>
+    <div class="row" style="justify-content:flex-start"><a class="btn go" id="contaEntrar" href="entrar.html">Entrar na conta</a><button class="btn ghost" id="contaSair" hidden>🚪 Sair da conta</button></div>
   </section>
 
   <section class="box">
     <h2>🧹 Apagar progresso</h2>
     <p>Apaga filmes assistidos, estrelas, moedinhas, a Minha Arca e o ajudante deste aparelho (por exemplo, para outra criança começar do zero). As configurações acima continuam.</p>
     <div class="row" style="justify-content:flex-start" id="eraseRow"><button class="btn ghost" id="erase">Apagar progresso…</button></div>
-    <div class="row" style="justify-content:flex-start" id="confirmRow" hidden><b style="align-self:center">Tem certeza?</b><button class="btn danger" id="yes">Sim, apagar</button><button class="btn ghost" id="no">Cancelar</button></div>
+    <div class="row" style="justify-content:flex-start" id="confirmRow" hidden><b style="align-self:center">Tem certeza? Não dá para desfazer.</b><button class="btn danger" id="yes">Sim, apagar</button><button class="btn ghost" id="no">Cancelar</button></div>
   </section>
 </div>
 <script>
 const $ = id => document.getElementById(id);
-const FILMS=[['criacao','A Criação'],['noe','Noé e a Arca'],['davi','Davi e Golias'],['jonas','Jonas e o Grande Peixe'],['rute','Rute e Boaz'],['natal','O Nascimento de Jesus'],['tempestade','Jesus Acalma a Tempestade'],['ovelha','A Ovelha Perdida'],['paes','Pães e Peixes'],['zaqueu','Zaqueu']];
+const FILMS=[['criacao','A Criação'],['noe','Noé e a Arca'],['samuel','Samuel Ouve a Voz de Deus'],['jerico','As Muralhas de Jericó'],['jose','José e a Túnica Colorida'],['moises','Moisés e o Mar Aberto'],['davi','Davi e Golias'],['jonas','Jonas e o Grande Peixe'],['rute','Rute e Boaz'],['ester','Ester, a Rainha Corajosa'],['natal','O Nascimento de Jesus'],['pesca','A Pesca Maravilhosa'],['tempestade','Jesus Acalma a Tempestade'],['ovelha','A Ovelha Perdida'],['filho','O Filho que Voltou'],['paes','Pães e Peixes'],['zaqueu','Zaqueu'],['criancas','Jesus e as Crianças'],['samaritano','O Bom Samaritano']];
 const GAMES=[['cacapalavras','Caça-palavras'],['memoria','Jogo da memória'],['quiz','Quiz bíblico']];
 function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 function cfg(){ try{ return JSON.parse(get('bp_cfg')||'{}'); }catch(e){ return {}; } }
@@ -129,9 +157,27 @@ function render(){ const t=$('prog'); t.innerHTML='';
   t.insertAdjacentHTML('beforeend',`<tr><td>🚢 Minha Arca</td><td><span class="tag">${A.length+D.length} de 22 figurinhas</span></td><td>🪙 ${+(get('bp_moedas')||0)}</td></tr>`);
   for(const [id,name] of GAMES){ const st=+(get('bp_'+id+'_estrelas')||0); t.insertAdjacentHTML('beforeend',`<tr><td>🎲 ${name}</td><td></td><td>${stars(st)}</td></tr>`); } }
 render();
-$('erase').onclick=()=>{ $('eraseRow').hidden=true; $('confirmRow').hidden=false; };
+$('erase').onclick=()=>{ $('eraseRow').hidden=true; $('confirmRow').hidden=false; $('no').focus(); };
 $('no').onclick=()=>{ $('eraseRow').hidden=false; $('confirmRow').hidden=true; };
 $('yes').onclick=()=>{ try{ Object.keys(localStorage).filter(k=>k.startsWith('bp_') && k!=='bp_cfg').forEach(k=>localStorage.removeItem(k)); }catch(e){} render(); $('eraseRow').hidden=false; $('confirmRow').hidden=true; $('saved').textContent=''; $('erase').textContent='Progresso apagado ✓'; };
+/* trava para adultos (vale até fechar o navegador) */
+(function(){ const KEY='bp_pais_ok'; let ok=false; try{ ok=sessionStorage.getItem(KEY)==='1'; }catch(e){}
+  if(ok){ $('gate').remove(); return; }
+  document.body.classList.add('locked'); let ans=0;
+  const novo=()=>{ const a=6+Math.floor(Math.random()*4), b=6+Math.floor(Math.random()*4); ans=a*b; $('gateQ').innerHTML='Para os pais: quanto é <span style="white-space:nowrap">'+a+' × '+b+'?</span>'; $('gateIn').value=''; };
+  novo(); setTimeout(()=>{ try{ $('gateIn').focus(); }catch(e){} },50);
+  $('gateIn').oninput=()=>{ $('gateIn').value=$('gateIn').value.replace(/\D/g,''); };
+  $('gateForm').onsubmit=e=>{ e.preventDefault(); const v=parseInt($('gateIn').value,10);
+    if(v===ans){ try{ sessionStorage.setItem(KEY,'1'); }catch(e){} document.body.classList.remove('locked'); $('gate').remove(); }
+    else { $('gateMsg').textContent='Ops, não é isso. Tente esta outra conta.'; novo(); } };
+})();
 let deferred=null; addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferred=e; $('install').hidden=false; });
 $('install').onclick=async()=>{ if(!deferred) return; deferred.prompt(); try{ await deferred.userChoice; }catch(e){} deferred=null; $('install').hidden=true; };
+
+/* sua conta: mostra o e-mail e permite sair */
+(function(){
+  const B=window.BPConta, c=B&&B.cache&&B.cache();
+  if(c&&c.email){ $('contaTxt').textContent='Conectado como '+c.email+(c.ativo?' · assinatura ativa ✅':' · sem assinatura ativa'); $('contaEntrar').hidden=true; $('contaSair').hidden=false; }
+  $('contaSair').onclick=async()=>{ $('contaSair').disabled=true; $('contaSair').textContent='Saindo…'; try{ if(B&&B.logout) await B.logout(); }catch(e){} location.href='entrar.html'; };
+})();
 </script>

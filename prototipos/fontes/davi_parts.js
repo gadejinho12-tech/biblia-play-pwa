@@ -143,7 +143,7 @@ const SCRIPT=[
   {card:2},
   {sc:'saul', ...SAUL('Você é só um menino! Ele é um guerreiro desde jovem. (1 Samuel 17:33)')},
   {sc:'saul', ...DAVI('O Senhor me livrou do leão e do urso. Ele também vai me livrar desse gigante! (1 Samuel 17:37)')},
-  {sc:'saul', ...N('O rei deu a sua armadura para Davi... mas ela era grande e pesada demais! Davi preferiu ir do jeito que era: com a sua funda e a sua fé.')},
+  {sc:'saul', ...N('O rei deu a sua armadura para Davi... mas Davi não estava acostumado com ela! Ele preferiu ir com o seu cajado, a sua funda e a sua fé.')},
   {sc:'riacho', ...N('No riacho, Davi escolheu cinco pedras bem lisinhas, e guardou na sua bolsa de pastor. (1 Samuel 17:40)')},
   {sc:'duelo', ...GOL('Rá, rá, rá, rá! Você vem me enfrentar com um pedaço de pau? Venha cá, menino!')},
   {sc:'duelo', ...DAVI('Você vem com espada e lança, mas eu vou em nome do Senhor dos Exércitos! (1 Samuel 17:45)')},
@@ -195,7 +195,7 @@ function startGame(){
 }
 function startPhase(n){ GS.stage='sling'; GS.phase=n; GS.misses=0; GS.hits=0; GS.hit=false; GS.hitT=0; GS.stone=null; GS.hold=false; GS.banner=2.8; GS.busy=1.2;
   const D=DPH[n-1]; gsay(D.voice[0],D.voice[1],true); $('gAn').textContent=D.name.split(' · ')[0]; hudPhase(); }
-function hudPhase(){ const n=GS.phase; $('gGol').textContent = n===1? ('🏺 Potes: '+GS.hits+' / 3') : (n===2? '🦁 Espante o leão' : (GS.hit? 'Golias: zonzo 💫' : 'Golias: de pé')); }
+function hudPhase(){ const n=GS.phase; $('gGol').textContent = n===1? ('🏺 Potes: '+GS.hits+' / 3') : (n===2? '🦁 Espante o leão' : (GS.hit? 'Golias: caiu! 💥' : 'Golias: de pé')); }
 function leaveGame(){ MODE='film'; document.body.classList.remove('game'); stopVoice(); $('ghud').hidden=true; $('gwin').hidden=true; subEl.classList.remove('on'); $('ctrl').hidden=false; $('top').hidden=false; }
 function toWorld(e){ const dpr=cv.width/innerWidth, offX=(cv.width-W*K)/2; const lx=(e.clientX*dpr-offX)/K, ly=e.clientY*dpr/K; const z=ZOOM*cam.z*PZ(); return { x:(lx-W/2)/z+cam.x, y:(ly-H*CY)/z+cam.y }; }
 function gameTap(e){
