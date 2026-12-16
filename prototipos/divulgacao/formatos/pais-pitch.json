@@ -1,0 +1,109 @@
+{
+  "nome": "pais-pitch",
+  "filme": "criacao",
+  "tema": "pais",
+  "voz": "pais",
+  "selo": "💛 Para os pais",
+  "musica": "suave",
+  "captura": [
+    720,
+    928
+  ],
+  "fimCartao": "Assista <b>A Criação</b> grátis<small>sem cadastro · o link está na bio 👆</small>",
+  "fim_min": 4.0,
+  "fim_cauda": 0.9,
+  "falas": [
+    {
+      "t": "Seu filho vai ver tela de qualquer jeito. A pergunta é: qual tela?",
+      "topo": "Seu filho vai ver tela. 📱<br>A pergunta é: <em>qual tela?</em>",
+      "semLegenda": true,
+      "cena": [
+        16,
+        1.0
+      ],
+      "pausa": 0.45,
+      "zoom": 1.3,
+      "foco": "50% 74%"
+    },
+    {
+      "t": "O Clubinho do Reino é tela boa: histórias da Bíblia em filmes curtinhos, narrados com carinho.",
+      "leg": [
+        "O Clubinho do Reino é <em>tela boa</em>:",
+        "histórias da Bíblia em <em>filmes curtinhos</em>."
+      ],
+      "cena": [
+        9,
+        2.5
+      ],
+      "pausa": 0.35,
+      "zoom": 1.3,
+      "foco": "50% 66%"
+    },
+    {
+      "t": "Fiéis à Bíblia, com a referência na tela.",
+      "leg": [
+        "<em>Fiéis à Bíblia</em>,",
+        "com a referência na tela."
+      ],
+      "cena": [
+        14,
+        2.0
+      ],
+      "ref": "Gênesis 1:27",
+      "refDestaque": true,
+      "pausa": 0.35,
+      "zoom": 1.35,
+      "foco": "52% 72%"
+    },
+    {
+      "t": "Sem anúncios, e sem o algoritmo escolhendo o próximo vídeo.",
+      "leg": [
+        "<em>Sem anúncios</em>, e sem o algoritmo",
+        "escolhendo o próximo vídeo."
+      ],
+      "cena": [
+        11,
+        3.0
+      ],
+      "pausa": 0.35,
+      "zoom": 1.25,
+      "foco": "50% 68%"
+    },
+    {
+      "t": "Depois do filme, um joguinho e uma atividade para imprimir.",
+      "leg": [
+        "Depois, um <em>joguinho</em>",
+        "e uma <em>atividade para imprimir</em>."
+      ],
+      "tela": [
+        {
+          "url": "filmes/memoria.html",
+          "js": "(async()=>{ const w=ms=>new Promise(r=>setTimeout(r,ms)); [...document.querySelectorAll('button.choice')][0].click(); await w(700); const by={}; document.querySelectorAll('.card').forEach(c=>(by[c.dataset.id]=by[c.dataset.id]||[]).push(c)); const ks=Object.keys(by); for(const k of ks.slice(0,2)){ by[k][0].click(); await w(300); by[k][1].click(); await w(900); } by[ks[2]][0].click(); })()"
+        },
+        "filmes/bonus/criacao.png"
+      ],
+      "pausa": 0.35,
+      "zoom": 1.04,
+      "foco": "50% 45%"
+    },
+    {
+      "t": "Em uns dez minutos, a história vira conversa em família. Para crianças a partir de dois anos.",
+      "leg": [
+        "Em uns dez minutos, a história vira",
+        "<em>conversa em família</em>. A partir de 2 anos."
+      ],
+      "cena": [
+        12,
+        2.0
+      ],
+      "pausa": 0.35,
+      "zoom": 1.3,
+      "foco": "50% 70%"
+    },
+    {
+      "t": "Assista A Criação grátis, sem cadastro. Se gostar, são quatorze reais e noventa por mês, com sete dias de garantia.",
+      "fim": true,
+      "pais": true
+    }
+  ]
+}
