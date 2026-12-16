@@ -1,6 +1,6 @@
 // Clubinho do Reino Filmes — funciona sem internet depois do primeiro acesso.
 // IMPORTANTE: ao publicar uma versão nova, aumente a VERSAO para os aparelhos baixarem tudo de novo.
-const VERSAO='filmes-v48';
+const VERSAO='filmes-v49';
 const ARQUIVOS=[
   './',
   './ajudante.html',
@@ -51,6 +51,7 @@ const ARQUIVOS=[
   './moises.html','./jose.html',
   './musicas.html',
   './musicas-dados.js',
+  './especial-natal.html','./especial/especial-natal.jpg',
   './musicas/vem-pro-clubinho.jpg', // as capas sim; os vídeos .mp4 NÃO entram aqui (são grandes): tocam pela internet
   './marca.html',
   './memoria.html',

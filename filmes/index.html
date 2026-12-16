@@ -134,6 +134,17 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(30px,5vw,48px);p
 .songs .thumb.sono img{inset:8% 0 auto;margin:auto;width:auto;height:78%;object-fit:contain}
 .songs .thumb.sono::after{content:"Em breve";position:absolute;right:10px;bottom:10px;font:900 12px var(--body);letter-spacing:.1em;text-transform:uppercase;background:#fff;color:var(--noite);padding:6px 10px;border-radius:999px;box-shadow:0 2px 0 #0002}
 .songs .card.breve{background:#F7F3E8}
+/* Especial de Natal (dezembro): faixa grande no topo da estante */
+.especial{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center;margin:6px 0 26px;padding:14px;border-radius:24px;background:linear-gradient(var(--noite),var(--noite2));color:#fff;text-decoration:none;box-shadow:0 6px 0 var(--noite3)}
+.especial .im{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}
+.especial .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.especial .im .playo{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--estrela);display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.especial .im .playo svg{width:26px;height:26px}
+.especial b.o{display:block;font:800 13px var(--body);letter-spacing:.14em;text-transform:uppercase;color:#FFC93C}
+.especial strong{display:block;font:800 clamp(24px,3.4vw,34px)/1.05 'Baloo 2',var(--body);margin:4px 0 6px}
+.especial span.t{display:block;font:700 16px/1.45 var(--body);color:#DDE3FF}
+.especial .go{display:inline-flex;margin-top:12px;background:#FF8A3D;color:#fff;border-radius:999px;padding:10px 20px;font:800 17px var(--body);box-shadow:0 5px 0 #D96A22}
+@media (max-width:640px){ .especial{grid-template-columns:minmax(0,1fr)} }
 .nx{justify-self:start;font:900 11px var(--body);letter-spacing:.12em;text-transform:uppercase;background:var(--estrela);color:var(--noite3);padding:4px 9px;border-radius:999px}
 
 /* família */
@@ -298,6 +309,7 @@ function bpAddCoins(n,why){ n=Math.round(n); if(!(n>0)) return; try{ localStorag
     <a href="#at">📜 Antigo Testamento</a><a href="#nt">✝️ Novo Testamento</a><a href="#musicas">🎵 Cante com a Lili</a><a href="#jogos">🎲 Jogos</a><a href="arca.html">🚢 Minha Arca</a><a href="bonus.html">🖍️ Para imprimir</a><a href="#familia">👨‍👩‍👧 Para a família</a>
   </nav>
   <main>
+    <a class="especial" id="especialNatal" href="especial-natal.html" hidden><span class="im"><img src="especial/especial-natal.jpg" alt="" loading="lazy" width="1280" height="720"><span class="playo"><svg aria-hidden="true"><use href="#tri"/></svg></span></span><span><b class="o">🎄 Grátis para todos</b><strong>Especial de Natal da Lili</strong><span class="t">A história do nascimento de Jesus, curiosidades e a música "O Maior Presente". 4 minutos para assistir em família.</span><span class="go">▶️ Assistir</span></span></a>
     <section id="at"><div class="rail-h"><h2>Antigo Testamento</h2><small>Assista e ganhe o jogo da história</small></div><div class="rail four" data-t="AT"></div></section>
     <section id="nt"><div class="rail-h"><h2>Novo Testamento</h2><small>A vida de Jesus</small></div><div class="rail four" data-t="NT"></div></section>
     <section id="musicas" class="songs"><div class="rail-h"><h2>🎵 Cante com a Lili</h2><small>Músicas para cantar e dançar junto · abertas para todos</small></div><div class="rail four" id="songs"></div></section>
@@ -875,6 +887,8 @@ const GAMES=[
 const SOON=[['Daniel na Cova dos Leões','Daniel 6','leao',1]];
 const starTxt=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 const TRI='<svg aria-hidden="true"><use href="#tri"/></svg>';
+// Especial de Natal: aparece até 06/01
+if(Date.now()<new Date('2027-01-07T00:00:00-03:00').getTime()) document.getElementById('especialNatal').hidden=false;
 
 const BC=window.BPConta||{ON:false,isFree:()=>true,isSub:()=>true};
 const LOCK=id=>BC.ON && !BC.isFree(id) && !BC.isSub();
