@@ -183,6 +183,17 @@ a.film:active{transform:translateY(1px)}
 .film .th img{width:100%;height:100%;object-fit:cover}
 .film .tg{position:absolute;left:8px;top:8px;font:900 11px var(--body);letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#fff;color:var(--tinta)}
 .film .tg.free{background:#2F7D22;color:#fff}
+/* Natal (até 06/01): faixa do Especial depois do topo e selo no filme do Natal */
+.natal{background:linear-gradient(#1d2150,#2b3172);color:#fff;padding-block:26px}
+.natal .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:center}
+.natal .im{position:relative;display:block;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 0 0 5px #ffffff22}
+.natal .im img{width:100%;height:100%;object-fit:cover;display:block}
+.natal .k{font:800 13px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--sol)}
+.natal h2{font:800 clamp(26px,4vw,38px)/1.05 var(--display);margin:6px 0 8px;color:#fff}
+.natal p{margin:0 0 14px;color:#DDE3FF;font-size:17px;line-height:1.5}
+.natal p b{color:#fff}
+.natal .acts{display:flex;gap:12px;flex-wrap:wrap}
+@media (max-width:760px){ .natal .in{grid-template-columns:minmax(0,1fr)} .natal .acts .btn{width:100%} }
 .film .tx{padding:10px 12px 14px}
 .film h3{font-size:18px;line-height:1.12}
 .film small{display:block;color:var(--tinta2);font:700 13px var(--body);margin-top:3px}
@@ -394,6 +405,20 @@ footer small{font:700 13px/1.5 var(--body);color:#C9D3E3}
   <div class="hill-end" aria-hidden="true"></div>
 </section>
 
+<!-- NATAL (some sozinha em 07/01) -->
+<section class="natal gut" id="natal" aria-labelledby="natalT" hidden><div class="in">
+  <a class="im" href="filmes/especial-natal.html" aria-label="Assistir o Especial de Natal da Lili"><img src="filmes/especial/especial-natal.jpg" width="1280" height="720" loading="lazy" alt="Especial de Natal da Lili"></a>
+  <div>
+    <span class="k">🎄 Grátis para todos neste Natal</span>
+    <h2 id="natalT">Especial de Natal da Lili</h2>
+    <p>A história do nascimento de Jesus, curiosidades do Natal e a música "O Maior Presente": <b>4 minutos para assistir em família</b>, sem cadastro. E o filme <b>O Nascimento de Jesus</b>, com o joguinho da Estrela de Belém, está <b>grátis até 27/12</b>.</p>
+    <div class="acts">
+      <a class="btn go" href="filmes/especial-natal.html"><span class="tri" aria-hidden="true"></span> Assistir o Especial</a>
+      <a class="btn white" href="filmes/natal.html">O Nascimento de Jesus</a>
+    </div>
+  </div>
+</div></section>
+
 <!-- 2. O QUE TEM -->
 <section class="sec gut" id="tem" aria-labelledby="temT"><div class="in">
   <div class="head c">
@@ -469,7 +494,7 @@ footer small{font:700 13px/1.5 var(--body);color:#C9D3E3}
     <a class="film" href="filmes/davi.html" aria-label="Assistir: Davi e Golias"><div class="th"><img src="venda/capa-davi.jpg" width="480" height="336" loading="lazy" alt=""></div><div class="tx"><h3>Davi e Golias</h3><small>1 Samuel 17</small></div></a>
     <a class="film" href="filmes/jonas.html" aria-label="Assistir: Jonas e o Grande Peixe"><div class="th"><img src="venda/capa-jonas.jpg" width="480" height="336" loading="lazy" alt=""></div><div class="tx"><h3>Jonas e o Grande Peixe</h3><small>Jonas 1–4</small></div></a>
     <a class="film" href="filmes/ester.html" aria-label="Assistir: Ester, a Rainha Corajosa"><div class="th"><img src="venda/capa-ester.jpg" width="480" height="336" loading="lazy" alt=""></div><div class="tx"><h3>Ester, a Rainha Corajosa</h3><small>Ester 2–8</small></div></a>
-    <a class="film" href="filmes/natal.html" aria-label="Assistir: O Nascimento de Jesus"><div class="th"><img src="venda/capa-natal.jpg" width="480" height="336" loading="lazy" alt=""></div><div class="tx"><h3>O Nascimento de Jesus</h3><small>Lucas 2 · Mateus 2</small></div></a>
+    <a class="film" href="filmes/natal.html" aria-label="Assistir: O Nascimento de Jesus"><div class="th"><img src="venda/capa-natal.jpg" width="480" height="336" loading="lazy" alt=""><span class="tg free" id="natalTag" hidden>🎁 Grátis até 27/12</span></div><div class="tx"><h3>O Nascimento de Jesus</h3><small>Lucas 2 · Mateus 2</small></div></a>
     <a class="film" href="filmes/pesca.html" aria-label="Assistir: A Pesca Maravilhosa"><div class="th"><img src="venda/capa-pesca.jpg" width="480" height="336" loading="lazy" alt=""></div><div class="tx"><h3>A Pesca Maravilhosa</h3><small>Lucas 5</small></div></a>
     <a class="film" href="filmes/tempestade.html" aria-label="Assistir: Jesus Acalma a Tempestade"><div class="th"><img src="venda/capa-tempestade.jpg" width="480" height="336" loading="lazy" alt=""></div><div class="tx"><h3>Jesus Acalma a Tempestade</h3><small>Marcos 4</small></div></a>
     <a class="film" href="filmes/ovelha.html" aria-label="Assistir: A Ovelha Perdida"><div class="th"><img src="venda/capa-ovelha.jpg" width="480" height="336" loading="lazy" alt=""></div><div class="tx"><h3>A Ovelha Perdida</h3><small>Lucas 15</small></div></a>
@@ -628,6 +653,11 @@ footer small{font:700 13px/1.5 var(--body);color:#C9D3E3}
 })();
 // Se a foto já falhou antes do script (cache), garante a versão de reserva
 (function(){ var i=document.querySelector('.photo img'); if(i&&i.complete&&!i.naturalWidth) i.closest('.heroart').classList.add('nofoto'); })();
+
+// Natal: faixa do Especial até 06/01; selo "Grátis até 27/12" no filme do Natal de 15 a 27/12
+(function(){ var n=Date.now(), t=function(d){ return new Date(d).getTime(); };
+  if(n<t('2027-01-07T00:00:00-03:00')){ var b=document.getElementById('natal'); if(b) b.hidden=false; }
+  if(n>=t('2026-12-15T00:00:00-03:00') && n<t('2026-12-28T00:00:00-03:00')){ var g=document.getElementById('natalTag'); if(g){ g.hidden=false; g.closest('a').setAttribute('aria-label','Assistir grátis até 27/12: O Nascimento de Jesus'); } } })();
 </script>
 </body>
 </html>

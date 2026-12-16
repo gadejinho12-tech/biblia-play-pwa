@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="conta-config.js"></script><script src="conta.js"></script>
+<title>Especial de Natal da Lili · Clubinho do Reino</title>
+<meta name="description" content="Especial de Natal da Lili: a história do nascimento de Jesus, curiosidades e a música O Maior Presente. Grátis, para crianças a partir de 2 anos.">
+<link rel="canonical" href="https://clubinhodoreino.com.br/filmes/especial-natal.html">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#1d2150">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap">
+<style>
+/* Especial de Natal: vídeo deitado (16:9) num palco de noite de Belém; texto para os pais e o convite para o filme O Nascimento de Jesus. */
+:root{ --tinta:#2B3A55; --tinta2:#5B6A86; --papel:#FFFDF6; --ceu:#4FB8EE; --sol:#FFC93C; --grama:#62BD45; --laranja:#FF8A3D; --noite:#1d2150; --noite2:#2b3172;
+  --display:'Baloo 2', Nunito, system-ui, sans-serif; --body:'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif; color-scheme:light; }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:600 16px/1.5 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px;border-radius:8px}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.in{max-width:1000px;margin:0 auto}
+.bar{position:sticky;top:0;z-index:10;padding-top:env(safe-area-inset-top,0px)}
+.bar .in{display:flex;align-items:center;gap:12px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;margin-right:auto;min-width:0}
+.brand svg{width:40px;height:40px;flex:none}
+.word{white-space:nowrap}
+@media (max-width:400px){ .bar .word{display:none} }
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:0;border-radius:999px;padding:8px 14px;font:800 15px var(--body);text-decoration:none;white-space:nowrap}
+.palco{background:radial-gradient(1.5px 1.5px at 12% 20%,#fff,transparent),radial-gradient(2px 2px at 78% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 8%,#fffa,transparent),radial-gradient(2px 2px at 90% 40%,#fff8,transparent),linear-gradient(var(--noite),var(--noite2));color:#fff;padding-block:18px 34px}
+.olho{font:800 14px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--sol);text-align:center}
+h1{font:800 clamp(32px,6vw,54px)/1.05 var(--display);margin:4px 0 16px;text-align:center;text-wrap:balance}
+.tela{position:relative;width:100%;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 0 0 6px #ffffff22,0 18px 40px #0007}
+.tela video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000}
+.grande{position:absolute;inset:0;margin:auto;width:96px;height:96px;border-radius:50%;border:0;background:var(--laranja);box-shadow:0 6px 0 #D96A22;cursor:pointer;display:grid;place-items:center}
+.grande svg{width:42px;height:42px;margin-left:6px}
+.dur{text-align:center;margin-top:12px;font:700 15px var(--body);color:#DDE3FF}
+main .in{display:grid;gap:18px;padding-block:24px 10px}
+.pais{margin:0;font-size:18px;line-height:1.55}
+.pais b{color:var(--tinta)}
+.cx{background:#fff;border-radius:22px;padding:18px 20px;box-shadow:0 4px 0 #EDE6D3}
+.cx h2{font:800 24px var(--display);margin:0 0 6px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border:0;border-radius:999px;padding:12px 26px;font:800 20px var(--display);text-decoration:none;cursor:pointer;color:var(--tinta)}
+.btn.play{background:var(--laranja);color:#fff;box-shadow:0 6px 0 #D96A22}
+.btn.branco{background:#fff;box-shadow:0 6px 0 #CFE6F2}
+.idade{display:inline-flex;gap:6px;background:#fff;border-radius:999px;padding:7px 14px;font:800 15px var(--body);box-shadow:0 3px 0 #EDE6D3;justify-self:start}
+.rodape{text-align:center;color:var(--tinta2);font-size:14px;margin:20px 0 40px}
+.rodape a{color:inherit}
+@media (max-width:520px){ .grande{width:76px;height:76px} .btn{width:100%} }
+</style>
+<link rel="stylesheet" href="tema-biblinha.css"><script src="biblinha.js" defer></script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="logo" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="18" fill="#4FB8EE"/>
+    <g transform="translate(-14 -8) scale(.5)">
+      <g stroke="#2B3A55" stroke-width="12" fill="#2B3A55"><circle cx="78" cy="112" r="34"/><circle cx="112" cy="96" r="36"/><circle cx="142" cy="116" r="30"/><circle cx="96" cy="138" r="30"/><circle cx="130" cy="140" r="28"/></g>
+      <g fill="#fff"><circle cx="78" cy="112" r="34"/><circle cx="112" cy="96" r="36"/><circle cx="142" cy="116" r="30"/><circle cx="96" cy="138" r="30"/><circle cx="130" cy="140" r="28"/></g>
+      <ellipse cx="62" cy="92" rx="14" ry="8" transform="rotate(-30 62 92)" fill="#8A5A44" stroke="#2B3A55" stroke-width="5"/>
+      <ellipse cx="124" cy="92" rx="14" ry="8" transform="rotate(30 124 92)" fill="#8A5A44" stroke="#2B3A55" stroke-width="5"/>
+      <ellipse cx="93" cy="104" rx="30" ry="33" fill="#8A5A44" stroke="#2B3A55" stroke-width="6"/>
+      <g fill="#fff" stroke="#2B3A55" stroke-width="5"><circle cx="80" cy="74" r="12"/><circle cx="106" cy="72" r="13"/><circle cx="93" cy="64" r="13"/></g>
+      <g fill="#fff"><circle cx="80" cy="74" r="9.5"/><circle cx="106" cy="72" r="10.5"/><circle cx="93" cy="65" r="10"/></g>
+      <circle cx="82" cy="100" r="6" fill="#2B3A55"/><circle cx="104" cy="100" r="6" fill="#2B3A55"/>
+      <circle cx="84" cy="98" r="2" fill="#fff"/><circle cx="106" cy="98" r="2" fill="#fff"/>
+      <ellipse cx="74" cy="118" rx="7" ry="4.5" fill="#FF9DB0"/><ellipse cx="112" cy="118" rx="7" ry="4.5" fill="#FF9DB0"/>
+      <path d="M84 116 q9 9 18 0" fill="none" stroke="#2B3A55" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <circle cx="51" cy="13" r="9" fill="#FFC93C"/><path d="M48 8.5 L56 13 L48 17.5Z" fill="#2B3A55"/>
+  </symbol>
+  <symbol id="tri" viewBox="0 0 20 20"><path d="M5 3 L17 10 L5 17 Z" fill="#fff"/></symbol>
+</defs></svg>
+<header class="bar gut"><div class="in"><a class="brand" href="index.html"><svg aria-hidden="true"><use href="#logo"/></svg><span class="word"><span>Clubinho <b>do Reino</b></span></span></a><a class="pill" href="index.html">← Estante</a></div></header>
+
+<section class="palco gut" aria-labelledby="titulo"><div class="in">
+  <div class="olho">🎄 Grátis para todos</div>
+  <h1 id="titulo">Especial de Natal da Lili</h1>
+  <div class="tela">
+    <video id="video" controls playsinline preload="metadata" poster="especial/especial-natal.jpg" aria-label="Especial de Natal da Lili">
+      <source src="especial/especial-natal.mp4" type="video/mp4">
+    </video>
+    <button type="button" class="grande" id="grande" aria-label="Assistir o Especial de Natal"><svg aria-hidden="true"><use href="#tri"/></svg></button>
+  </div>
+  <div class="dur">⏱️ 4 minutos · a história, 3 curiosidades e a música "O Maior Presente"</div>
+</div></section>
+
+<main class="gut"><div class="in">
+  <p class="pais"><b>Para os pais:</b> a Lili conta como Jesus nasceu em Belém (Lucas 1 e 2; Mateus 2), mostra curiosidades do Natal e canta "O Maior Presente". Assistam juntos e conversem: <b>qual é o maior presente do Natal?</b></p>
+  <div class="cx">
+    <h2>⭐ Depois, assista ao filme</h2>
+    <p class="pais">O filme <b>O Nascimento de Jesus</b>, com o joguinho da Estrela de Belém, fica <b>grátis até 27/12</b>.</p>
+    <div class="acts" style="margin-top:12px"><a class="btn play" href="natal.html">▶️ O Nascimento de Jesus</a><a class="btn branco" href="index.html">📚 Estante</a></div>
+  </div>
+  <div class="idade">🧒 Para crianças a partir de 2 anos</div>
+  <div class="rodape"><a href="pais.html">Área dos Pais</a> · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos de Uso</a></div>
+</div></main>
+<script>
+(()=>{ const v=document.getElementById('video'), g=document.getElementById('grande');
+  g.onclick=()=>{ g.hidden=true; v.play().catch(()=>{}); };
+  v.addEventListener('play',()=>{ g.hidden=true; });
+  v.addEventListener('ended',()=>{ g.hidden=false; });
+})();
+</script>

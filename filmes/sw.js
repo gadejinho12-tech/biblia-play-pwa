@@ -1,6 +1,6 @@
 // Clubinho do Reino Filmes — funciona sem internet depois do primeiro acesso.
 // IMPORTANTE: ao publicar uma versão nova, aumente a VERSAO para os aparelhos baixarem tudo de novo.
-const VERSAO='filmes-v48';
+const VERSAO='filmes-v50';
 const ARQUIVOS=[
   './',
   './ajudante.html',
@@ -28,6 +28,7 @@ const ARQUIVOS=[
   './biblinha.js',
   './lili.svg',
   './lili-festa.svg',
+  './lili-noite.svg',
   './conta.js',
   './vendor/supabase-2.45.4.js',
   './entrar.html',
@@ -48,6 +49,10 @@ const ARQUIVOS=[
   './jerico.html',
   './jonas.html',
   './moises.html','./jose.html',
+  './musicas.html',
+  './musicas-dados.js',
+  './especial-natal.html','./especial/especial-natal.jpg',
+  './musicas/vem-pro-clubinho.jpg', // as capas sim; os vídeos .mp4 NÃO entram aqui (são grandes): tocam pela internet
   './marca.html',
   './memoria.html',
   './natal.html',
@@ -71,7 +76,9 @@ self.addEventListener('install',e=>{ e.waitUntil(caches.open(VERSAO).then(c=>c.a
 self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSAO).map(k=>caches.delete(k))))); self.clients.claim(); });
 // Páginas (filmes e jogos): busca a versão mais nova na internet; sem internet, usa a cópia guardada.
 // Imagens e ícones: usa a cópia guardada (mais rápido).
+// Vídeos (músicas da Lili): o service worker não mexe; o navegador busca direto, em pedaços (Range), sem guardar.
 self.addEventListener('fetch',e=>{ if(e.request.method!=='GET') return;
+  if(/\.(mp4|webm)$/.test(new URL(e.request.url).pathname)) return;
   const save=r=>{ if(r && (r.ok||r.type==='opaque')){ const cp=r.clone(); caches.open(VERSAO).then(c=>c.put(e.request,cp)); } return r; };
   const page=e.request.mode==='navigate' || /\.(html|js|json)$|\/$/.test(new URL(e.request.url).pathname);
   if(page){ e.respondWith(fetch(e.request,{cache:'no-cache'}).then(save).catch(()=>caches.match(e.request,{ignoreSearch:true}))); return; }
