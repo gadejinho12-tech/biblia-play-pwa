@@ -1,7 +1,7 @@
 # Pães e Peixes — roteiro para aprovação
 
 **Base bíblica:** João 6:1-14 (também em Mateus 14, Marcos 6 e Lucas 9).
-**Duração:** cerca de 2 minutos · 4 capítulos · para 3 a 7 anos.
+**Duração:** cerca de 2 minutos · 4 capítulos · para crianças a partir de 2 anos.
 **Vozes:** Narradora (Francisca) · Jesus (Antônio) · Filipe e André (Brian) · Menino (voz mais jovem).
 
 > O nome do menino não aparece na Bíblia; ele é só "um menino" (João 6:9).

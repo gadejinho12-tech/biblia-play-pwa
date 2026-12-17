@@ -1,7 +1,7 @@
 # A Ovelha Perdida — roteiro para aprovação
 
 **Base bíblica:** Lucas 15:3-7 (a parábola que Jesus contou). Ligação: João 10:11 ("Eu sou o bom pastor").
-**Duração:** cerca de 2 minutos · 4 capítulos · para 3 a 7 anos.
+**Duração:** cerca de 2 minutos · 4 capítulos · para crianças a partir de 2 anos.
 **Vozes:** Narradora (Francisca) · Jesus (Antônio) · Pastor (Brian) · Amigos (Antônio e Thalita).
 
 > Detalhes como "noite", "espinhos" e "riacho" são ilustração da cena; a Bíblia não descreve onde a ovelha se perdeu.

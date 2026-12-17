@@ -1,7 +1,7 @@
 # Zaqueu — roteiro para aprovação
 
 **Base bíblica:** Lucas 19:1-10.
-**Duração:** cerca de 2 minutos · 4 capítulos · para 3 a 7 anos.
+**Duração:** cerca de 2 minutos · 4 capítulos · para crianças a partir de 2 anos.
 **Vozes:** Narradora (Francisca) · Jesus (Antônio) · Zaqueu (Brian) · Povo (Antônio e Thalita).
 
 > A árvore é um sicômoro (uma figueira grande). Para as crianças, o filme fala "uma árvore bem alta, o sicômoro".
