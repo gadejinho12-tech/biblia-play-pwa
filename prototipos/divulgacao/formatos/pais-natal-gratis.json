@@ -1,0 +1,76 @@
+{
+  "nome": "pais-natal-gratis",
+  "filme": "natal",
+  "tema": "pais",
+  "voz": "pais",
+  "selo": "💛 Para os pais",
+  "musica": "suave",
+  "captura": [
+    720,
+    928
+  ],
+  "fimCartao": "Assista <b>O Nascimento de Jesus</b> grátis até 27/12<small>o link está na bio 👆</small>",
+  "fim_min": 3.4,
+  "fim_cauda": 0.9,
+  "falas": [
+    {
+      "t": "Neste Natal, que a tela da sua casa conte a história certa.",
+      "topo": "Neste Natal, que a tela conte <em>a história certa</em> 🌟",
+      "semLegenda": true,
+      "cena": [
+        8,
+        3.0
+      ],
+      "pausa": 0.4,
+      "zoom": 1.15
+    },
+    {
+      "t": "O filme O Nascimento de Jesus está grátis no Clubinho até o dia vinte e sete.",
+      "leg": [
+        "<em>O Nascimento de Jesus</em> está grátis",
+        "no Clubinho <em>até 27/12</em>."
+      ],
+      "cena": [
+        13,
+        0.6
+      ],
+      "ref": "Lucas 2:7",
+      "refDestaque": true,
+      "pausa": 0.35,
+      "zoom": 1.45,
+      "foco": "50% 62%"
+    },
+    {
+      "t": "Fiel à Bíblia, sem anúncios, e com o joguinho da Estrela de Belém.",
+      "leg": [
+        "<em>Fiel à Bíblia</em>, sem anúncios,",
+        "e com o joguinho da <em>Estrela de Belém</em>."
+      ],
+      "cena": [
+        7,
+        2.0
+      ],
+      "pausa": 0.35,
+      "zoom": 1.15
+    },
+    {
+      "t": "Tela boa, para assistir juntinho, no colo.",
+      "leg": [
+        "<em>Tela boa</em>, para assistir",
+        "juntinho, no colo. 💛"
+      ],
+      "cena": [
+        13,
+        3.0
+      ],
+      "pausa": 0.35,
+      "zoom": 1.3,
+      "foco": "50% 62%"
+    },
+    {
+      "t": "Assista O Nascimento de Jesus grátis. O link está na bio.",
+      "fim": true,
+      "pais": true
+    }
+  ]
+}
