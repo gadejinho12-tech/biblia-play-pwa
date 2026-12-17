@@ -1,0 +1,89 @@
+{
+ "nome": "pais-jantar-zaqueu",
+ "filme": "zaqueu",
+ "tema": "pais",
+ "voz": "pais",
+ "selo": "💛 Para os pais",
+ "musica": "suave",
+ "captura": [
+  720,
+  928
+ ],
+ "fimCartao": "<b>Conta aqui nos comentários 👇</b><small>Qual história da Bíblia seu filho mais gosta?</small>",
+ "fim_min": 3.4,
+ "fim_cauda": 0.9,
+ "falas": [
+  {
+   "t": "Uma pergunta para o jantar de hoje.",
+   "topo": "Uma pergunta para <em>o jantar de hoje</em> 🍽️",
+   "semLegenda": true,
+   "cena": [
+    8,
+    1.0
+   ],
+   "pausa": 0.4,
+   "zoom": 1.15
+  },
+  {
+   "t": "Zaqueu subiu numa árvore só para ver Jesus passar.",
+   "leg": [
+    "Zaqueu subiu numa árvore",
+    "só para <em>ver Jesus passar</em>."
+   ],
+   "cena": [
+    7,
+    1.5
+   ],
+   "ref": "Lucas 19:4",
+   "pausa": 0.35,
+   "zoom": 1.15
+  },
+  {
+   "t": "E Jesus parou, olhou para cima, e chamou Zaqueu pelo nome.",
+   "leg": [
+    "E Jesus parou, olhou para cima,",
+    "e chamou Zaqueu <em>pelo nome</em>."
+   ],
+   "cena": [
+    10,
+    1.5
+   ],
+   "ref": "Lucas 19:5",
+   "refDestaque": true,
+   "pausa": 0.35,
+   "zoom": 1.2,
+   "foco": "50% 55%"
+  },
+  {
+   "t": "Pergunte ao seu filho: sabia que Jesus sabe o seu nome?",
+   "leg": [
+    "Pergunte ao seu filho:",
+    "<em>sabia que Jesus sabe o seu nome?</em>"
+   ],
+   "cena": [
+    12,
+    1.5
+   ],
+   "pausa": 0.8,
+   "zoom": 1.2
+  },
+  {
+   "t": "Dez minutinhos de tela boa, que viram conversa na mesa.",
+   "leg": [
+    "Dez minutinhos de <em>tela boa</em>,",
+    "que viram <em>conversa na mesa</em>."
+   ],
+   "cena": [
+    14,
+    2.0
+   ],
+   "pausa": 0.35,
+   "zoom": 1.2
+  },
+  {
+   "t": "Me conta aqui nos comentários: qual história da Bíblia seu filho mais gosta?",
+   "fim": true,
+   "pais": true
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "nome": "pais-longe-da-tela",
+ "filme": "criacao",
+ "tema": "pais",
+ "voz": "pais",
+ "selo": "💛 Para os pais",
+ "musica": "suave",
+ "captura": [
+  720,
+  928
+ ],
+ "fimCartao": "<b>Conta aqui nos comentários 👇</b><small>Seu filho prefere pintar ou jogar?</small>",
+ "fim_min": 3.4,
+ "fim_cauda": 0.9,
+ "falas": [
+  {
+   "t": "O melhor da tela boa é quando ela acaba.",
+   "topo": "O melhor da <em>tela boa</em> é quando ela acaba 💛",
+   "semLegenda": true,
+   "cena": [
+    16,
+    1.0
+   ],
+   "pausa": 0.4,
+   "zoom": 1.3,
+   "foco": "50% 74%"
+  },
+  {
+   "t": "No Clubinho, depois de cada filme, tem uma atividade para imprimir.",
+   "leg": [
+    "No Clubinho, depois de cada filme,",
+    "tem uma <em>atividade para imprimir</em>."
+   ],
+   "tela": [
+    {
+     "url": "filmes/bonus.html",
+     "js": "document.open(); document.write(\"<body style=\\\"margin:0;height:100vh;display:grid;place-items:center;background:linear-gradient(#F7E7C8,#EED6A8)\\\"><img src=\\\"bonus/criacao.png\\\" style=\\\"height:68vh;background:#fff;padding:3vh;border-radius:6px;box-shadow:0 10px 30px rgba(90,61,18,.3);transform:rotate(-3deg)\\\"></body>\"); document.close();",
+     "espera": 1200
+    }
+   ],
+   "pausa": 0.35,
+   "zoom": 1.04,
+   "foco": "50% 45%"
+  },
+  {
+   "t": "A tela desliga, e a história continua no papel, com lápis de cor.",
+   "leg": [
+    "A tela desliga, e a história continua",
+    "<em>no papel, com lápis de cor</em>. 🖍️"
+   ],
+   "cena": [
+    12,
+    2.0
+   ],
+   "pausa": 0.35,
+   "zoom": 1.3,
+   "foco": "50% 70%"
+  },
+  {
+   "t": "E ainda tem um joguinho, para brincar com a história.",
+   "leg": [
+    "E ainda tem um <em>joguinho</em>,",
+    "para brincar com a história."
+   ],
+   "tela": [
+    {
+     "url": "filmes/memoria.html",
+     "js": "(async()=>{ const w=ms=>new Promise(r=>setTimeout(r,ms)); [...document.querySelectorAll('button.choice')][0].click(); await w(700); const by={}; document.querySelectorAll('.card').forEach(c=>(by[c.dataset.id]=by[c.dataset.id]||[]).push(c)); const ks=Object.keys(by); for(const k of ks.slice(0,2)){ by[k][0].click(); await w(300); by[k][1].click(); await w(900); } by[ks[2]][0].click(); })()"
+    }
+   ],
+   "pausa": 0.35,
+   "zoom": 1.04,
+   "foco": "50% 45%"
+  },
+  {
+   "t": "Me conta aqui nos comentários: seu filho prefere pintar ou jogar?",
+   "fim": true,
+   "pais": true
+  }
+ ]
+}

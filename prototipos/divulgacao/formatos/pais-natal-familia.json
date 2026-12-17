@@ -1,0 +1,76 @@
+{
+ "nome": "pais-natal-familia",
+ "filme": "natal",
+ "tema": "pais",
+ "voz": "pais",
+ "selo": "💛 Para os pais",
+ "musica": "suave",
+ "captura": [
+  720,
+  928
+ ],
+ "fimCartao": "Assista <b>O Nascimento de Jesus</b> grátis até 27/12<small>o link está na bio 👆</small>",
+ "fim_min": 3.4,
+ "fim_cauda": 0.9,
+ "falas": [
+  {
+   "t": "Feliz Natal para a sua família!",
+   "topo": "<em>Feliz Natal</em> para a sua família! 🌟",
+   "semLegenda": true,
+   "cena": [
+    8,
+    3.0
+   ],
+   "pausa": 0.4,
+   "zoom": 1.15
+  },
+  {
+   "t": "Hoje, reúna todo mundo e assistam juntos a história do maior presente: Jesus.",
+   "leg": [
+    "Reúna todo mundo e assistam juntos",
+    "a história do <em>maior presente: Jesus</em>."
+   ],
+   "cena": [
+    13,
+    0.6
+   ],
+   "ref": "Lucas 2:7",
+   "refDestaque": true,
+   "pausa": 0.35,
+   "zoom": 1.45,
+   "foco": "50% 62%"
+  },
+  {
+   "t": "O filme O Nascimento de Jesus está grátis no Clubinho até o dia vinte e sete.",
+   "leg": [
+    "<em>O Nascimento de Jesus</em> está grátis",
+    "no Clubinho <em>até 27/12</em>."
+   ],
+   "cena": [
+    16,
+    2.0
+   ],
+   "pausa": 0.35,
+   "zoom": 1.15
+  },
+  {
+   "t": "Tela boa, no colo, em família.",
+   "leg": [
+    "<em>Tela boa</em>, no colo,",
+    "em família. 💛"
+   ],
+   "cena": [
+    13,
+    3.0
+   ],
+   "pausa": 0.35,
+   "zoom": 1.3,
+   "foco": "50% 62%"
+  },
+  {
+   "t": "Assista O Nascimento de Jesus grátis. O link está na bio.",
+   "fim": true,
+   "pais": true
+  }
+ ]
+}

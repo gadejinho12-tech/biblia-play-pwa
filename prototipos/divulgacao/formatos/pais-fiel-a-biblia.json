@@ -58,10 +58,10 @@
    "jsFim": "SC.mar_abre=window.__ma;"
   },
   {
-   "t": "Assim, você confere junto com seu filho.",
+   "t": "Assim, você confere junto com seu filho. Isso é tela boa.",
    "leg": [
     "Assim, você <em>confere junto</em>",
-    "com seu filho."
+    "com seu filho. Isso é <em>tela boa</em>."
    ],
    "cena": [
     14,

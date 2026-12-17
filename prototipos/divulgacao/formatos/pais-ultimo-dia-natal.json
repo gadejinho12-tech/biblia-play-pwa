@@ -1,0 +1,79 @@
+{
+ "nome": "pais-ultimo-dia-natal",
+ "filme": "natal",
+ "tema": "pais",
+ "voz": "pais",
+ "selo": "💛 Para os pais",
+ "musica": "suave",
+ "captura": [
+  720,
+  928
+ ],
+ "fimCartao": "Assista <b>O Nascimento de Jesus</b> grátis só até hoje<small>o link está na bio 👆</small>",
+ "fim_min": 3.4,
+ "fim_cauda": 0.9,
+ "falas": [
+  {
+   "t": "Hoje é o último dia.",
+   "topo": "Hoje é o <em>último dia</em> 🌟",
+   "semLegenda": true,
+   "cena": [
+    8,
+    3.0
+   ],
+   "pausa": 0.4,
+   "zoom": 1.15
+  },
+  {
+   "t": "O Nascimento de Jesus está grátis no Clubinho só até hoje.",
+   "leg": [
+    "<em>O Nascimento de Jesus</em> está grátis",
+    "no Clubinho <em>só até hoje</em>."
+   ],
+   "cena": [
+    13,
+    0.6
+   ],
+   "ref": "Lucas 2:7",
+   "refDestaque": true,
+   "pausa": 0.35,
+   "zoom": 1.45,
+   "foco": "50% 62%"
+  },
+  {
+   "t": "Se vocês ainda não assistiram juntos, hoje é um bom dia para uma tela boa em família.",
+   "leg": [
+    "Se ainda não assistiram juntos, hoje é",
+    "um bom dia para <em>tela boa em família</em>."
+   ],
+   "cena": [
+    16,
+    2.0
+   ],
+   "pausa": 0.35,
+   "zoom": 1.15
+  },
+  {
+   "t": "E depois, A Criação continua grátis para experimentar.",
+   "leg": [
+    "E depois, <em>A Criação</em> continua",
+    "grátis para experimentar."
+   ],
+   "tela": [
+    {
+     "url": "filmes/bonus.html",
+     "js": "document.open(); document.write(\"<body style=\\\"margin:0;height:100vh;display:grid;place-items:center;background:linear-gradient(#F7E7C8,#EED6A8)\\\"><img src=\\\"capa-criacao.jpg\\\" style=\\\"width:90vw;border-radius:22px;box-shadow:0 10px 30px rgba(90,61,18,.3)\\\"></body>\"); document.close();",
+     "espera": 1200
+    }
+   ],
+   "pausa": 0.35,
+   "zoom": 1.04,
+   "foco": "50% 45%"
+  },
+  {
+   "t": "Assista O Nascimento de Jesus grátis, só até hoje. O link está na bio.",
+   "fim": true,
+   "pais": true
+  }
+ ]
+}

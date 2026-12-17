@@ -1,0 +1,95 @@
+{
+ "nome": "pais-se-vai-ter-tela",
+ "filme": "criacao",
+ "tema": "pais",
+ "voz": "pais",
+ "selo": "💛 Para os pais",
+ "musica": "suave",
+ "captura": [
+  720,
+  928
+ ],
+ "fimCartao": "Assista <b>A Criação</b> grátis<small>o link está na bio 👆</small>",
+ "fim_min": 3.4,
+ "fim_cauda": 0.9,
+ "falas": [
+  {
+   "t": "Não precisa se culpar pela tela.",
+   "topo": "Não precisa se <em>culpar</em> pela tela 💛",
+   "semLegenda": true,
+   "cena": [
+    16,
+    1.0
+   ],
+   "pausa": 0.4,
+   "zoom": 1.3,
+   "foco": "50% 74%"
+  },
+  {
+   "t": "Precisa escolher qual tela. Se vai ter tela, que seja tela boa.",
+   "leg": [
+    "Precisa escolher <em>qual tela</em>.",
+    "Se vai ter tela, que seja <em>tela boa</em>."
+   ],
+   "cena": [
+    11,
+    3.0
+   ],
+   "pausa": 0.35,
+   "zoom": 1.25,
+   "foco": "50% 68%"
+  },
+  {
+   "t": "No Clubinho do Reino, as histórias da Bíblia viram filmes curtinhos.",
+   "leg": [
+    "No Clubinho do Reino, histórias da Bíblia",
+    "viram <em>filmes curtinhos</em>."
+   ],
+   "cena": [
+    14,
+    2.0
+   ],
+   "ref": "Gênesis 1:27",
+   "refDestaque": true,
+   "pausa": 0.35,
+   "zoom": 1.35,
+   "foco": "52% 72%"
+  },
+  {
+   "t": "Depois, um joguinho e uma atividade para imprimir.",
+   "leg": [
+    "Depois, um <em>joguinho</em>",
+    "e uma <em>atividade para imprimir</em>."
+   ],
+   "tela": [
+    {
+     "url": "filmes/memoria.html",
+     "js": "(async()=>{ const w=ms=>new Promise(r=>setTimeout(r,ms)); [...document.querySelectorAll('button.choice')][0].click(); await w(700); const by={}; document.querySelectorAll('.card').forEach(c=>(by[c.dataset.id]=by[c.dataset.id]||[]).push(c)); const ks=Object.keys(by); for(const k of ks.slice(0,2)){ by[k][0].click(); await w(300); by[k][1].click(); await w(900); } by[ks[2]][0].click(); })()"
+    },
+    "filmes/bonus/criacao.png"
+   ],
+   "pausa": 0.35,
+   "zoom": 1.04,
+   "foco": "50% 45%"
+  },
+  {
+   "t": "E uma história nova todo mês, para crianças a partir de dois anos.",
+   "leg": [
+    "Uma <em>história nova todo mês</em>,",
+    "para crianças a partir de 2 anos."
+   ],
+   "cena": [
+    12,
+    2.0
+   ],
+   "pausa": 0.35,
+   "zoom": 1.3,
+   "foco": "50% 70%"
+  },
+  {
+   "t": "Assista A Criação grátis. O link está na bio.",
+   "fim": true,
+   "pais": true
+  }
+ ]
+}

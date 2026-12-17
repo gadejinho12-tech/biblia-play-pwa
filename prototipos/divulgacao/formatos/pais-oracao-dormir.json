@@ -1,0 +1,73 @@
+{
+ "nome": "pais-oracao-dormir",
+ "filme": "natal",
+ "tema": "pais",
+ "voz": "pais",
+ "selo": "💛 Para os pais",
+ "musica": "suave",
+ "captura": [
+  720,
+  928
+ ],
+ "fimCartao": "Amanhã, assista <b>O Nascimento de Jesus</b> em família<small>grátis até 27/12 · o link está na bio 👆</small>",
+ "fim_min": 3.4,
+ "fim_cauda": 0.9,
+ "falas": [
+  {
+   "t": "Na véspera de Natal, que tal terminar o dia sem tela?",
+   "topo": "Véspera de Natal: terminar o dia <em>sem tela</em> 🌙",
+   "semLegenda": true,
+   "cena": [
+    7,
+    2.0
+   ],
+   "pausa": 0.4,
+   "zoom": 1.15
+  },
+  {
+   "t": "Apague a luz, deite juntinho, e façam uma oração curtinha.",
+   "leg": [
+    "Apague a luz, deite juntinho,",
+    "e façam uma <em>oração curtinha</em>."
+   ],
+   "cena": [
+    10,
+    2.0
+   ],
+   "pausa": 0.35,
+   "zoom": 1.15
+  },
+  {
+   "t": "Boa noite, Papai do Céu. Obrigado pelo dia de hoje, e obrigado por Jesus.",
+   "leg": [
+    "<em>Boa noite, Papai do Céu.</em> Obrigado pelo",
+    "dia de hoje, e <em>obrigado por Jesus</em>. 🙏"
+   ],
+   "cena": [
+    8,
+    3.0
+   ],
+   "pausa": 0.6,
+   "zoom": 1.15
+  },
+  {
+   "t": "Tela boa também sabe a hora de desligar.",
+   "leg": [
+    "<em>Tela boa</em> também sabe",
+    "a hora de desligar. 💛"
+   ],
+   "cena": [
+    13,
+    3.0
+   ],
+   "pausa": 0.35,
+   "zoom": 1.3,
+   "foco": "50% 62%"
+  },
+  {
+   "t": "Amanhã, assista O Nascimento de Jesus em família. Está grátis até o dia vinte e sete.",
+   "fim": true,
+   "pais": true
+  }
+ ]
+}
