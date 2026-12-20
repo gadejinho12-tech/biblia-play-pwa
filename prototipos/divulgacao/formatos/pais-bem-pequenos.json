@@ -1,0 +1,76 @@
+{
+ "nome": "pais-bem-pequenos",
+ "filme": "criacao",
+ "tema": "pais",
+ "voz": "pais",
+ "selo": "💛 Para os pais",
+ "musica": "suave",
+ "captura": [
+  720,
+  928
+ ],
+ "fimCartao": "A partir de <b>2 anos</b><small>A Criação grátis · o link está na bio 👆</small>",
+ "fim_min": 4.0,
+ "fim_cauda": 0.9,
+ "falas": [
+  {
+   "t": "Tela boa para os bem pequenos.",
+   "topo": "<em>Tela boa</em> para os<br>bem pequenos 🧸",
+   "semLegenda": true,
+   "cena": [
+    12,
+    2.0
+   ],
+   "pausa": 0.4,
+   "zoom": 1.35,
+   "foco": "45% 68%"
+  },
+  {
+   "t": "Filmes curtinhos, com narração calma, sem pressa.",
+   "leg": [
+    "<em>Filmes curtinhos</em>,",
+    "com <em>narração calma</em>, sem pressa."
+   ],
+   "cena": [
+    11,
+    3.0
+   ],
+   "pausa": 0.35,
+   "zoom": 1.2,
+   "foco": "50% 55%"
+  },
+  {
+   "t": "Sem anúncios, e sem o algoritmo escolhendo o próximo vídeo.",
+   "leg": [
+    "<em>Sem anúncios</em>, e sem o algoritmo",
+    "escolhendo o próximo vídeo."
+   ],
+   "cena": [
+    14,
+    2.0
+   ],
+   "pausa": 0.35,
+   "zoom": 1.35,
+   "foco": "52% 68%"
+  },
+  {
+   "t": "E o melhor: você assiste junto, e conversa sobre a história.",
+   "leg": [
+    "E o melhor: <em>você assiste junto</em>,",
+    "e conversa sobre a história."
+   ],
+   "cena": [
+    16,
+    1.0
+   ],
+   "pausa": 0.35,
+   "zoom": 1.3,
+   "foco": "40% 72%"
+  },
+  {
+   "t": "Para crianças a partir de dois anos. Comece pela Criação, de graça. O link está na bio.",
+   "fim": true,
+   "pais": true
+  }
+ ]
+}
