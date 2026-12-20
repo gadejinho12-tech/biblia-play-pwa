@@ -1,0 +1,541 @@
+{
+ "titulo": "O Maior Presente",
+ "subtitulo": "Jesus nasceu! (Lucas 2:11)",
+ "audio": "audio/o-maior-presente.mp3",
+ "cena": "noite",
+ "calmo": false,
+ "lua": false,
+ "clima": "oracao",
+ "bpm": 120,
+ "lili": {
+  "imagem": "normal"
+ },
+ "legendaY": 1700,
+ "objetosFundo": [
+  "estrelaBelem",
+  "estabulo"
+ ],
+ "objetos": [
+  "manjedoura"
+ ],
+ "letra": [
+  {
+   "ini": 7.73,
+   "fim": 12.08,
+   "texto": "Lá em Belém, numa noite de paz,"
+  },
+  {
+   "ini": 12.11,
+   "fim": 16.28,
+   "texto": "uma estrela brilhou como nunca brilhou jamais!"
+  },
+  {
+   "ini": 16.31,
+   "fim": 20.2,
+   "texto": "José e Maria um cantinho acharam,"
+  },
+  {
+   "ini": 20.23,
+   "fim": 23.98,
+   "texto": "e numa manjedoura o Menino deitaram."
+  },
+  {
+   "ini": 24.01,
+   "fim": 28.62,
+   "texto": "Jesus nasceu, Jesus nasceu!",
+   "destaque": true
+  },
+  {
+   "ini": 28.65,
+   "fim": 32.54,
+   "texto": "O maior presente que Deus nos deu!"
+  },
+  {
+   "ini": 32.57,
+   "fim": 36.32,
+   "texto": "Bate palminha, canta comigo:"
+  },
+  {
+   "ini": 36.35,
+   "fim": 41.08,
+   "texto": "Jesus é o Rei, Jesus é amigo!"
+  },
+  {
+   "ini": 41.17,
+   "fim": 45.28,
+   "texto": "Os anjos cantaram: “Nasceu o Salvador!”"
+  },
+  {
+   "ini": 45.41,
+   "fim": 48.62,
+   "texto": "Os pastorzinhos correram com muito amor."
+  },
+  {
+   "ini": 48.65,
+   "fim": 53.38,
+   "texto": "E os sábios seguiram a estrela no céu,"
+  },
+  {
+   "ini": 53.41,
+   "fim": 57.54,
+   "texto": "trazendo presentes pro Rei de Israel!"
+  },
+  {
+   "ini": 57.75,
+   "fim": 61.46,
+   "texto": "Jesus nasceu, Jesus nasceu!",
+   "destaque": true
+  },
+  {
+   "ini": 61.49,
+   "fim": 65.56,
+   "texto": "O maior presente que Deus nos deu!"
+  },
+  {
+   "ini": 65.59,
+   "fim": 69.16,
+   "texto": "Bate palminha, canta comigo:"
+  },
+  {
+   "ini": 69.19,
+   "fim": 76.08,
+   "texto": "Jesus é o Rei, Jesus é amigo!"
+  },
+  {
+   "ini": 79.57,
+   "fim": 83.12,
+   "texto": "Feliz Natal!",
+   "destaque": true
+  }
+ ],
+ "poses": [
+  {
+   "ini": 0,
+   "fim": 16.3,
+   "pose": "lookup"
+  },
+  {
+   "ini": 16.3,
+   "fim": 24,
+   "pose": "pray"
+  },
+  {
+   "ini": 24,
+   "fim": 28.6,
+   "pose": "armsup"
+  },
+  {
+   "ini": 28.6,
+   "fim": 32.6,
+   "pose": "open"
+  },
+  {
+   "ini": 32.6,
+   "fim": 36.3,
+   "pose": "laugh"
+  },
+  {
+   "ini": 36.3,
+   "fim": 41.1,
+   "pose": "armsup"
+  },
+  {
+   "ini": 41.1,
+   "fim": 48.6,
+   "pose": "lookup"
+  },
+  {
+   "ini": 48.6,
+   "fim": 57.7,
+   "pose": "open"
+  },
+  {
+   "ini": 57.7,
+   "fim": 61.5,
+   "pose": "armsup"
+  },
+  {
+   "ini": 61.5,
+   "fim": 65.6,
+   "pose": "open"
+  },
+  {
+   "ini": 65.6,
+   "fim": 69.2,
+   "pose": "laugh"
+  },
+  {
+   "ini": 69.2,
+   "fim": 79.4,
+   "pose": "armsup"
+  },
+  {
+   "ini": 79.4,
+   "fim": 999,
+   "pose": "laugh"
+  }
+ ],
+ "takes": [
+  {
+   "ini": 0,
+   "fim": 7.7,
+   "elenco": [
+    {
+     "animal": "ovelha",
+     "x": 150,
+     "y": 1560,
+     "escala": 2.4,
+     "fase": 0
+    },
+    {
+     "animal": "ovelha",
+     "x": 930,
+     "y": 1560,
+     "escala": 2.4,
+     "fase": 1.3
+    },
+    {
+     "animal": "pomba",
+     "x": 140,
+     "y": 980,
+     "escala": 2.2,
+     "fase": 0.6
+    },
+    {
+     "animal": "pomba",
+     "x": 940,
+     "y": 1000,
+     "escala": 2.2,
+     "fase": 1.8
+    }
+   ]
+  },
+  {
+   "ini": 7.7,
+   "fim": 16.3,
+   "elenco": [
+    {
+     "id": "pastor1",
+     "x": 105,
+     "y": 1395,
+     "escala": 2.6,
+     "fase": 0
+    },
+    {
+     "id": "pastor2",
+     "x": 975,
+     "y": 1395,
+     "escala": 2.6,
+     "fase": 1.2
+    },
+    {
+     "animal": "ovelha",
+     "x": 150,
+     "y": 1560,
+     "escala": 2.4,
+     "fase": 0.5
+    },
+    {
+     "animal": "ovelha",
+     "x": 930,
+     "y": 1560,
+     "escala": 2.4,
+     "fase": 1.9
+    }
+   ]
+  },
+  {
+   "ini": 16.3,
+   "fim": 24.0,
+   "elenco": [
+    {
+     "id": "maria",
+     "x": 110,
+     "y": 1395,
+     "escala": 2.6,
+     "fase": 0.3,
+     "pose": "pray"
+    },
+    {
+     "id": "jose",
+     "x": 970,
+     "y": 1395,
+     "escala": 2.6,
+     "fase": 1.5
+    },
+    {
+     "animal": "ovelha",
+     "x": 150,
+     "y": 1560,
+     "escala": 2.4,
+     "fase": 0
+    },
+    {
+     "animal": "ovelha",
+     "x": 930,
+     "y": 1560,
+     "escala": 2.4,
+     "fase": 1.1
+    }
+   ]
+  },
+  {
+   "ini": 24.0,
+   "fim": 41.1,
+   "elenco": [
+    {
+     "id": "maria",
+     "x": 105,
+     "y": 1395,
+     "escala": 2.6,
+     "fase": 0.3
+    },
+    {
+     "id": "jose",
+     "x": 975,
+     "y": 1395,
+     "escala": 2.6,
+     "fase": 1.5
+    },
+    {
+     "id": "crianca",
+     "x": 175,
+     "y": 1560,
+     "escala": 2.6,
+     "fase": 0
+    },
+    {
+     "id": "pastor2",
+     "x": 905,
+     "y": 1560,
+     "escala": 2.6,
+     "fase": 2.0
+    }
+   ]
+  },
+  {
+   "ini": 41.1,
+   "fim": 45.4,
+   "elenco": [
+    {
+     "id": "anjo",
+     "x": 150,
+     "y": 930,
+     "escala": 2.4,
+     "fase": 0.4,
+     "pose": "open"
+    },
+    {
+     "id": "anjo",
+     "x": 930,
+     "y": 930,
+     "escala": 2.4,
+     "fase": 2.0,
+     "pose": "open"
+    },
+    {
+     "animal": "ovelha",
+     "x": 150,
+     "y": 1560,
+     "escala": 2.4,
+     "fase": 0
+    },
+    {
+     "animal": "ovelha",
+     "x": 930,
+     "y": 1560,
+     "escala": 2.4,
+     "fase": 1.1
+    }
+   ]
+  },
+  {
+   "ini": 45.4,
+   "fim": 48.6,
+   "elenco": [
+    {
+     "id": "pastor1",
+     "x": 105,
+     "y": 1395,
+     "escala": 2.6,
+     "fase": 0
+    },
+    {
+     "id": "pastor2",
+     "x": 975,
+     "y": 1395,
+     "escala": 2.6,
+     "fase": 1.2
+    },
+    {
+     "animal": "ovelha",
+     "x": 160,
+     "y": 1560,
+     "escala": 2.4,
+     "fase": 0.5
+    },
+    {
+     "animal": "ovelha",
+     "x": 920,
+     "y": 1560,
+     "escala": 2.4,
+     "fase": 1.9
+    }
+   ]
+  },
+  {
+   "ini": 48.6,
+   "fim": 57.7,
+   "elenco": [
+    {
+     "id": "mago1",
+     "x": 105,
+     "y": 1395,
+     "escala": 2.6,
+     "fase": 0
+    },
+    {
+     "id": "mago2",
+     "x": 975,
+     "y": 1395,
+     "escala": 2.6,
+     "fase": 1.1
+    },
+    {
+     "id": "mago3",
+     "x": 175,
+     "y": 1560,
+     "escala": 2.6,
+     "fase": 2.0
+    },
+    {
+     "animal": "cavalo",
+     "x": 910,
+     "y": 1570,
+     "escala": 2.0,
+     "fase": 0.7
+    }
+   ]
+  },
+  {
+   "ini": 57.7,
+   "fim": 69.2,
+   "elenco": [
+    {
+     "id": "maria",
+     "x": 105,
+     "y": 1395,
+     "escala": 2.6,
+     "fase": 0.3
+    },
+    {
+     "id": "jose",
+     "x": 975,
+     "y": 1395,
+     "escala": 2.6,
+     "fase": 1.5
+    },
+    {
+     "id": "pastor1",
+     "x": 175,
+     "y": 1560,
+     "escala": 2.6,
+     "fase": 0
+    },
+    {
+     "id": "crianca",
+     "x": 905,
+     "y": 1560,
+     "escala": 2.6,
+     "fase": 2.0
+    }
+   ]
+  },
+  {
+   "ini": 69.2,
+   "fim": 79.4,
+   "elenco": [
+    {
+     "id": "anjo",
+     "x": 150,
+     "y": 930,
+     "escala": 2.4,
+     "fase": 0.4,
+     "pose": "open"
+    },
+    {
+     "id": "anjo",
+     "x": 930,
+     "y": 930,
+     "escala": 2.4,
+     "fase": 2.0,
+     "pose": "open"
+    },
+    {
+     "id": "crianca",
+     "x": 175,
+     "y": 1560,
+     "escala": 2.6,
+     "fase": 0
+    },
+    {
+     "id": "filho",
+     "x": 905,
+     "y": 1560,
+     "escala": 2.6,
+     "fase": 1.4
+    }
+   ]
+  },
+  {
+   "ini": 79.4,
+   "fim": null,
+   "elenco": [
+    {
+     "id": "anjo",
+     "x": 150,
+     "y": 930,
+     "escala": 2.3,
+     "fase": 0.4,
+     "pose": "open"
+    },
+    {
+     "id": "anjo",
+     "x": 930,
+     "y": 930,
+     "escala": 2.3,
+     "fase": 2.0,
+     "pose": "open"
+    },
+    {
+     "id": "maria",
+     "x": 105,
+     "y": 1395,
+     "escala": 2.6,
+     "fase": 0.3
+    },
+    {
+     "id": "jose",
+     "x": 975,
+     "y": 1395,
+     "escala": 2.6,
+     "fase": 1.5
+    },
+    {
+     "id": "pastor1",
+     "x": 175,
+     "y": 1560,
+     "escala": 2.6,
+     "fase": 0
+    },
+    {
+     "id": "pastor2",
+     "x": 905,
+     "y": 1560,
+     "escala": 2.6,
+     "fase": 1.0
+    }
+   ]
+  }
+ ]
+}

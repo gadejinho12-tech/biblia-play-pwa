@@ -49,7 +49,10 @@ Também dá para ver no navegador, com som: rode um servidor na raiz do reposit�
    | `takes` | trocas de elenco: `{"ini": 0, "fim": 5.75, "elenco": [...]}`. Cada personagem: `{"id": "noe", "x": 200, "y": 1400, "escala": 3, "fase": 0}`; bicho: `{"animal": "coelho", ...}`. `x` de 0 a 1080 (a Lili ocupa o meio, ~300 a 780), `y` é onde ficam os pés (abaixo de 1450 fica na frente da Lili), `fase` desencontra os movimentos. Opcionais: `pose` fixa (ex.: anjo `"open"`) e `tamanho` (ex.: Golias) |
    | `poses` | opcional: linha do tempo de poses, ex. `{"ini": 0, "fim": 7.7, "pose": "open"}`. Poses: `pray` (mãos juntas), `open`, `armsup`, `laugh`, `lookup`, `stand`, `sleep` |
    | `lili` | opcional: `imagem` (`festa` ou `normal`), `dormeEm` (segundo em que a Lili fecha os olhos), `chao`, `largura` |
-   | `objetos` | opcional: coisas na frente da Lili, por enquanto só `"mesa"` (mesa com comida) |
+   | `objetos` | opcional: coisas na frente da Lili: `"mesa"` (mesa com comida), `"manjedoura"` (o Menino na manjedoura) |
+   | `objetosFundo` | opcional: coisas atrás de todo mundo: `"estabulo"` (estábulo de madeira atrás da Lili), `"estrelaBelem"` (a estrela de Belém com o facho de luz; use com `"lua": false`) |
+   | `lua` | opcional: `false` tira a lua da cena de noite |
+   | `calmo` | opcional: `false` faz todo mundo pular no ritmo mesmo à noite (padrão: noite é calma) |
    | `legendaY` | opcional: altura do meio da legenda (padrão 1680) |
    | `escurecerFim` | opcional: escurece a tela nos 2,5 s finais (bom para músicas de dormir) |
    | `duracao` | opcional: corta o vídeo antes do fim do áudio |
@@ -65,5 +68,6 @@ Também dá para ver no navegador, com som: rode um servidor na raiz do reposit�
 ## Situação (11/12/2026)
 
 - `vem-pro-clubinho`: áudio no repositório, vídeo gravado.
+- `o-maior-presente` (Natal, 20/12/2026): áudio do Suno em `audio/o-maior-presente.mp3` (tempos da letra de `../especial-natal/letra.json`), vídeo gravado e no app.
 - `obrigado-pela-comida` e `boa-noite-papai-do-ceu`: roteiros prontos, falta colocar o áudio em
   `audio/obrigado-pela-comida.mp3` e `audio/boa-noite-papai-do-ceu.mp3` (ou mudar o campo `audio` para o `.wav`) e gravar.
