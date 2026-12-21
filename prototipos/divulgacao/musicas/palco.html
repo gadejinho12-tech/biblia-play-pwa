@@ -32,7 +32,7 @@ let M=null, C=null, BEAT=.6, CALMO=false;
 
 function iniciar(d){
   M=d; C=COR[d.cena==='noite'?'noite':'dia']; BEAT=60/(d.bpm||100);
-  CALMO = d.cena==='noite';   // de noite ninguém pula: tudo flutua devagar
+  CALMO = d.calmo!=null ? !!d.calmo : d.cena==='noite';   // de noite ninguém pula: tudo flutua devagar ("calmo": false faz pular mesmo à noite)
   // linha sem "fim": vai até a próxima (ou 3 s)
   M.letra.forEach((l,i)=>{ if(l.fim==null) l.fim = i+1<M.letra.length ? M.letra[i+1].ini : l.ini+3; });
   M.takes.forEach((k,i)=>{ if(k.fim==null) k.fim = i+1<M.takes.length ? M.takes[i+1].ini : 1e9; });
@@ -52,9 +52,11 @@ function ceu(t){
   if(M.cena==='noite'){
     for(const s of ESTRELAS){ const a=.45+.55*Math.abs(Math.sin(t*s.sp+s.ph)); if(s.r>3.6) estrela(s.x,s.y,s.r*2.6,a); else { ctx.globalAlpha=a; ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,7); ctx.fill(); ctx.globalAlpha=1; } }
     const mx=850, my=520+Math.sin(t*.25)*10;
+    if(M.lua!==false){
     const gl=ctx.createRadialGradient(mx,my,100,mx,my,430); gl.addColorStop(0,'rgba(255,240,180,.38)'); gl.addColorStop(1,'rgba(255,240,180,0)'); ctx.fillStyle=gl; ctx.beginPath(); ctx.arc(mx,my,430,0,7); ctx.fill();
     ctx.fillStyle='#FFE9A8'; ctx.beginPath(); ctx.arc(mx,my,150,0,7); ctx.fill();
     ctx.fillStyle='rgba(230,200,120,.55)'; for(const [dx,dy,r] of [[-50,-30,26],[40,40,34],[30,-60,16],[-30,60,14]]){ ctx.beginPath(); ctx.arc(mx+dx,my+dy,r,0,7); ctx.fill(); }
+    }
     nuvem(90+Math.sin(t*.12)*40,560,1.2,'#5b6aa8',.75); nuvem(560+Math.cos(t*.1)*40,250,.95,'#5b6aa8',.6); nuvem(640-Math.sin(t*.09)*30,760,1.05,'#5b6aa8',.7);
   } else {
     ctx.save(); ctx.translate(960,170); ctx.rotate(t*.15); ctx.fillStyle='rgba(255,220,120,.25)'; for(let i=0;i<12;i++){ctx.rotate(Math.PI/6);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-60,620);ctx.lineTo(60,620);ctx.closePath();ctx.fill();} ctx.restore();
@@ -129,7 +131,59 @@ function mesa(t){
   ctx.strokeStyle='rgba(255,255,255,.75)'; ctx.lineWidth=6; for(let i=0;i<2;i++){ const x=432+i*40, k=(t*.6+i*.5)%1; ctx.globalAlpha=1-k; ctx.beginPath(); ctx.moveTo(x,y-64-k*50); ctx.quadraticCurveTo(x+12,y-80-k*50,x,y-96-k*50); ctx.stroke(); }
   ctx.restore();
 }
-const OBJETOS={mesa};
+// estrela de Belém: grande, no alto, com um facho de luz descendo até o estábulo (use com "lua": false)
+function estrelaBelem(t){
+  const x=540, y=520, b=1+.06*Math.sin(t*2.2);
+  ctx.save();
+  const fx=ctx.createLinearGradient(0,y,0,1300); fx.addColorStop(0,'rgba(255,236,170,.30)'); fx.addColorStop(1,'rgba(255,236,170,0)');
+  ctx.fillStyle=fx; ctx.beginPath(); ctx.moveTo(x-18,y); ctx.lineTo(x+18,y); ctx.lineTo(x+260,1300); ctx.lineTo(x-260,1300); ctx.closePath(); ctx.fill();
+  const gl=ctx.createRadialGradient(x,y,10,x,y,260*b); gl.addColorStop(0,'rgba(255,244,200,.75)'); gl.addColorStop(1,'rgba(255,244,200,0)');
+  ctx.fillStyle=gl; ctx.beginPath(); ctx.arc(x,y,260*b,0,7); ctx.fill();
+  ctx.translate(x,y); ctx.rotate(Math.sin(t*.4)*.05);
+  ctx.strokeStyle='rgba(255,246,210,.55)'; ctx.lineWidth=5; ctx.lineCap='round';
+  for(let i=0;i<8;i++){ const an=i*Math.PI/4+Math.PI/8, r1=70, r2=(i%2?120:160)*b; ctx.beginPath(); ctx.moveTo(Math.cos(an)*r1,Math.sin(an)*r1); ctx.lineTo(Math.cos(an)*r2,Math.sin(an)*r2); ctx.stroke(); }
+  ctx.fillStyle='#FFE58A'; ctx.beginPath();
+  for(let i=0;i<8;i++){ const rr=i%2?28:(i===2?150:i===6?110:95)*b, an=i*Math.PI/4-Math.PI/2; ctx.lineTo(Math.cos(an)*rr,Math.sin(an)*rr); }
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle='#FFF8DC'; ctx.beginPath(); ctx.arc(0,0,24,0,7); ctx.fill();
+  ctx.restore();
+}
+// estábulo simples de madeira atrás da Lili (telhado de palha, dois postes)
+function estabulo(t){
+  ctx.save();
+  ctx.fillStyle='rgba(60,40,30,.55)'; rrect(200,900,680,520,30); ctx.fill();                       // fundo escuro do abrigo
+  const lz=ctx.createRadialGradient(540,1250,40,540,1250,420); lz.addColorStop(0,'rgba(255,214,130,.45)'); lz.addColorStop(1,'rgba(255,214,130,0)');
+  ctx.fillStyle=lz; ctx.fillRect(200,900,680,520);                                                   // luz quentinha lá dentro
+  ctx.fillStyle='#7a5234'; rrect(210,900,46,520,14); ctx.fill(); rrect(824,900,46,520,14); ctx.fill();   // postes
+  ctx.fillStyle='#5e3e26'; rrect(232,900,10,520,5); ctx.fill(); rrect(846,900,10,520,5); ctx.fill();
+  ctx.fillStyle='#8f6440'; ctx.beginPath(); ctx.moveTo(150,930); ctx.lineTo(540,760); ctx.lineTo(930,930); ctx.lineTo(900,960); ctx.lineTo(540,805); ctx.lineTo(180,960); ctx.closePath(); ctx.fill();  // viga
+  ctx.fillStyle='#d8b66a'; ctx.beginPath(); ctx.moveTo(130,920); ctx.lineTo(540,735); ctx.lineTo(950,920); ctx.lineTo(950,945); ctx.lineTo(540,770); ctx.lineTo(130,945); ctx.closePath(); ctx.fill();   // palha
+  ctx.strokeStyle='rgba(150,115,50,.8)'; ctx.lineWidth=4;
+  for(let i=0;i<14;i++){ const k=i/13, x=130+k*820, y=920-(1-Math.abs(k-.5)*2)*185; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+(k<.5?-10:10),y+28); ctx.stroke(); }
+  ctx.restore();
+}
+// manjedoura com o Menino enrolado em panos (Lucas 2:7,12), na frente da Lili
+function manjedoura(t){
+  const x=540, y=1462; ctx.save(); ctx.translate(x,y); ctx.scale(1.15,1.15); ctx.translate(-x,-y);
+  const gl=ctx.createRadialGradient(x,y-40,10,x,y-40,230); gl.addColorStop(0,`rgba(255,236,170,${.55+.1*Math.sin(t*1.5)})`); gl.addColorStop(1,'rgba(255,236,170,0)');
+  ctx.fillStyle=gl; ctx.beginPath(); ctx.arc(x,y-40,230,0,7); ctx.fill();
+  ctx.fillStyle='rgba(10,20,40,.35)'; ctx.beginPath(); ctx.ellipse(x,y+78,190,18,0,0,7); ctx.fill();
+  ctx.strokeStyle='#6a4428'; ctx.lineWidth=16; ctx.lineCap='round';
+  for(const s of [-1,1]){ ctx.beginPath(); ctx.moveTo(x+s*120,y-20); ctx.lineTo(x+s*165,y+74); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x+s*150,y-20); ctx.lineTo(x+s*100,y+74); ctx.stroke(); }
+  ctx.fillStyle='#e8c25a'; ctx.beginPath(); ctx.ellipse(x,y-26,150,30,0,0,7); ctx.fill();                       // palha
+  ctx.strokeStyle='#c99a36'; ctx.lineWidth=4; for(let i=0;i<9;i++){ const px=x-130+i*32; ctx.beginPath(); ctx.moveTo(px,y-34); ctx.lineTo(px+(i%2?14:-14),y-58); ctx.stroke(); }
+  // o bebê enrolado em panos
+  ctx.fillStyle='#fbf6ea'; ctx.beginPath(); ctx.ellipse(x+8,y-44,74,26,0,0,7); ctx.fill();
+  ctx.strokeStyle='#e2d7c0'; ctx.lineWidth=4; for(const dx of [-30,0,30]){ ctx.beginPath(); ctx.moveTo(x+8+dx,y-66); ctx.quadraticCurveTo(x+18+dx,y-44,x+8+dx,y-22); ctx.stroke(); }
+  ctx.fillStyle='#f0c39a'; ctx.beginPath(); ctx.arc(x-70,y-50,24,0,7); ctx.fill();
+  ctx.fillStyle='#6b4423'; ctx.beginPath(); ctx.arc(x-74,y-62,16,Math.PI*.9,Math.PI*2.05); ctx.fill();
+  ctx.strokeStyle='#7a4a2a'; ctx.lineWidth=3; ctx.lineCap='round';
+  for(const dx of [-80,-64]){ ctx.beginPath(); ctx.arc(x+dx,y-48,5,.2,Math.PI-.2); ctx.stroke(); }          // olhinhos fechados
+  ctx.fillStyle='#fbf6ea'; rrect(x-160,y-26,320,44,14); ctx.fill();                                              // tábua da frente
+  ctx.fillStyle='#9a6a3e'; rrect(x-165,y-30,330,48,16); ctx.fill(); ctx.fillStyle='#b9824e'; rrect(x-165,y-30,330,20,10); ctx.fill();
+  ctx.restore();
+}
+const OBJETOS={mesa, estrelaBelem, estabulo, manjedoura};
 
 /* ---------- textos ---------- */
 function titulo(t){
@@ -162,6 +216,7 @@ function rodape(){ ctx.font="800 40px 'Baloo 2'"; ctx.textAlign='center'; ctx.te
 /* ---------- um quadro ---------- */
 function quadro(t){
   ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=1; ceu(t);
+  (M.objetosFundo||[]).forEach(o=>OBJETOS[o]&&OBJETOS[o](t));   // atrás de todo mundo (ex.: estábulo, estrela)
   const k=M.takes.find(k=>t>=k.ini&&t<k.fim), elenco=k?k.elenco:[];
   const atras=elenco.filter(c=>c.y<1450), frente=elenco.filter(c=>c.y>=1450);   // quem está mais embaixo fica na frente da Lili
   atras.forEach(c=>boneco(c,t,k.ini,k.fim));
