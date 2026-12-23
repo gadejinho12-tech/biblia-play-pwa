@@ -25,6 +25,7 @@ const shuffle = (a, r) => { a = a.slice(); for(let i = a.length-1; i > 0; i--){ 
 const ACENTO = Object.assign({ NOEMI:'NOEMI', BELEM:'BELÉM', FAMILIA:'FAMÍLIA', LEAO:'LEÃO', CRIANCA:'CRIANÇA', BENCAO:'BÊNÇÃO', TUNICA:'TÚNICA' }, DADOS.ACENTO);
 Object.assign(ACENTO, { JOSUE:'JOSUÉ' });
 Object.assign(ACENTO, { PERDAO:'PERDÃO', ABRACO:'ABRAÇO' });
+Object.assign(ACENTO, { ABRAAO:'ABRAÃO' });
 ACENTO.MOISES = 'MOISÉS';
 
 /* ---------- caça-palavras ---------- */

@@ -319,6 +319,17 @@ D.samuel = () => estrela(105, 140, 34, 15) + estrela(420, 105, 28, 12) + estrela
   samuelMeninoSVG(540, 552, 92) +
   `<path ${L} d="M392 515 Q372 558 392 602"/><path ${L} d="M357 488 Q327 558 357 628"/><path ${L} d="M322 461 Q282 558 322 655"/>`;
 
+// Abraão e as estrelas: céu cheio de estrelas para colorir, a lua, as dunas, a tenda e uma palmeira
+function tendaA(cx, base, w, h){ return `<path ${S} d="M${cx-w/2} ${base} L${cx-w/2+18} ${base-h*.62} Q${cx-w/4} ${base-h*.86} ${cx-w*.2} ${base-h} Q${cx} ${base-h*.82} ${cx} ${base-h*1.08} Q${cx} ${base-h*.82} ${cx+w*.2} ${base-h} Q${cx+w/4} ${base-h*.86} ${cx+w/2-18} ${base-h*.62} L${cx+w/2} ${base} Z"/>` +
+  `<path ${l5} d="M${cx-w/2+10} ${base-h*.4} L${cx+w/2-10} ${base-h*.4} M${cx-w/2+16} ${base-h*.2} L${cx+w/2-16} ${base-h*.2}"/>` +
+  `<path ${S} d="M${cx-w*.12} ${base} L${cx-w*.1} ${base-h*.7} Q${cx} ${base-h*.78} ${cx+w*.1} ${base-h*.7} L${cx+w*.12} ${base} Z"/>` +
+  `<path ${L} d="M${cx-w/2+18} ${base-h*.62} L${cx-w/2-40} ${base} M${cx+w/2-18} ${base-h*.62} L${cx+w/2+40} ${base}"/>`; }
+D.abraao = () => estrela(110, 120, 40, 17) + estrela(270, 90, 30, 13) + estrela(420, 150, 44, 19) + estrela(560, 95, 30, 13) + estrela(160, 280, 30, 13) +
+  estrela(330, 260, 26, 11) + estrela(500, 300, 34, 15) + estrela(640, 260, 26, 11) + estrela(90, 430, 24, 10) + estrela(250, 420, 34, 15) + estrela(420, 440, 24, 10) + estrela(720, 420, 30, 13) +
+  `<circle ${S} cx="690" cy="130" r="58"/><circle ${l5} cx="670" cy="112" r="12"/><circle ${l5} cx="708" cy="150" r="8"/>` +
+  `<path ${S} d="M-10 975 L-10 620 Q200 560 400 610 Q600 660 810 600 L810 975 Z"/>` +
+  palmeiraJ(110, 760, .9) + tendaA(430, 870, 420, 210) + `<path ${L} d="M40 900 Q300 880 520 905 Q680 920 780 900"/>` + grama(962);
+
 function svg(id){ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>${D[id]()}</svg>`; }
 module.exports = { svg, ids: Object.keys(D), contar: contarSVG };
 if(require.main === module){ // node desenhos.js -> grava gerado/desenhos/<id>.svg

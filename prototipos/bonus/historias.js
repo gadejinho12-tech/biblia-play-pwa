@@ -97,4 +97,11 @@ module.exports = [
     perguntas:[['O que os discípulos disseram para as crianças?', 'Agora não, Jesus está ocupado', 'Venham correndo', 'Vão dormir'],
       ['O que Jesus disse?', 'Deixem as crianças virem até mim', 'Voltem amanhã', 'Fiquem quietas'],
       ['O que Jesus fez com as crianças?', 'Pegou no colo e abençoou', 'Mandou embora', 'Deu uma bronca']] },
+  { id:'abraao', titulo:'Abraão e as estrelas', ref:'Gênesis 12, 15, 18 e 21',
+    legendas:['Abraão serviu pão aos três visitantes, debaixo da árvore. (Gênesis 18:1-8)', 'Deus cumpriu a promessa: nasceu Isaque! (Gênesis 21:1-3)', 'Olhe para o céu e conte as estrelas, se puder. Abraão creu no Senhor! (Gênesis 15:5-6)'],
+    labirinto:['estrela', 'as estrelas'],
+    palavras:['ABRAAO','SARA','ISAQUE','ESTRELA','TENDA','CAMELO'],
+    perguntas:[['O que Deus pediu para Abraão contar?', 'As estrelas do céu', 'As ovelhas', 'As pedrinhas'],
+      ['O que Sara fez quando ouviu a promessa?', 'Riu baixinho', 'Chorou', 'Foi dormir'],
+      ['Qual foi o nome do filho de Abraão e Sara?', 'Isaque', 'Davi', 'José']] },
 ];
