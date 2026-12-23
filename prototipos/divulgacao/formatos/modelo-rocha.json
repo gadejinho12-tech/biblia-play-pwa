@@ -1,0 +1,54 @@
+{
+ "nome": "modelo-rocha",
+ "filme": "rocha",
+ "selo": "💡 Você sabia?",
+ "musica": "caixinha",
+ "fimCartao": "<b>Pais:</b> o filme completo e o jogo estão no Clubinho do Reino 👉 link na bio",
+ "falas": [
+  {
+   "t": "Uma casa que ficou de pé no meio da tempestade?!",
+   "topo": "Uma casa que ficou de pé <em>no meio da tempestade?!</em> 🤔",
+   "semLegenda": true,
+   "cena": [11, 3.0],
+   "humor": "susto",
+   "pausa": 0.35,
+   "zoom": 1.2,
+   "foco": "50% 55%"
+  },
+  {
+   "t": "Jesus contou: um homem cavou bem fundo, até achar a rocha.",
+   "leg": ["Jesus contou: um homem cavou", "bem fundo, até achar <em>a rocha.</em>"],
+   "cena": [6, 4.0],
+   "ref": "Lucas 6:48",
+   "pausa": 0.3,
+   "zoom": 1.2,
+   "foco": "50% 58%"
+  },
+  {
+   "t": "Veio a chuva, os rios e o vento, e a casa ficou firme!",
+   "leg": ["Veio a chuva, os rios e o vento,", "e a casa <em>ficou firme!</em>"],
+   "cena": [12, 3.0],
+   "ref": "Mateus 7:25",
+   "pausa": 0.3,
+   "zoom": 1.2,
+   "foco": "50% 55%"
+  },
+  {
+   "t": "Quem ouve e faz o que Jesus ensina fica firme como a casa na rocha!",
+   "leg": ["Quem ouve e faz o que Jesus ensina", "fica firme como a <em>casa na rocha!</em>"],
+   "cena": [15, 2.5],
+   "ref": "Mateus 7:24",
+   "humor": "feliz",
+   "pausa": 0.3,
+   "zoom": 1.25,
+   "foco": "50% 60%"
+  },
+  {
+   "t": "Papai e mamãe: o filme completo e o jogo estão no Clubinho do Reino!",
+   "fim": true,
+   "pais": true
+  }
+ ],
+ "fim_min": 3.0,
+ "fim_cauda": 0.6
+}

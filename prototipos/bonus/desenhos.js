@@ -319,6 +319,16 @@ D.samuel = () => estrela(105, 140, 34, 15) + estrela(420, 105, 28, 12) + estrela
   samuelMeninoSVG(540, 552, 92) +
   `<path ${L} d="M392 515 Q372 558 392 602"/><path ${L} d="M357 488 Q327 558 357 628"/><path ${L} d="M322 461 Q282 558 322 655"/>`;
 
+// a casa na rocha: arco-íris, a rocha grande, a casa com teto reto e alguém acenando na janela
+D.rocha = () => sol(680, 130, 50) + nuvem(170, 150, .85) + coracao(110, 420, .28) + estrela(700, 400, 24, 10) +
+  `<path ${S} d="M70 640 A330 330 0 0 1 730 640 L680 640 A280 280 0 0 0 120 640 Z"/>` +
+  `<path ${S} d="M120 640 A280 280 0 0 1 680 640 L630 640 A230 230 0 0 0 170 640 Z"/>` +
+  `<path ${S} d="M50 975 Q60 790 200 745 Q300 705 400 712 Q520 702 610 745 Q740 790 750 975 Z"/>` +
+  `<path ${l5} d="M170 860 L215 880 L205 920 M560 840 L600 870 L590 905 M380 900 L420 915"/>` +
+  casinha(400, 735, 300, 230) +
+  `<path ${S} d="M300 735 L300 640 A35 35 0 0 1 370 640 L370 735 Z"/><circle cx="355" cy="690" r="7"/>` +
+  `<path ${S} d="M430 560 L510 560 L510 640 L430 640 Z"/><circle ${S} cx="470" cy="612" r="24"/>` + carinha(470, 612, 22) +
+  `<path ${S} d="M520 478 L556 478 L552 500 L524 500 Z"/><path ${l5} d="M538 478 L538 458 M538 466 q-14 -10 -20 -2 M538 462 q12 -12 20 -4"/>`;
 function svg(id){ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>${D[id]()}</svg>`; }
 module.exports = { svg, ids: Object.keys(D), contar: contarSVG };
 if(require.main === module){ // node desenhos.js -> grava gerado/desenhos/<id>.svg

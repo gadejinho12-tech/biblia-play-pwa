@@ -13,6 +13,7 @@
 //   jose <- novo (mesmo jeito da rute/daniel: __alvos())
 //   jerico <- novo (mesmo jeito da rute/daniel: __alvos())
 //   samuel <- novo (mesmo jeito da rute: __alvos())
+//   rocha <- novo: o jogo expõe __alvos() (esfregar a terra, arrastar as peças da casa, tocar nuvens / soprar o vento)
 // Cada robô recebe J = { p, T, cdp, toque, vw, vh, alvo(fase, nome, {x,y,r}), nota(texto, 'vermelho'|'amarelo'), foto(nome), dentro(q,m) }.
 // Um filme novo precisa de um robô novo aqui (o resto da mesa já pega o filme sozinho).
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -372,6 +373,7 @@ async function samuel(J) {
 const ROBOS = {
   criacao, noe, davi, rute, pesca, filho, ester, moises, samaritano, jose, jerico, samuel,
   criancas: roboAlvos(['criança escondida', 'criancinha', 'botão do rostinho']),
+  rocha: roboAlvos(['terra (esfregar)', 'peça da casa', 'nuvem / vento']),
   natal: roboLaco(AB.natal), jonas: roboLaco(AB.jonas), tempestade: roboLaco(AB.tempestade),
   ovelha: roboFases(FASES.ovelha), paes: roboFases(FASES.paes), zaqueu: roboFases(FASES.zaqueu),
 };

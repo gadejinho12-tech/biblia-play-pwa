@@ -97,4 +97,11 @@ module.exports = [
     perguntas:[['O que os discípulos disseram para as crianças?', 'Agora não, Jesus está ocupado', 'Venham correndo', 'Vão dormir'],
       ['O que Jesus disse?', 'Deixem as crianças virem até mim', 'Voltem amanhã', 'Fiquem quietas'],
       ['O que Jesus fez com as crianças?', 'Pegou no colo e abençoou', 'Mandou embora', 'Deu uma bronca']] },
+  { id:'rocha', titulo:'A casa na rocha', ref:'Mateus 7:24-29',
+    legendas:['O homem prudente cavou bem fundo, até achar a rocha. (Lucas 6:48)', 'A casa da rocha ficou firme! (Mateus 7:25)', 'Quem ouve e faz o que Jesus ensina fica firme como a casa na rocha! (Mateus 7:24)'],
+    labirinto:['casa', 'a casa na rocha'],
+    palavras:['JESUS','ROCHA','CASA','AREIA','CHUVA','VENTO'],
+    perguntas:[['Onde o homem prudente construiu a casa?', 'Em cima da rocha', 'Em cima da areia', 'Dentro do rio'],
+      ['O que aconteceu com a casa da areia quando veio a chuva?', 'Caiu', 'Ficou firme', 'Virou um barco'],
+      ['Quem fica firme como a casa na rocha?', 'Quem ouve e faz o que Jesus ensina', 'Quem só ouve', 'Quem corre bem rápido']] },
 ];
