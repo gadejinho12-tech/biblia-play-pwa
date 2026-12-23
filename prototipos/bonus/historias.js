@@ -97,4 +97,11 @@ module.exports = [
     perguntas:[['O que os discípulos disseram para as crianças?', 'Agora não, Jesus está ocupado', 'Venham correndo', 'Vão dormir'],
       ['O que Jesus disse?', 'Deixem as crianças virem até mim', 'Voltem amanhã', 'Fiquem quietas'],
       ['O que Jesus fez com as crianças?', 'Pegou no colo e abençoou', 'Mandou embora', 'Deu uma bronca']] },
+  { id:'pascoa', titulo:'Jesus vive!', ref:'Lucas 24',
+    legendas:['Os anjos disseram: Ele não está aqui; ressuscitou! (Lucas 24:5-6)', 'As mulheres correram para contar a notícia: Jesus está vivo! (Lucas 24:8-9)', 'A pedra rolou e o túmulo ficou vazio: Jesus está vivo! (Lucas 24:2-3)'],
+    labirinto:['casa', 'os discípulos', 'Ajude a Lili a levar a notícia até os discípulos'],
+    palavras:['JESUS','VIVE','PEDRA','ANJO','PAZ','ALEGRIA'],
+    perguntas:[['O que as mulheres viram quando chegaram ao túmulo?', 'A pedra rolada e o túmulo vazio', 'A porta trancada', 'Um barco no mar'],
+      ['O que os anjos disseram?', 'Ele não está aqui; ressuscitou!', 'Voltem amanhã', 'Fiquem em silêncio'],
+      ['O que Jesus disse aos amigos?', 'Paz seja com vocês!', 'Vão dormir', 'Até logo']] },
 ];

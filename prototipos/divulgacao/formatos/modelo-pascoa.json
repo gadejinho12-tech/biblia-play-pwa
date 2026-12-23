@@ -1,0 +1,75 @@
+{
+ "nome": "modelo-pascoa",
+ "filme": "pascoa",
+ "selo": "💡 Você sabia?",
+ "musica": "caixinha",
+ "fimCartao": "<b>Pais:</b> o filme completo e o jogo estão no Clubinho do Reino 👉 link na bio",
+ "falas": [
+  {
+   "t": "Uma pedra enorme na porta... e o túmulo vazio?!",
+   "topo": "Uma pedra enorme na porta... e o <em>túmulo vazio?!</em> 🤔",
+   "semLegenda": true,
+   "cena": [
+    6,
+    4.6
+   ],
+   "humor": "susto",
+   "pausa": 0.35,
+   "zoom": 1.2,
+   "foco": "50% 55%"
+  },
+  {
+   "t": "É verdade! A pedra já estava rolada para o lado.",
+   "leg": [
+    "É verdade! A pedra já estava",
+    "<em>rolada para o lado!</em>"
+   ],
+   "cena": [
+    6,
+    0.4
+   ],
+   "ref": "Lucas 24:2",
+   "pausa": 0.3,
+   "zoom": 1.25,
+   "foco": "50% 60%"
+  },
+  {
+   "t": "E dois anjos disseram: Ele não está aqui. Ele ressuscitou!",
+   "leg": [
+    "E dois anjos disseram: Ele não está aqui.",
+    "<em>Ele ressuscitou!</em>"
+   ],
+   "cena": [
+    8,
+    1.0
+   ],
+   "ref": "Lucas 24:6",
+   "pausa": 0.3,
+   "zoom": 1.25,
+   "foco": "50% 58%"
+  },
+  {
+   "t": "E Jesus apareceu aos amigos: Paz seja com vocês!",
+   "leg": [
+    "E Jesus apareceu aos amigos:",
+    "<em>“Paz seja com vocês!”</em>"
+   ],
+   "cena": [
+    14,
+    3.2
+   ],
+   "ref": "Lucas 24:36",
+   "humor": "feliz",
+   "pausa": 0.45,
+   "zoom": 1.3,
+   "foco": "50% 60%"
+  },
+  {
+   "t": "Papai e mamãe: o filme completo e o jogo estão no Clubinho do Reino!",
+   "fim": true,
+   "pais": true
+  }
+ ],
+ "fim_min": 3.0,
+ "fim_cauda": 0.6
+}

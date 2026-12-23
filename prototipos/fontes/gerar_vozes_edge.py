@@ -64,6 +64,9 @@ ELENCO = {
     'Ana':          ('pt-BR-ThalitaMultilingualNeural', '-8%', '+0Hz', None),
     'Samuel':       ('pt-BR-AntonioNeural', '+6%', '+8Hz', {'fator': 1.34}),
     'Eli':          ('pt-BR-AntonioNeural', '-12%', '-6Hz', {'fator': .86}),
+    'Maria Madalena': ('pt-BR-ThalitaMultilingualNeural', '-8%', '+0Hz', None),
+    'Anjos':        ('pt-BR-AntonioNeural', '-8%', '+0Hz', {'fator': 1.0, 'eco': True}),
+    'João':         ('pt-BR-AntonioNeural', '+2%', '+0Hz', {'fator': 1.12}),
 }
 HOMENS = ('pt-BR-AntonioNeural', '-2%', '+0Hz', {'fator': 1.03})
 

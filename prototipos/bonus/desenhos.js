@@ -319,6 +319,20 @@ D.samuel = () => estrela(105, 140, 34, 15) + estrela(420, 105, 28, 12) + estrela
   samuelMeninoSVG(540, 552, 92) +
   `<path ${L} d="M392 515 Q372 558 392 602"/><path ${L} d="M357 488 Q327 558 357 628"/><path ${L} d="M322 461 Q282 558 322 655"/>`;
 
+// Jesus vive!: o túmulo na rocha com a pedra redonda rolada para o lado, o sol nascendo e flores
+D.pascoa = () => sol(130, 150, 58) + nuvem(560, 120, .9) + estrela(700, 300, 24, 10) + estrela(320, 90, 20, 8) +
+  // a rocha do túmulo
+  `<path ${S} d="M90 860 Q70 600 220 470 Q360 360 520 400 Q690 450 730 640 Q750 760 740 860 Z"/>` +
+  `<path ${l5} d="M200 560 q30 -20 60 -10 M590 520 q30 10 40 40 M640 700 q20 20 20 50"/>` +
+  // a porta (para pintar de escurinho) e os panos dobrados lá dentro
+  `<path ${S} d="M250 860 L250 690 Q250 600 340 600 Q430 600 430 690 L430 860 Z"/>` +
+  `<rect ${S} x="275" y="800" width="130" height="60" rx="6"/><rect ${S} x="290" y="772" width="78" height="28" rx="10"/><rect ${S} x="300" y="752" width="60" height="22" rx="9"/><rect ${S} x="374" y="778" width="26" height="22" rx="6"/>` +
+  // a pedra redonda rolada para o lado
+  `<circle ${S} cx="590" cy="745" r="118"/><circle ${l5} cx="590" cy="745" r="86"/>` +
+  `<path ${L} d="M20 860 L780 860"/>` +
+  flor(70, 760, 22) + flor(170, 790, 18) + flor(470, 790, 18) + flor(740, 770, 22) + grama(960) +
+  `<path ${l5} d="M60 920 q40 -20 80 0 M300 930 q40 -20 80 0 M560 925 q40 -20 80 0"/>`;
+
 function svg(id){ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>${D[id]()}</svg>`; }
 module.exports = { svg, ids: Object.keys(D), contar: contarSVG };
 if(require.main === module){ // node desenhos.js -> grava gerado/desenhos/<id>.svg

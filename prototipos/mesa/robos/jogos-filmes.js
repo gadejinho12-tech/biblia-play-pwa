@@ -372,6 +372,7 @@ async function samuel(J) {
 const ROBOS = {
   criacao, noe, davi, rute, pesca, filho, ester, moises, samaritano, jose, jerico, samuel,
   criancas: roboAlvos(['criança escondida', 'criancinha', 'botão do rostinho']),
+  pascoa: roboAlvos(['sol e flores', 'pedra (deslizar)', 'Maria Madalena (caminho)']),
   natal: roboLaco(AB.natal), jonas: roboLaco(AB.jonas), tempestade: roboLaco(AB.tempestade),
   ovelha: roboFases(FASES.ovelha), paes: roboFases(FASES.paes), zaqueu: roboFases(FASES.zaqueu),
 };
